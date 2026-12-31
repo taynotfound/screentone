@@ -10,6 +10,7 @@ Overlay {
         { name: "Restart", icon: "restart", run: () => Ui.sh("systemctl reboot") },
         { name: "Shut down", icon: "power", run: () => Ui.sh("systemctl poweroff") },
         { name: "Log out", icon: "logout", run: () => Ui.hypr("hl.dsp.exit()") },
+        { name: "Clipboard history", icon: "clipboard", run: () => Ui.open = "clipboard" },
         { name: "Change the look", icon: "look", run: () => Ui.page = "look" },
         { name: "Keyboard shortcuts", icon: "terminal", run: () => Ui.open = "keys" }
     ]

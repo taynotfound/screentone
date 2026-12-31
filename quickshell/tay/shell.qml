@@ -8,6 +8,7 @@ ShellRoot {
     Variants { model: Quickshell.screens.filter(s => s.name !== "Virtual-Echo"); Rail { required property var modelData; screen: modelData } }
     Launcher {}
     Panel {}
+    Clipboard {}
     Settings {}
     Variants { model: Quickshell.screens; Guides { required property var modelData; screen: modelData } }
     Shortcuts {}
@@ -23,6 +24,7 @@ ShellRoot {
         function look(): void { Ui.page = "look"; }
         function settings(): void { Ui.page = Ui.page ? "" : Ui.lastPage; }
         function page(name: string): void { Ui.page = name; }
+        function clipboard(): void { Ui.toggle("clipboard"); }
         function keys(): void { Ui.toggle("keys"); }
         function close(): void { Ui.open = ""; }
         function brighter(): void { Screens.step(0.1); }

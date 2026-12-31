@@ -37,6 +37,10 @@ new={
 'play':f'<path d="M92 72v112l92-56z" {S}/>','pause':f'<path d="M100 76v104" {S}/><path d="M156 76v104" {A}/>',
 'look':f'<path d="M62 86h132M62 128h132M62 170h132" {S}/><circle cx="102" cy="86" r="17" fill="#161618"/><circle cx="102" cy="86" r="17" {A}/><circle cx="154" cy="128" r="17" fill="#161618"/><circle cx="154" cy="128" r="17" {S}/><circle cx="90" cy="170" r="17" fill="#161618"/><circle cx="90" cy="170" r="17" {S}/>',
 'apps':''.join(f'<circle cx="{84+44*x}" cy="{84+44*y}" r="13" fill="{"#ff6a1a" if (x,y)==(2,0) else "#f2f2f2"}"/>' for x in range(3) for y in range(3)),
+'clipboard':f'<rect x="74" y="74" width="108" height="120" rx="16" {S}/><path d="M104 124h48M104 156h30" {A}/><path d="M108 62h40v24h-40z" {S}/>',
+'keyboard':f'<rect x="58" y="84" width="140" height="88" rx="16" {S}/><path d="M86 112h.1M114 112h.1M142 112h.1M170 112h.1" {S}/><path d="M100 144h56" {A}/>',
+'bluetooth':f'<path d="M128 128l34 34-34 30V64l34 30-34 34" {S}/><path d="M94 96l34 32-34 32" {A}/>',
+'micoff':f'<rect x="104" y="58" width="48" height="82" rx="24" {S}/><path d="M78 122a50 50 0 0 0 100 0M128 172v26" {S}/><path d="M74 70l108 116" {A}/>',
 'close':f'<path d="M82 82l92 92M174 82l-92 92" {S}/>',
 }
 for n,b in new.items(): (out/(n+'.svg')).write_text(H+b+'</svg>')

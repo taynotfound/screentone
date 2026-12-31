@@ -19,6 +19,7 @@ Overlay {
                 "Ctrl Alt Space", "Claude app", "Super Shift 1–9", "Send to workspace",
                 "Ctrl Shift Space", "Command Code", "Super M", "Swap with middle",
                 "Super N", "Quick panel", "Super Space", "Float window",
+                "Super V", "Clipboard history", "Super Ctrl ←→", "Next workspace",
                 "Super ,", "Settings", "Super F", "Fullscreen",
                 "Print", "Screenshot", "Super Q, Alt F4", "Close window",
                 "Super Shift S", "Screenshot area", "Super L", "Lock",
