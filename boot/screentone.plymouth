@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Screentone
+Description=Dot hills that rise while the PC starts
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/screentone
+ScriptFile=/usr/share/plymouth/themes/screentone/screentone.script

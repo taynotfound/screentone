@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import Quickshell
 import Quickshell.Io
 
 ColumnLayout {
@@ -31,6 +32,7 @@ ColumnLayout {
         Line { text: "Coloured greys"; sub: "A hint of the accent in every surface"; Switch { key: "tint" } }
         Line { text: "Animations"; sub: "Off in game mode anyway"; Switch { key: "motion" } }
     }
+    Group { Line { text: "Boot screen"; sub: "Gets these colours too, asks for your password"; Btn { text: "Match"; onClicked: Quickshell.execDetached(["kitty", "--hold", "sh", "-c", 'bash "$(cat ~/.config/tay-shell/source)/login-boot.sh"']) } } }
     Label { text: "Terminal, editor, apps, lock and login screen follow along."; Layout.leftMargin: 4; Layout.topMargin: -16; color: Cfg.dim; font.pixelSize: 13 }
     Group {
         title: "Windows"

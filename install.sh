@@ -13,13 +13,7 @@ if [ "${1:-}" != --config-only ]; then
     sudo udevadm control --reload; sudo modprobe uinput; sudo udevadm trigger --settle /dev/uinput
     systemctl --user daemon-reload; systemctl --user start ydotool
   fi
-  if command -v sddm >/dev/null; then   # login screen
-    L=/usr/share/sddm/themes/tay; sudo mkdir -p "$L" /etc/sddm.conf.d
-    sudo cp sddm/* quickshell/tay/DotText.qml quickshell/tay/wall.frag.qsb fonts/*.ttf "$L/"
-    # The desktop writes its colours into this one file, and only this user may.
-    [ -e "$L/theme.conf.user" ] || sudo cp sddm/theme.conf "$L/theme.conf.user"; sudo chown "$(id -un)" "$L/theme.conf.user"
-    printf '[Theme]\nCurrent=tay\n' | sudo tee /etc/sddm.conf.d/tay.conf >/dev/null
-  fi
+  bash login-boot.sh
 fi
 put() { # source, target
   mkdir -p "$(dirname "$2")"
@@ -64,5 +58,6 @@ if command -v gsettings >/dev/null; then
   g color-scheme prefer-dark; g gtk-theme adw-gtk3-dark; g accent-color purple; g icon-theme breeze-dark; g font-name 'Maerz 11'; g monospace-font-name 'JetBrainsMono Nerd Font 11'
 fi
 bash sound-theme.sh
+pwd > "$C/tay-shell/source"   # Settings updates from here
 rm -f "$C/tay-shell/theme.json"   # so the shell gives the fresh configs its colours again
 echo "Done. Pick Hyprland on the login screen, or run: start-hyprland"
