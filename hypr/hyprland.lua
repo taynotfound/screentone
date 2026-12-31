@@ -22,7 +22,7 @@ if main then
   hl.config({ cursor = { default_monitor = main } })
 end
 
-hl.env("XCURSOR_SIZE", "24")
+hl.env("XCURSOR_SIZE", string.format("%d", num("pointer", 24)))
 hl.env("QT_QPA_PLATFORMTHEME", "kde")
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 
@@ -34,6 +34,8 @@ hl.on("hyprland.start", function()
 end)
 
 local gap = num("gap", 4)
+local filter = look:match('"filter"%s*:%s*"(%a+)"')   -- colours for colour-blind eyes
+if filter == "none" then filter = nil end
 hl.config({
   general = {
     gaps_in = gap / 2, gaps_out = gap, border_size = num("border", 2), layout = "master",
@@ -45,6 +47,7 @@ hl.config({
   decoration = {
     rounding = num("radius", 10), rounding_power = 2,
     shadow = { enabled = false }, blur = { enabled = false },
+    screen_shader = filter and home .. "/.config/quickshell/tay/filters/" .. filter .. ".frag" or "",
   },
   animations = { enabled = bool("motion", true) },
   input = {
