@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="#install">Install</a> &nbsp;&nbsp; <a href="#keys">Keys</a> &nbsp;&nbsp; <a href="#files">Files</a> &nbsp;&nbsp; <a href="#made-with-ai">Made with AI</a>
+  <a href="https://taynotfound.github.io/screentone/">Website</a> &nbsp;&nbsp; <a href="#install">Install</a> &nbsp;&nbsp; <a href="#keys">Keys</a> &nbsp;&nbsp; <a href="#files">Files</a> &nbsp;&nbsp; <a href="#made-with-ai">Made with AI</a>
 </p>
 
 ![A short recording: the hills after login, the launcher, two windows, the quick panel, then other colours and the light theme](screenshots/film.webp)
@@ -65,7 +65,7 @@ Then choose Hyprland on the login screen. Your old settings are kept next to the
 
 The script also installs the matching start and login screens. Run `./login-boot.sh` again after changing colours to update them.
 
-To build an installer image for a whole PC, run `iso/build.sh`. That installer erases the disk you choose.
+For an empty PC there is an [installer image](https://github.com/taynotfound/screentone/releases/latest) that brings CachyOS along. It erases the disk you choose. GitHub builds a fresh one every month; `iso/build.sh` builds it on your own PC.
 
 <h2 id="keys">
   <picture>
