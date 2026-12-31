@@ -22,6 +22,10 @@ An opinionated flavour of CachyOS: Hyprland, one purple, and dots everywhere.
 
 | Keys | What |
 |---|---|
+| Print | Screenshot: drag an area or click a window, then draw, hide, pin, read the text, or record it as a video or GIF |
+| Alt+Tab | Switch windows, with live pictures |
+| Super+^ | A terminal that drops down from the top (the key left of 1) |
+| Super+Ctrl+wheel | Magnifier |
 | Super+Tab | Every workspace with live windows. Drag a window to move it |
 | Super | Apps, sums (`15% of 80`, `5 ft to cm`), timers (`timer 10 tea`) |
 | Super+. | Emoji by name |
@@ -30,6 +34,8 @@ An opinionated flavour of CachyOS: Hyprland, one purple, and dots everywhere.
 | Super+Shift+P | Pick a colour from the screen |
 | Super+Shift+R | Record an area, or click a screen. Again to stop |
 | Super+G | Game mode: no animations anywhere (windows, desktop, apps) and no pop-ups. Comes on by itself for fullscreen games |
+
+Click the clock for a calendar and quick timers. Every sound, from login to the camera click, is made by `sounds.py`; Settings, Sound turns them down or off.
 
 ## Install
 

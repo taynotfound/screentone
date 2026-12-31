@@ -66,7 +66,7 @@ Overlay {
                     { icon: "settings", label: "Settings", on: false, go: () => Ui.page = Ui.lastPage },
                     { icon: "game", label: "Game mode", on: Game.on, go: () => Game.manual = !Game.manual },
                     { icon: "record", label: Rec.on ? "Stop" : "Record", on: Rec.on, go: () => { Ui.open = ""; Rec.toggle(); } },
-                    { icon: "scan", label: "Copy text", on: false, go: () => Ui.tool("text") },
+                    { icon: "scan", label: "Screenshot", on: false, go: () => { Ui.open = ""; Snip.start(); } },
                     { icon: "drop", label: "Colour", on: false, go: () => Ui.tool("color") }
                 ]
                 Tap {

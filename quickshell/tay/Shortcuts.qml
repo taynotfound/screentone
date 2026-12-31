@@ -4,7 +4,7 @@ import QtQuick.Layouts
 Overlay {
     id: root
     name: "keys"
-    card.width: 720; card.height: grid.implicitHeight + 96
+    card.width: 800; card.height: grid.implicitHeight + 96
     card.x: (width - card.width) / 2; card.y: (height - card.height) / 2
     Label { x: 26; y: 20; text: "Shortcuts"; font.pixelSize: 21; font.weight: Font.DemiBold }
     GridLayout {
@@ -24,8 +24,9 @@ Overlay {
                 "Super .", "Emoji", "Super Shift P", "Pick a colour",
                 "Super G", "Game mode", "Super Shift R", "Record, again stops",
                 "Super ,", "Settings", "Super F", "Fullscreen",
-                "Print", "Screenshot", "Super Q, Alt F4", "Close window",
-                "Super Shift S", "Screenshot area", "Super L", "Lock",
+                "Print, Super Shift S", "Screenshot, draw, pin", "Super Q, Alt F4", "Close window",
+                "Super ^", "Drop-down terminal", "Super L", "Lock",
+                "Super Ctrl wheel", "Magnifier", "Alt Tab", "Switch windows",
                 "Super C", "Talk to Claude", "Super Shift C", "Type to Claude",
                 "Esc Esc", "Stop Claude", "Super + and −", "Brightness"
             ]
