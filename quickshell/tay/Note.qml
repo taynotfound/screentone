@@ -26,7 +26,6 @@ Rectangle {
         id: feet
         x: 52; y: body.y + body.height + 8; spacing: 4
         visible: root.acts.length > 0 || root.more > 0 || (root.note?.hasInlineReply ?? false)
-        component Word: Tap { id: w; property string text; tip: text; width: wl.implicitWidth + 20; height: 28; Label { id: wl; anchors.centerIn: parent; text: w.text; color: Cfg.accent; font.pixelSize: 14 } }
         Word { visible: root.note?.hasInlineReply ?? false; text: "Reply"; onClicked: Notes.replying = root.replying ? null : root.note }
         Repeater { model: root.acts; Word { required property var modelData; text: modelData.text; onClicked: modelData.invoke() } }
         Word { visible: root.more > 0; text: root.more + " more"; onClicked: root.moreClicked() }
