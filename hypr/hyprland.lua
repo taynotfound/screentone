@@ -169,9 +169,10 @@ hl.window_rule({ name = "steam-dialogs", match = { class = "^steam$", title = "^
 hl.window_rule({ name = "settings", match = { class = "^org.quickshell$", title = "^Settings$" }, float = true, size = "960 700", center = true })
 hl.window_rule({ name = "pip", match = { title = "^Picture-in-Picture$" }, float = true, pin = true })
 
+-- Not Discord: its updater comes first, so its real window would count as a popup.
 -- Popups pop up. Browsers and web apps open floating, because only then a window shows the size it asked for.
 -- A small second window stays in the middle, everything else goes to its tile at once.
-local popups, asks = { "firefox", "librewolf", "zen", "chromium", "google-chrome", "brave-browser", "vivaldi-stable", "microsoft-edge", "discord", "com.anthropic.Claude", "claude-desktop" }, {}
+local popups, asks = { "firefox", "librewolf", "zen", "chromium", "google-chrome", "brave-browser", "vivaldi-stable", "microsoft-edge", "com.anthropic.Claude", "claude-desktop" }, {}
 for _, c in ipairs(popups) do asks[c] = true end
 hl.window_rule({ name = "popups", match = { class = "^(" .. table.concat(popups, "|") .. ")$" }, float = true, center = true })
 hl.on("window.open", function(w)
