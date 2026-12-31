@@ -30,13 +30,13 @@ PanelWindow {
             if (!win.mine) return;
             win.write();
             const s = Qt.rect(Snip.sel.x, Snip.sel.y, Snip.sel.width, Snip.sel.height), dpr = win.devicePixelRatio, x = win.screen.x + s.x, y = win.screen.y + s.y;
-            const forever = how === "copy" || how === "save";
+            const forever = how === "save" || how === "copy" && Cfg.s.snipSave;
             const file = forever ? Cfg.home + "/Pictures/Screenshots/" + Qt.formatDateTime(new Date(), "yyyy-MM-dd HH-mm-ss") + ".png" : Quickshell.env("XDG_RUNTIME_DIR") + "/tay-pin-" + Date.now() + ".png";
             Qt.callLater(() => art.grabToImage(r => {
                 const ok = r.saveToFile(file);
                 Snip.close();
                 if (!ok) return Quickshell.execDetached(["notify-send", "-a", "Screenshot", "-u", "critical", "Could not save the picture", file]);
-                if (forever) Snip.keep(file, how === "copy");
+                if (forever || how === "copy") Snip.keep(file, how === "copy" ? (forever ? "shot" : "copied") : "saved");
                 else if (how === "pin") Snip.pin(file, x, y, s.width, s.height);
                 else Quickshell.execDetached(["bash", Quickshell.shellPath("tools.sh"), "text", file]);
             }, Qt.size(Math.round(s.width * dpr), Math.round(s.height * dpr))));
@@ -192,7 +192,7 @@ PanelWindow {
                 Gap {}
                 Act { icon: "close"; tip: "Close  (Esc)"; onClicked: Snip.close() }
                 Act { icon: "save"; tip: "Save only  (Ctrl S)"; onClicked: Snip.finish("save") }
-                Act { icon: "check"; tip: "Copy and save  (Enter)"; onClicked: Snip.finish("copy") }
+                Act { icon: "check"; tip: Cfg.s.snipSave ? "Copy and save  (Enter)" : "Copy  (Enter)"; onClicked: Snip.finish("copy") }
             }
             Rectangle {
                 visible: !!win.tipText; anchors.horizontalCenter: parent.horizontalCenter; y: bar.y + bar.height + 34 < win.height ? parent.height + 5 : -31

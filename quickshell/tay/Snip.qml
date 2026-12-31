@@ -48,10 +48,10 @@ Singleton {
             }
         }
     }
-    // Copy, and keep a file. The note opens it.
-    function keep(file, copy) {
+    // how: copied (no file kept), shot (copied and saved) or saved. The message opens or saves it.
+    function keep(file, how) {
         Sfx.play("shutter", "soundKeys", true);
-        Quickshell.execDetached(["bash", Quickshell.shellPath("tools.sh"), copy ? "shot" : "saved", file]);
+        Quickshell.execDetached(["bash", Quickshell.shellPath("tools.sh"), how, file]);
     }
     function pin(file, x, y, w, h) { pins = [...pins, { file: file, x: x, y: y, w: w, h: h, id: Date.now() }]; }
     function unpin(p) { pins = pins.filter(q => q.id !== p.id); Quickshell.execDetached(["rm", "-f", p.file]); }

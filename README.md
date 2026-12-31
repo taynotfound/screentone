@@ -22,7 +22,7 @@ An opinionated flavour of CachyOS: Hyprland, one purple, and dots everywhere.
 
 | Keys | What |
 |---|---|
-| Print | Screenshot: drag an area or click a window, then draw, hide, pin, read the text, or record it as a video or GIF |
+| Print | Screenshot, copied and saved only if you want: drag an area or click a window, then draw, hide, pin, read the text, or record it as a video or GIF |
 | Alt+Tab | Switch windows, with live pictures |
 | Super+^ | A terminal that drops down from the top (the key left of 1) |
 | Super+Ctrl+wheel | Magnifier |

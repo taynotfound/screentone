@@ -38,6 +38,12 @@ record)
   fi
   if [ -s "$file" ]; then (exec >/dev/null; [ "$(say -A default=Play "Recording saved" "${file/#$HOME/\~}")" = default ] && xdg-open "$file") & disown
   else say -u critical "Recording failed" "$(tail -2 "$tmp/log")"; fi ;;
+copied) # only in the clipboard; the file goes away unless Save is clicked
+  trap 'rm -rf "$tmp" "$2"' EXIT
+  wl-copy --type image/png < "$2"
+  [ "$(say -a Screenshot -i "$2" -A save=Save "Copied")" = save ] || exit 0
+  dir=$HOME/Pictures/Screenshots; mkdir -p "$dir"; file=$dir/$(date +'%F %H-%M-%S').png
+  if cp "$2" "$file"; then say -i "$file" "Saved" "${file/#$HOME/\~}"; else say -u critical "Could not save the picture" "$file"; fi ;;
 shot|saved)
   [ "$1" = shot ] && wl-copy --type image/png < "$2"
   [ "$(say -a Screenshot -i "$2" -A default=Open "$([ "$1" = shot ] && echo "Copied and saved" || echo Saved)" "${2/#$HOME/\~}")" = default ] && xdg-open "$2" ;;

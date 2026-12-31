@@ -64,6 +64,7 @@ Singleton {
             property string wallMotion: "calm"
             property bool night: false   // only its own switch may turn this on
             property int nightTemp: 1000
+            property bool snipSave: false   // copied screenshots are saved as files too
             property bool quiet: false
             property list<string> mutedApps: []
             property bool sounds: true

@@ -35,6 +35,7 @@ ColumnLayout {
         Line { text: "Apps"; Btn { text: "Add or remove"; onClicked: Quickshell.execDetached(["octopi"]) } }
         // Only on PCs with a home-backup service of their own
         Line { visible: root.backup !== ""; text: "Home backup"; sub: root.backup; Btn { enabled: root.backup !== "Running now"; text: "Back up now"; onClicked: { Quickshell.execDetached(["systemctl", "--user", "start", "--no-block", "home-backup.service"]); root.backup = "Running now"; } } }
+        Line { text: "Save every screenshot"; sub: "Off: it is only copied, and the message has a Save button"; Switch { key: "snipSave" } }
         Line { text: "Snapshots"; sub: "Go back to an earlier state"; Btn { text: "Open"; onClicked: Quickshell.execDetached(["btrfs-assistant"]) } }
     }
 }
