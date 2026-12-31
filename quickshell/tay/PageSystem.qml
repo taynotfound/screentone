@@ -7,6 +7,7 @@ import Quickshell.Services.UPower
 GridLayout {
     id: root
     property var facts: []
+    property string backup: ""
     columns: 2; rowSpacing: 14; columnSpacing: 10
     Process {
         running: true
@@ -23,5 +24,15 @@ GridLayout {
     Head { text: "Look after it" }
     Name { text: "Updates" } Btn { text: "Install updates"; onClicked: Quickshell.execDetached(["kitty", "--hold", "sh", "-c", "if command -v paru >/dev/null; then paru; else sudo pacman -Syu; fi"]) }
     Name { text: "Apps" } Btn { text: "Install or remove apps"; onClicked: Quickshell.execDetached(["octopi"]) }
+    // Only on PCs with a home-backup service of their own
+    Name { visible: root.backup !== ""; text: "Home backup" }
+    RowLayout { visible: root.backup !== ""; spacing: 12
+        Btn { enabled: root.backup !== "Running now"; text: "Back up now"; onClicked: { Quickshell.execDetached(["systemctl", "--user", "start", "--no-block", "home-backup.service"]); root.backup = "Running now"; } }
+        Label { text: root.backup; color: Cfg.dim; font.pixelSize: 14 } }
+    Process {
+        running: true
+        command: ["sh", "-c", "systemctl --user cat home-backup.service >/dev/null 2>&1 || exit 0; s=$(systemctl --user show home-backup.service -p ActiveState --value); r=$(systemctl --user show home-backup.service -p Result --value); l=$(ls -d /run/media/\"$USER\"/*/home-backups/20*_* 2>/dev/null | sort | tail -1); if [ \"$s\" = activating ]; then echo 'Running now'; elif [ \"$r\" != success ]; then echo 'The last one failed'; elif [ -n \"$l\" ]; then echo \"Last: $(basename \"$l\" | sed -E 's/_(..)(..).*/, \\1:\\2/')\"; else echo 'None yet'; fi"]
+        stdout: StdioCollector { onStreamFinished: root.backup = text.trim() }
+    }
     Name { text: "Snapshots" } Btn { text: "Go back to an earlier state"; onClicked: Quickshell.execDetached(["btrfs-assistant"]) }
 }
