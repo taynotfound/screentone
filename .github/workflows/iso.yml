@@ -1,0 +1,63 @@
+# Builds the installer image. A change to the installer only gets a test build. The monthly run, a run by hand and a tag
+# starting with v also publish it as a release.
+name: Installer image
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+    paths: ["iso/**", "install.sh", "login-boot.sh", "packages.txt", ".github/workflows/iso.yml"]
+  schedule: [{ cron: "0 4 1 * *" }]
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: "iso-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - name: Make room
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL; df -h /
+      - name: Build
+        run: |
+          mkdir -p out
+          docker run --rm --privileged -v "$PWD:/src:ro" -v "$PWD/out:/out" cachyos/cachyos:latest bash -euc '
+            pacman -Syu --noconfirm --needed archiso git base-devel squashfs-tools python jq sudo
+            useradd -m build; echo "build ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/build
+            cp -r /src /home/build/screentone; rm -rf /home/build/screentone/out; chown -R build: /home/build/screentone /out
+            runuser -u build -- env HOME=/home/build bash /home/build/screentone/iso/build.sh /out'
+          sudo chown -R "$USER" out; ls -la out; df -h /
+      - name: Split it, because GitHub takes at most 2 GB per file
+        run: |
+          cd out; iso=$(ls *.iso); sha256sum "$iso" > SHA256SUMS
+          split -b 1900M --numeric-suffixes=1 -a 1 "$iso" "$iso.part"; rm "$iso"; ls -la
+      - uses: actions/upload-artifact@v7
+        with: { name: screentone-iso, path: out, retention-days: 3, compression-level: 0, if-no-files-found: error }
+  release:
+    needs: build
+    if: github.event_name != 'push' || startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { name: screentone-iso, path: out }
+      - name: Publish
+        env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
+        run: |
+          cd out; iso=$(cut -c67- SHA256SUMS); tag=${GITHUB_REF_NAME}; [ "$GITHUB_REF_TYPE" = tag ] || tag=iso-$(date +%Y.%m.%d)
+          cat > ../notes.md <<N
+          Installs CachyOS with Screentone. **It erases the disk you choose.** Your PC has to start in UEFI mode, and it needs internet.
+
+          Download all parts and put them together:
+
+              cat $iso.part* > $iso
+              sha256sum -c SHA256SUMS
+
+          On Windows: \`copy /b $iso.part1+$iso.part2 $iso\`
+
+          Then write the image to a USB stick, for example with [Ventoy](https://www.ventoy.net) or [Impression](https://flathub.org/apps/io.gitlab.adhami3310.Impression).
+
+          Built by GitHub from commit ${GITHUB_SHA::7}, but not started or tested there. Unofficial, not made or supported by the CachyOS team.
+          N
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "Installer image ${tag#iso-}" --notes-file ../notes.md --target "$GITHUB_SHA"
+          gh release upload "$tag" * --clobber
