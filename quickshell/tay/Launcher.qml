@@ -53,7 +53,7 @@ Overlay {
         const out = DesktopEntries.applications.values.filter(e => !e.noDisplay)
             .map(e => ({ e: e, s: score(e.name, (e.genericName ?? "") + " " + (e.keywords ?? []).join(" ")) })).filter(r => r.s > 0)
             .map(({ e, s }) => ({ s: s + (pins.includes(e) ? 0.5 : 0), name: e.name, sub: e.genericName || e.comment || "", app: e }));
-        if (query) for (const a of actions) out.push({ s: score(a.name, "") , name: a.name, sub: "", act: a });
+        if (query) for (const a of [...actions, ...Layouts.list.map(l => ({ name: "Layout " + l.name, icon: "layout", run: () => Layouts.open(l.name) }))]) out.push({ s: score(a.name, "") , name: a.name, sub: "", act: a });
         return out.filter(r => r.s > 0).sort((a, b) => b.s - a.s || a.name.localeCompare(b.name)).slice(0, 7);
     }
     function go(r) { if (!r) return; Ui.open = ""; r.app ? r.app.execute() : r.act.run(); }

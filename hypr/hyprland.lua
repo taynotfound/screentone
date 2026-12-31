@@ -145,6 +145,7 @@ hl.bind("SUPER + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 for i = 1, 9 do
   hl.bind("SUPER + " .. i, hl.dsp.focus({ workspace = i }))
   hl.bind("SUPER + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
+  hl.bind("SUPER + CTRL + " .. i, ui("layout " .. i))
 end
 hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })

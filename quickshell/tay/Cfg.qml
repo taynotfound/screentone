@@ -86,6 +86,7 @@ Singleton {
             property string claudeModel: "sonnet"
             property int claudeVoice: 0
             property int claudeSpeed: 110
+            property string layoutStart: ""   // layout opened at login
             property list<string> pinned: ["org.kde.dolphin", "firefox", "discord", "claude-desktop", "kitty"]
         }
     }

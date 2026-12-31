@@ -107,17 +107,7 @@ Overlay {
                     Slide { Layout.fillWidth: true; label: "Echo volume"; value: Echo.volume; onMoved: v => Echo.setVolume(v) }
                     Label { text: Math.round(Echo.volume * 100); font.family: "Maerz Mono"; Layout.preferredWidth: 30; horizontalAlignment: Text.AlignRight }
                 }
-                Rectangle {
-                    Layout.fillWidth: true; implicitHeight: 36; radius: Math.min(Cfg.s.radius, 18); color: Cfg.bg; border.width: 1; border.color: words.activeFocus ? Cfg.accent : Cfg.line
-                    TextInput {
-                        id: words
-                        anchors { fill: parent; leftMargin: 12; rightMargin: 12 }
-                        verticalAlignment: Text.AlignVCenter; clip: true; maximumLength: 80; color: Cfg.text; font.family: "Maerz"; font.pixelSize: 14
-                        Accessible.name: "Say on the Echo"
-                        onAccepted: { Echo.say(text); text = ""; }
-                        Label { anchors.verticalCenter: parent.verticalCenter; visible: !words.text; text: "Say something in that room"; color: Cfg.dim; font.pixelSize: 14 }
-                    }
-                }
+                Field { Layout.fillWidth: true; hint: "Say something in that room"; input.maximumLength: 80; onSent: { Echo.say(text); text = ""; } }
                 Label { visible: !!Echo.note; text: Echo.note; color: Cfg.dim; font.pixelSize: 13 }
             }
         }
