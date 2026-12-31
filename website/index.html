@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Screentone, an unofficial flavour of CachyOS</title>
-<meta name="description" content="A Linux desktop drawn in dots. One colour, one font, and a settings app for everything. An unofficial flavour of CachyOS.">
+<meta name="description" content="CachyOS with Hyprland, and a bar, launcher and settings app made for it. Unofficial.">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="icon.svg">
 <link rel="preload" href="fonts/Maerz-Regular.ttf" as="font" type="font/ttf" crossorigin>
@@ -16,8 +16,8 @@
   <canvas id="hills" aria-hidden="true"></canvas>
   <h1 id="name">Screentone</h1>
   <div class="intro" id="intro">
-    <p>A Linux desktop drawn in dots. More light, bigger dots. An unofficial flavour of CachyOS.</p>
-    <p class="go"><a class="button" href="#install">Install it</a> <a href="#film">Watch it for 32 seconds</a></p>
+    <p>My Linux desktop: CachyOS with Hyprland, and a bar, launcher and settings app made for it. Unofficial.</p>
+    <p class="go"><a class="button" href="#install">Install</a> <a href="#film">Video</a></p>
   </div>
   <form class="colours" id="colours" aria-label="Colours of this page">
     <div class="pick" role="group" aria-label="Theme">
@@ -32,61 +32,40 @@
       <label style="--c:#f2a65a"><input type="radio" name="accent" value="#f2a65a"><span>Orange</span></label>
       <label style="--c:#f06a7a"><input type="radio" name="accent" value="#f06a7a"><span>Red</span></label>
     </div>
-    <p>One click changes the whole desktop, from the start screen to the text editor. Here it changes the page.</p>
+    <p>The same switch is in Settings. There it also recolours the terminal, the editor and the login screen.</p>
   </form>
 </header>
 
 <main>
   <section class="film" id="film">
-    <h2>What it looks like when you use it</h2>
     <video src="pictures/film.mp4" poster="pictures/desktop-dark.webp" width="1600" height="900" controls muted loop playsinline preload="none" aria-label="Screen recording without sound: the hills rise after login, a sum in the launcher, two windows, the quick panel, then the colours change from purple to orange to a light theme"></video>
   </section>
 
-  <section class="wide">
-    <div class="say">
-      <h2>The middle is wide</h2>
-      <p>Your main window takes the centre half of a wide screen. The others go left and right. This page does the same.</p>
-      <p>Save where everything sits as a layout, and one key puts it all back.</p>
-    </div>
-    <img data-shot="windows" src="pictures/windows-dark.webp" width="1920" height="1080" loading="lazy" alt="Three windows: the wide one in the middle, a narrow one on each side">
-    <dl class="keys">
-      <div><dt><kbd>Super</kbd> <kbd>Tab</kbd></dt><dd>Every workspace, with live windows you can drag</dd></div>
-      <div><dt><kbd>Alt</kbd> <kbd>Tab</kbd></dt><dd>Switch windows by their picture</dd></div>
-      <div><dt><kbd>Super</kbd> <kbd>Ctrl</kbd> <kbd>1</kbd></dt><dd>Open a saved layout</dd></div>
-      <div><dt><kbd>Super</kbd> <kbd>G</kbd></dt><dd>Game mode: no animations, no pop-ups</dd></div>
-    </dl>
-  </section>
-
-  <section class="wide">
-    <div class="say">
-      <h2>One key finds it</h2>
-      <p>Tap Super and type. It opens apps, does sums, converts units and starts timers.</p>
-    </div>
-    <img data-shot="launcher" src="pictures/launcher-dark.webp" width="1000" height="562" loading="lazy" alt="The launcher with 15% of 80 typed in, and the answer 12 below">
-    <dl class="keys">
-      <div><dt><kbd>15% of 80</kbd></dt><dd>12, and Enter copies it</dd></div>
-      <div><dt><kbd>5 ft to cm</kbd></dt><dd>Lengths, weights and temperatures</dd></div>
-      <div><dt><kbd>timer 10 tea</kbd></dt><dd>Rings in ten minutes</dd></div>
-    </dl>
-  </section>
-
-  <section class="wide">
-    <div class="say">
-      <h2>Settings are an app</h2>
-      <p>You never have to open a text file. Screens, sound, bars, keys, Bluetooth and network are all in one window.</p>
-    </div>
-    <img data-shot="settings" src="pictures/settings-dark.webp" width="1320" height="742" loading="lazy" alt="The Look page of the settings app, with theme, accent, corners and wallpaper">
-    <dl class="keys">
-      <div><dt>A safe way back</dt><dd>A screen change undoes itself after 15 seconds unless you keep it</dd></div>
-      <div><dt>A bar per screen</dt><dd>Any side, any order, or none</dd></div>
-      <div><dt>Undo for updates</dt><dd>One button brings the last version back, and your own changes stay</dd></div>
-    </dl>
+  <section class="text">
+    <p>Screentone is named after the dot sheets used for shading in manga. The wallpaper, the clock, the sliders and the globe in the terminal are all drawn that way.</p>
+    <p>With three windows open, the main one gets the middle half of the screen and the other two sit beside it. If you like how things are arranged, save it as a layout and open it again later with Super+Ctrl and a number.</p>
+    <figure><img data-shot="windows" src="pictures/windows-dark.webp" width="1920" height="1080" loading="lazy" alt="Three windows: the wide one in the middle, a narrow one on each side"><figcaption>Neovim, the globe, and this project's git log</figcaption></figure>
+    <p>Pressing Super opens the launcher. It starts programs, and it also understands things like <kbd>15% of 80</kbd>, <kbd>5 ft to cm</kbd> and <kbd>timer 10 tea</kbd>.</p>
+    <p>There is a real settings app for screens, sound, bars, mouse, keyboard, Bluetooth, network, colours and updates. If you change a screen and it goes black, wait 15 seconds and it goes back. An update can be undone from there too, and it leaves files you edited yourself alone.</p>
+    <figure><img data-shot="settings" src="pictures/settings-dark.webp" width="1320" height="742" loading="lazy" alt="The Look page of the settings app, with theme, accent, corners and wallpaper"><figcaption>Settings, Look</figcaption></figure>
+    <p>Your phone can show up in the quick panel through KDE Connect, with its battery and a button to make it ring. Notifications are grouped by app, and you can mute single apps. Desktop widgets for music, weather, timers and system load exist but are off at first. Screenshots go to the clipboard and are only saved if you press Save.</p>
+    <h2>Keys</h2>
+    <table class="keys">
+      <tr><th scope="row"><kbd>Super</kbd></th><td>Launcher</td></tr>
+      <tr><th scope="row"><kbd>Super</kbd> <kbd>Enter</kbd></th><td>Terminal</td></tr>
+      <tr><th scope="row"><kbd>Super</kbd> <kbd>N</kbd></th><td>Quick panel: sound, music, notifications</td></tr>
+      <tr><th scope="row"><kbd>Super</kbd> <kbd>Tab</kbd></th><td>All workspaces, windows can be dragged between them</td></tr>
+      <tr><th scope="row"><kbd>Super</kbd> <kbd>Ctrl</kbd> <kbd>1</kbd> to <kbd>9</kbd></th><td>Open a saved layout</td></tr>
+      <tr><th scope="row"><kbd>Super</kbd> <kbd>G</kbd></th><td>Game mode, turns off animations and pop-ups</td></tr>
+      <tr><th scope="row"><kbd>Print</kbd></th><td>Screenshot, with drawing, text recognition and recording</td></tr>
+      <tr><th scope="row"><kbd>Super</kbd> <kbd>F1</kbd></th><td>The rest of the list</td></tr>
+    </table>
   </section>
 
   <section class="sounds">
     <div class="say">
-      <h2>Four sets of sounds</h2>
-      <p>All made for this desktop. Press a dot to hear one. In Settings you can also use your own files.</p>
+      <h2>Sounds</h2>
+      <p>There are four sets. Press a dot to hear one. Your own files work too.</p>
     </div>
     <table>
       <thead><tr><td></td><th scope="col">Login</th><th scope="col">Message</th><th scope="col">Camera</th><th scope="col">Timer</th><th scope="col">Error</th></tr></thead>
@@ -94,23 +73,9 @@
     </table>
   </section>
 
-  <section class="rest">
-    <h2>Also in it</h2>
-    <dl>
-      <div><dt>Your phone</dt><dd>Battery, messages, files and a button that makes it ring, through KDE Connect.</dd></div>
-      <div><dt>Screenshots</dt><dd>Drag an area, then draw on it, hide a name, read the text or record a video. Nothing is saved unless you say so.</dd></div>
-      <div><dt>Widgets</dt><dd>Music, weather, timers and how busy the PC is. Drag them where you like, or leave them off.</dd></div>
-      <div><dt>Messages</dt><dd>Grouped by app. Answer in place, or mute one app.</dd></div>
-      <div><dt>Themes</dt><dd>Dark, light, by the time of day, or a colour taken from your wallpaper.</dd></div>
-      <div><dt>Start to finish</dt><dd>The same hills rise at start, wait behind the login and sink at shutdown.</dd></div>
-      <div><dt>Magnifier</dt><dd>Hold Super and Ctrl, then turn the wheel.</dd></div>
-      <div><dt>It leaves you alone</dt><dd>Nothing dims, warms or locks the screen unless you ask for it.</dd></div>
-    </dl>
-  </section>
-
   <section class="install" id="install">
     <div class="say">
-      <h2>Install it</h2>
+      <h2>Install</h2>
       <p>You need CachyOS or Arch. Run this as your normal user, then choose Hyprland on the login screen.</p>
       <p>Your old settings stay next to the new ones, with <code>.before-tay</code> at the end of their name.</p>
     </div>
@@ -118,10 +83,14 @@
 cd screentone
 ./install.sh</code></pre><button type="button" id="copy">Copy</button></div>
   </section>
+  <section class="text made" id="made">
+    <h2>Made with AI</h2>
+    <p>Most of the code and this page were written with Claude, an AI by Anthropic. The ideas, the look and the decisions are Tay's. If something looks odd or breaks, please <a href="https://github.com/taynotfound/screentone/issues">report it</a>.</p>
+  </section>
 </main>
 
 <footer>
-  <p>Unofficial. Not made, checked or supported by the CachyOS team. Please report problems to <a href="https://github.com/taynotfound/screentone/issues">Screentone</a>, not to them.</p>
+  <p>Unofficial. Not made, checked or supported by the CachyOS team. Please do not report Screentone problems to them.</p>
   <p>Code under the MIT licence. Maerz fonts under the SIL Open Font License 1.1.</p>
 </footer>
 </body>
