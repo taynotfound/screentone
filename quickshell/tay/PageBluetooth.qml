@@ -12,7 +12,7 @@ GridLayout {
     Name { visible: !!root.ad; text: "Bluetooth" }
     Pick { visible: !!root.ad; value: root.ad?.enabled; options: [[true, "On"], [false, "Off"]]; onPicked: v => { root.ad.enabled = v; } }
     Name { visible: !!root.ad?.enabled; text: "Find devices" }
-    Pick { visible: !!root.ad?.enabled; value: root.ad?.discovering; options: [[true, "Search"], [false, "Stop"]]; onPicked: v => { root.ad.discovering = v; } }
+    Btn { visible: !!root.ad?.enabled; text: root.ad?.discovering ? "Stop searching" : "Search"; onClicked: root.ad.discovering = !root.ad.discovering }
     Hint { visible: !!root.ad?.enabled && !root.devs.length; text: root.ad?.discovering ? "Searching. Put the device in pairing mode." : "No devices yet. Press Search." }
     Repeater {
         model: root.ad?.enabled ? root.devs : []
