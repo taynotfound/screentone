@@ -171,7 +171,7 @@ hl.bind("XF86AudioPrev", run("playerctl previous"), { locked = true })
 -- Games go fullscreen without borders; small dialogs float.
 hl.window_rule({ name = "no-self-maximize", match = { class = ".*" }, suppress_event = "maximize" })
 hl.window_rule({ name = "steam-dialogs", match = { class = "^steam$", title = "^(Friends List|Steam Settings)$" }, float = true })
-hl.window_rule({ name = "settings", match = { class = "^org.quickshell$", title = "^Settings$" }, float = true, size = "960 700", center = true })
+hl.window_rule({ name = "settings", match = { class = "^org.quickshell$", title = "^(Settings|Welcome)$" }, float = true, size = "960 700", center = true })
 hl.window_rule({ name = "pip", match = { title = "^Picture-in-Picture$" }, float = true, pin = true })
 
 -- Not Discord: its updater comes first, so its real window would count as a popup.

@@ -5,7 +5,7 @@ ColumnLayout {
     spacing: 24
     Group {
         title: "Keyboard"
-        Line { text: "Layout"; Drop { key: "kbLayout"; options: [["de", "German"], ["us", "English (US)"], ["gb", "English (UK)"], ["at", "Austrian"], ["ch", "Swiss"]] } }
+        Line { text: "Layout"; Drop { key: "kbLayout"; options: Cfg.keyboards } }
         Line { text: "Repeat starts after"; Num { key: "keyDelay"; from: 150; to: 1000; step: 50; unit: " ms" } }
         Line { text: "Repeat speed"; Num { key: "keyRate"; from: 10; to: 80; step: 5; unit: "/s" } }
         Line { text: "Num Lock on at start"; Switch { key: "numlock" } }

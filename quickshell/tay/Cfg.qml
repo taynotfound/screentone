@@ -48,6 +48,8 @@ Singleton {
     readonly property var widgetsNow: { try { return JSON.parse(opts.widgets); } catch (e) { return {}; } }
     function widget(kind) { return widgetsNow[kind] ?? null; }
     function setWidget(kind, spot) { const all = JSON.parse(JSON.stringify(widgetsNow)); if (spot) all[kind] = spot; else delete all[kind]; opts.widgets = JSON.stringify(all); }
+    readonly property var keyboards: [["de", "German"], ["us", "English (US)"], ["gb", "English (UK)"], ["at", "Austrian"], ["ch", "Swiss"], ["fr", "French"], ["be", "Belgian"], ["es", "Spanish"], ["it", "Italian"], ["pt", "Portuguese"], ["br", "Brazilian"], ["nl", "Dutch"],
+        ["pl", "Polish"], ["cz", "Czech"], ["se", "Swedish"], ["no", "Norwegian"], ["dk", "Danish"], ["fi", "Finnish"], ["tr", "Turkish"], ["hu", "Hungarian"]]
     readonly property bool motion: opts.motion && !Game.on   // the one switch every animation follows
     readonly property int ms: motion ? 160 : 0
     // Windows and apps (GTK, browsers) follow it too.
@@ -70,7 +72,7 @@ Singleton {
         onFileChanged: reload()
         onLoaded: { root.ready = true; apply.restart(); }
         onAdapterUpdated: { writeAdapter(); apply.restart(); }
-        onLoadFailed: { writeAdapter(); root.ready = true; }
+        onLoadFailed: { opts.welcomed = false; writeAdapter(); root.ready = true; }
         JsonAdapter {
             id: opts
             property string accent: "#a978ff"
@@ -108,6 +110,7 @@ Singleton {
             property bool soundKeys: true
             property bool soundPlug: true
             property string mainScreen: ""
+            property bool welcomed: true   // false on a new PC: Welcome.qml asks the first questions
             property string kbLayout: "de"
             property int keyDelay: 600
             property int keyRate: 25

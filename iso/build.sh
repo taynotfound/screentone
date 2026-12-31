@@ -57,7 +57,7 @@ printf '\n[tay-fix]\nSigLevel = Optional TrustAll\nServer = file:///opt/tay/repo
 S=$R/etc/skel; (cd "$here"; HOME=$S XDG_CONFIG_HOME= DBUS_SESSION_BUS_ADDRESS=/dev/null bash install.sh --config-only >/dev/null 2>&1 || true)
 [ -f "$S/.config/hypr/hyprland.lua" ]
 printf '\n-- Live system: open the installer right away\nhl.on("hyprland.start", function() hl.exec_cmd("kitty --class tay-install -o font_size=13 tay-install") end)\n' >> "$S/.config/hypr/hyprland.lua"
-echo '{ "pinned": ["tay-install", "org.kde.dolphin", "firefox", "kitty"] }' > "$S/.config/tay-shell/settings.json"
+echo '{ "pinned": ["tay-install", "org.kde.dolphin", "firefox", "kitty"], "welcomed": true }' > "$S/.config/tay-shell/settings.json"
 echo '[ "$(tty)" != /dev/tty1 ] || exec start-hyprland' >> "$S/.bash_profile"
 echo tay > "$R/etc/hostname"; echo "tay CachyOS live system. Install with: tay-install" > "$R/etc/motd"
 

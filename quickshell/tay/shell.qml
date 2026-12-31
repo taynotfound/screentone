@@ -15,6 +15,7 @@ ShellRoot {
     Switcher {}
     Overview { id: over }
     Settings {}
+    Welcome {}
     Variants { model: Quickshell.screens; Guides { required property var modelData; screen: modelData } }
     Shortcuts {}
     Popups {}
