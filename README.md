@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="#install">Install</a> &nbsp;&nbsp; <a href="#keys">Keys</a> &nbsp;&nbsp; <a href="#what-is-where">Files</a> &nbsp;&nbsp; <a href="#made-with-ai">Made with AI</a>
+  <a href="#install">Install</a> &nbsp;&nbsp; <a href="#keys">Keys</a> &nbsp;&nbsp; <a href="#files">Files</a> &nbsp;&nbsp; <a href="#made-with-ai">Made with AI</a>
 </p>
 
 ![A short recording: the hills after login, the launcher, two windows, the quick panel, then other colours and the light theme](screenshots/film.webp)
@@ -19,7 +19,12 @@
 > [!NOTE]
 > Unofficial. Not made, checked or supported by the CachyOS team. Please report problems here, not to them.
 
-## What it does
+<h2 id="what-it-does">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="screenshots/what-it-does-light.svg">
+    <img src="screenshots/what-it-does-dark.svg" alt="What it does" width="100%">
+  </picture>
+</h2>
 
 **Windows.** The main window takes the centre half of the screen, the others go left and right. Arrangements can be saved and opened again with one shortcut.
 
@@ -41,7 +46,12 @@ Widgets for music, weather, timers and system load are off until you turn them o
 | **Three windows** | **Settings** |
 | ![Terminal, editor and git log side by side](screenshots/windows.png) | ![The Look page in Settings](screenshots/settings.png) |
 
-## Install
+<h2 id="install">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="screenshots/install-light.svg">
+    <img src="screenshots/install-dark.svg" alt="Install" width="100%">
+  </picture>
+</h2>
 
 On CachyOS or Arch, as your normal user:
 
@@ -57,7 +67,12 @@ The script also installs the matching start and login screens. Run `./login-boot
 
 To build an installer image for a whole PC, run `iso/build.sh`. That installer erases the disk you choose.
 
-## Keys
+<h2 id="keys">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="screenshots/keys-light.svg">
+    <img src="screenshots/keys-dark.svg" alt="Keys" width="100%">
+  </picture>
+</h2>
 
 | | |
 |---|---|
@@ -84,7 +99,28 @@ To build an installer image for a whole PC, run `iso/build.sh`. That installer e
 
 </details>
 
-## What is where
+<h2 id="memory">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="screenshots/memory-light.svg">
+    <img src="screenshots/memory-dark.svg" alt="Memory" width="100%">
+  </picture>
+</h2>
+
+Measured on a virtual PC right after installing from the image, about a minute after logging in:
+
+| | PC with 8 GB | PC with 2 GB |
+|---|---|---|
+| Nothing open | 1.0 GB | 0.8 GB |
+| A terminal and Firefox with an empty tab | 1.7 GB | 1.3 GB |
+
+That is everything together, Linux included. The bar, launcher, settings and wallpaper are one program that takes 180 to 200 MB with a graphics card, and more without one. Opening and closing its windows 72 times did not make it grow further.
+
+<h2 id="files">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="screenshots/files-light.svg">
+    <img src="screenshots/files-dark.svg" alt="Files" width="100%">
+  </picture>
+</h2>
 
 | Folder | What |
 |---|---|
@@ -97,10 +133,20 @@ To build an installer image for a whole PC, run `iso/build.sh`. That installer e
 | [`fastfetch`](fastfetch) | The globe in the terminal |
 | `nvim`, `kitty`, `fish`, `btop`, `gtk` | The same look for the rest |
 
-## Made with AI
+<h2 id="made-with-ai">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="screenshots/made-with-ai-light.svg">
+    <img src="screenshots/made-with-ai-dark.svg" alt="Made with AI" width="100%">
+  </picture>
+</h2>
 
 Most of the code was written with Claude, an AI by Anthropic. The ideas, the look and the decisions are Tay's. Expect some rough edges, and please open an issue when you find one.
 
-## Licence
+<h2 id="licence">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="screenshots/licence-light.svg">
+    <img src="screenshots/licence-dark.svg" alt="Licence" width="100%">
+  </picture>
+</h2>
 
 MIT, see [`LICENSE`](LICENSE). The Maerz fonts in [`fonts`](fonts) are under the SIL Open Font License 1.1.
