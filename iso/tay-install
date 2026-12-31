@@ -13,9 +13,9 @@ until curl -sfm 8 -o /dev/null https://mirror.cachyos.org; do
   gum confirm "No internet yet. Plug in a cable, or choose a Wi-Fi." --affirmative "Wi-Fi" --negative "Try again"; case $? in 0) nmtui-connect;; 1) sleep 2;; *) stop;; esac
 done
 
-# The stick this system runs from carries an iso9660 file system, so it is left out.
-mapfile -t disks < <(lsblk -dnpo NAME,TYPE,RO | awk '$2=="disk"&&$3==0&&$1!~/zram|loop/{print $1}' | while read -r d; do lsblk -nro FSTYPE "$d" | grep -q iso9660 || lsblk -dno NAME,SIZE,MODEL "$d"; done)
-[ ${#disks[@]} -gt 0 ] || stop "No disk found."
+# The stick this system runs from carries an iso9660 file system, so it is left out. So is everything under 20 GB, like floppy drives.
+mapfile -t disks < <(lsblk -bdnpo NAME,TYPE,RO,SIZE | awk '$2=="disk"&&$3==0&&$4>=20e9&&$1!~/zram|loop/{print $1}' | while read -r d; do lsblk -nro FSTYPE "$d" | grep -q iso9660 || lsblk -dno NAME,SIZE,MODEL "$d"; done)
+[ ${#disks[@]} -gt 0 ] || stop "No disk with at least 20 GB found."
 head1 "Which disk?" "Everything on it will be lost. Do not pick one with your backup on it."
 row=$(printf '%s\n' "${disks[@]}" | gum choose --header "Disk, size, model") || stop
 disk=${row%% *}; dev=/dev/$disk
