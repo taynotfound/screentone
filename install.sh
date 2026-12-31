@@ -21,7 +21,10 @@ if [ "${1:-}" != --config-only ]; then
 fi
 put() { # source, target
   mkdir -p "$(dirname "$2")"
-  if [ -e "$2" ] && ! diff -rq "$1" "$2" >/dev/null && [ ! -e "$2.before-tay" ]; then cp -a "$2" "$2.before-tay"; fi
+  if [ -e "$2" ] && ! diff -rq "$1" "$2" >/dev/null; then
+    local old="$2.before-tay"; [ -e "$old" ] && old="$old.$(date +%Y%m%d-%H%M%S)"   # a second run keeps your later changes too
+    cp -a "$2" "$old"
+  fi
   rm -rf "$2"; cp -r "$1" "$2"
 }
 put hypr/hyprland.lua "$C/hypr/hyprland.lua"
