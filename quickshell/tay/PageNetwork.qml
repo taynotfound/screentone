@@ -9,6 +9,13 @@ ColumnLayout {
     property string info: ""
     spacing: 24
     function act(verb, uuid) { run.command = ["nmcli", "connection", verb, uuid]; run.running = true; }
+    property string said: ""
+    // A WireGuard (.conf) or OpenVPN (.ovpn) file becomes a connection. It does not start by itself.
+    Process {
+        id: pick
+        command: ["sh", "-c", 'f=$(zenity --file-selection --title="Choose a VPN file" --file-filter="VPN files | *.conf *.ovpn") || exit 0; case $f in *.ovpn) t=openvpn;; *) t=wireguard;; esac; o=$(LC_ALL=C nmcli connection import type $t file "$f" 2>&1) || { echo "$o" | sed "s/^Error: //" | head -1; exit; }; u=$(echo "$o" | grep -oE "[0-9a-f-]{36}" | head -1); nmcli connection modify "$u" connection.autoconnect no; nmcli connection down "$u" >/dev/null 2>&1; true']
+        stdout: StdioCollector { onStreamFinished: { root.said = text.trim(); look.running = true; } }
+    }
     Process { id: run; onExited: look.running = true }
     Timer { interval: 4000; running: true; repeat: true; triggeredOnStart: true; onTriggered: look.running = true }
     Process {
@@ -39,6 +46,11 @@ ColumnLayout {
                 Btn { text: row.modelData.dev ? "Disconnect" : "Connect"; onClicked: root.act(row.modelData.dev ? "down" : "up", row.modelData.uuid) }
             }
         }
+        Line { text: "VPN"; sub: Net.vpn ? "On: " + Net.vpn.name : Net.proton ? "Proton VPN has its own app" : "From a file your VPN gave you"
+            Btn { visible: Net.proton; text: "Proton VPN"; onClicked: Quickshell.execDetached(["protonvpn-app"]) }
+            Btn { text: "Add a file"; onClicked: pick.running = true } }
+        Line { visible: !!Net.wifi; text: "Hotspot"; sub: Net.spot ? Net.spot.name + ", password " + Net.spot.password : "Shares this PC's internet by Wi-Fi"; Switch { tip: "Hotspot"; on: !!Net.spot; enabled: !Net.busy; onToggled: Net.toggleSpot() } }
+        Line { visible: !!Net.error || !!root.said; text: Net.error || root.said }
         Line { text: "Wi-Fi and more"; Btn { text: "Edit"; onClicked: Quickshell.execDetached(["kitty", "nmtui"]) } }
     }
 }

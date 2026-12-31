@@ -63,7 +63,10 @@ Overlay {
                     { icon: "night", label: "Night", on: Cfg.s.night, go: () => Cfg.set("night", !Cfg.s.night) },
                     { icon: "bell", label: "Quiet", on: Cfg.s.quiet, go: () => Cfg.set("quiet", !Cfg.s.quiet) },
                     { icon: Audio.micMuted ? "micoff" : "mic", label: "Mic", on: !Audio.micMuted, go: () => Audio.toggleMic() },
-                    { icon: "game", label: "Game", on: Game.on, go: () => Game.manual = !Game.manual }
+                    { icon: "game", label: "Game", on: Game.on, go: () => Game.manual = !Game.manual },
+                    { icon: "focus", label: "Focus", on: Focus.on, go: () => Focus.toggle() },
+                    ...(Net.hasVpn ? [{ icon: "shield", label: "VPN", on: !!Net.vpn, go: () => Net.toggleVpn() }] : []),
+                    ...(Net.wifi ? [{ icon: "hotspot", label: "Hotspot", on: !!Net.spot, go: () => Net.toggleSpot() }] : [])
                 ]
                 Tap {
                     id: sw
@@ -76,6 +79,9 @@ Overlay {
                 }
             }
         }
+
+        Label { visible: !!Net.error; text: Net.error; Layout.fillWidth: true; wrapMode: Text.Wrap; elide: Text.ElideNone; color: Cfg.accent; font.pixelSize: 13 }
+        Label { visible: !!Net.spot; text: Net.spot ? "Hotspot " + Net.spot.name + ", password " + Net.spot.password : ""; Layout.fillWidth: true; wrapMode: Text.Wrap; elide: Text.ElideNone; color: Cfg.dim; font.pixelSize: 13 }
 
         // The phone, while it is in reach.
         Rectangle {
