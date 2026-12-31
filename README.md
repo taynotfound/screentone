@@ -18,6 +18,19 @@ An opinionated flavour of CachyOS: Hyprland, one purple, and dots everywhere.
 ![Settings](screenshots/settings.png)
 ![Terminal](screenshots/fastfetch.png)
 
+## Handy things
+
+| Keys | What |
+|---|---|
+| Super+Tab | Every workspace with live windows. Drag a window to move it |
+| Super | Apps, sums (`15% of 80`, `5 ft to cm`), timers (`timer 10 tea`) |
+| Super+. | Emoji by name |
+| Super+V | What you copied before |
+| Super+Shift+T | Copy text or a QR code from the screen |
+| Super+Shift+P | Pick a colour from the screen |
+| Super+Shift+R | Record an area, or click a screen. Again to stop |
+| Super+G | Game mode: no animations or pop-ups. Comes on by itself for fullscreen games |
+
 ## Install
 
 On CachyOS or Arch, as your normal user:
