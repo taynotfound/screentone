@@ -21,7 +21,7 @@ if grep -q Berlin <(readlink "$root/etc/localtime"); then
 fi
 arch-chroot "$root" runuser -l "$user" -s /bin/bash -c 'mkdir -p ~/.local/share/screentone && cp -r /opt/tay/desktop ~/.local/share/screentone/src && cd ~/.local/share/screentone/src && dbus-run-session bash install.sh'
 # The keyboard from the installer, and the welcome screen at the first login
-layout=$(sed -n 's/^XKBLAYOUT="\?\([a-z][a-z]\).*/\1/p' "$root/etc/vconsole.conf"); [ -n "$layout" ] || layout=$(sed -n 's/.*"XkbLayout" "\([a-z][a-z]\).*/\1/p' "$root"/etc/X11/xorg.conf.d/*keyboard.conf 2>/dev/null | head -1)
+layout=$(sed -n 's/^XKBLAYOUT="\?\([a-z][a-z]\).*/\1/p' "$root/etc/vconsole.conf"); [ -n "$layout" ] || layout=$(sed -n 's/.*"XkbLayout" "\([a-z][a-z]\).*/\1/p' "$root"/etc/X11/xorg.conf.d/*keyboard.conf 2>/dev/null | head -1) || true
 arch-chroot "$root" runuser -l "$user" -s /bin/sh -c "echo '{ \"welcomed\": false, \"kbLayout\": \"${layout:-us}\" }' > ~/.config/tay-shell/settings.json"
 rm -rf "$root/opt/tay/speech-models"   # now in the home folder
 touch /run/tay-desktop-ok
