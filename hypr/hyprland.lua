@@ -135,3 +135,26 @@ hl.window_rule({ name = "no-self-maximize", match = { class = ".*" }, suppress_e
 hl.window_rule({ name = "steam-dialogs", match = { class = "^steam$", title = "^(Friends List|Steam Settings)$" }, float = true })
 hl.window_rule({ name = "settings", match = { class = "^org.quickshell$", title = "^Settings$" }, float = true, size = "960 700", center = true })
 hl.window_rule({ name = "pip", match = { title = "^Picture-in-Picture$" }, float = true, pin = true })
+
+-- Popups pop up. Browsers and web apps open floating, because only then a window shows the size it asked for.
+-- A small second window stays in the middle, everything else goes to its tile at once.
+local popups, asks = { "firefox", "librewolf", "zen", "chromium", "google-chrome", "brave-browser", "vivaldi-stable", "microsoft-edge", "discord", "com.anthropic.Claude", "claude-desktop" }, {}
+for _, c in ipairs(popups) do asks[c] = true end
+hl.window_rule({ name = "popups", match = { class = "^(" .. table.concat(popups, "|") .. ")$" }, float = true, center = true })
+hl.on("window.open", function(w)
+  if not (w and asks[w.class] and w.floating and w.monitor) or w.title == "Picture-in-Picture" then return end
+  local at, small = "address:" .. w.address, w.size.x < w.monitor.width * 0.7 and w.size.y < w.monitor.height * 0.8
+  for _, o in ipairs(hl.get_windows()) do
+    if small and o.pid == w.pid and o.address ~= w.address then
+      if w.size.x == w.size.y and w.size.x < 420 then   -- Firefox sometimes opens them as a tiny square
+        hl.dispatch(hl.dsp.window.resize({ x = 560, y = 680, window = at }))
+        hl.dispatch(hl.dsp.window.center({ window = at }))
+      end
+      return
+    end
+  end
+  hl.dispatch(hl.dsp.window.float({ action = "disable", window = at }))
+end)
+-- File pickers, password questions and small tools.
+hl.window_rule({ name = "dialogs", match = { class = "^(xdg-desktop-portal.*|org.freedesktop.impl.portal.*|hyprpolkitagent|org.kde.polkit.*|kdialog|zenity|org.pulseaudio.pavucontrol|org.kde.kdeconnect.*|nm-connection-editor)$" }, float = true, center = true })
+hl.window_rule({ name = "dialog-titles", match = { title = "^(Open|Save|Choose|Select) (File|Files|Folder|As|Image|a File).*$|^(Save As|Properties|Preferences)$" }, float = true, center = true })
