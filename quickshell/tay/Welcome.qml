@@ -51,13 +51,13 @@ LazyLoader {
                 Btn { strong: true; text: root.step === root.steps.length - 1 ? "Done" : root.step === 0 ? "Start" : "Next"; onClicked: win.next() }
             }
         }
-        Component { id: language; ColumnLayout { spacing: 12
+        Component { id: language; ColumnLayout { id: langs; spacing: 12
             property string note: ""
-            Process { id: change; property string to; command: ["sh", Quickshell.shellPath("language.sh"), to]; onExited: c => parent.note = c ? "Not changed" : "Set, from the next login on" }
+            Process { id: change; property string to; command: ["sh", Quickshell.shellPath("language.sh"), to]; onExited: c => langs.note = c ? "Not changed" : "Set, from the next login on" }
             GridLayout { columns: 4; columnSpacing: 8; rowSpacing: 8; uniformCellWidths: true
                 Repeater { model: [["en_US", "English"], ["de_DE", "Deutsch"], ["fr_FR", "Français"], ["es_ES", "Español"], ["it_IT", "Italiano"], ["pt_BR", "Português"], ["nl_NL", "Nederlands"], ["pl_PL", "Polski"], ["cs_CZ", "Čeština"], ["sv_SE", "Svenska"], ["da_DK", "Dansk"], ["tr_TR", "Türkçe"], ["uk_UA", "Українська"], ["ja_JP", "日本語"], ["ko_KR", "한국어"], ["zh_CN", "中文"]]
                     Tile { required property var modelData; text: modelData[1]; on: change.to ? change.to === modelData[0] : (Quickshell.env("LANG") ?? "").startsWith(modelData[0]); onClicked: { change.to = modelData[0]; change.running = true; } } } }
-            Label { text: parent.note; color: Cfg.dim } } }
+            Label { text: langs.note; color: Cfg.dim } } }
         Component { id: keyboard; ColumnLayout { spacing: 16
             GridLayout { columns: 4; columnSpacing: 8; rowSpacing: 8; uniformCellWidths: true
                 Repeater { model: Cfg.keyboards; Tile { required property var modelData; text: modelData[1]; on: Cfg.s.kbLayout === modelData[0]; onClicked: Cfg.set("kbLayout", modelData[0]) } } }
