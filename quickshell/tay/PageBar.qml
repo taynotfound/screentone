@@ -12,7 +12,7 @@ ColumnLayout {
         start: ["apps", "Search", "Apps, sums, timers"], spaces: ["screens", "Workspaces", ""], apps: ["files", "Apps", "Pinned and open ones"],
         gap: ["grip", "Gap", "Pushes what follows to the other end"], tray: ["chat", "Tray", "Small icons of running apps"], live: ["record", "Recording and timer", "Only while one runs"],
         claude: ["wave", "Claude", ""], volume: ["volume", "Volume and more", "Opens the quick panel"], clock: ["clock", "Clock", "Opens the calendar"], snip: ["scan", "Screenshot", ""], record: ["video", "Record", ""],
-        windows: ["screens", "All workspaces", ""], clips: ["clipboard", "Clipboard", ""], game: ["game", "Game mode", ""], settings: ["settings", "Settings", ""], lock: ["lock", "Lock", ""] })
+        windows: ["screens", "All workspaces", ""], clips: ["clipboard", "Clipboard", ""], game: ["game", "Game mode", ""], games: ["game", "Games", ""], settings: ["settings", "Settings", ""], lock: ["lock", "Lock", ""] })
     readonly property var used: bar.items.filter(i => all[i])
     readonly property var spare: Object.keys(all).filter(i => !used.includes(i))
     function put(items) { Cfg.setBar(at, { items: items }); }

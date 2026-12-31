@@ -15,6 +15,13 @@ Singleton {
         for (const n in icons) if (k.includes(n)) return icons[n];
         return "";
     }
+    // Starts an app or a command. Game launchers get the FPS display along, if it is on.
+    function start(what) {
+        const cmd = what.command ?? what;
+        if (Cfg.s.fps && /steam|heroic|lutris|bottles|faugus/i.test(what.id ?? cmd[0])) Quickshell.execDetached({ command: [...cmd], environment: { MANGOHUD: "1" } });
+        else if (what.execute) what.execute();
+        else Quickshell.execDetached([...cmd]);
+    }
     function entry(id) { DesktopEntries.applications.values.length;   // names load after the shell starts, so look again then
         if (id === "org.quickshell") id = "tay-settings";   // the settings window
         if (id === "claude-desktop" && !DesktopEntries.byId(id)) id = "com.anthropic.Claude";   // its new name

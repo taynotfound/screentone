@@ -101,7 +101,7 @@ PanelWindow {
                     active: focused
                     onClicked: m => {
                         const ws = modelData.wins;
-                        if (!ws.length || m.button === Qt.MiddleButton) return Apps.entry(modelData.id)?.execute();
+                        if (!ws.length || m.button === Qt.MiddleButton) { const e = Apps.entry(modelData.id); return e && Apps.start(e); }
                         if (m.button === Qt.RightButton) return ws.forEach(w => w.close());
                         const i = ws.findIndex(w => w.activated);
                         ws[(i + 1) % ws.length].activate();
@@ -197,12 +197,13 @@ PanelWindow {
     Component { id: snip; BarTool { icon: "scan"; tip: "Screenshot"; onClicked: Snip.start() } }
     Component { id: record; BarTool { icon: "record"; tip: Rec.on ? "Stop recording" : "Record the screen"; active: Rec.on; onClicked: Rec.toggle() } }
     Component { id: game; BarTool { icon: "game"; tip: "Game mode"; active: Game.on; onClicked: Game.manual = !Game.manual } }
+    Component { id: games; BarTool { icon: "game"; tip: "Games"; onClicked: Ui.toggle("games", rail.screen) } }
     Component { id: windows; BarTool { icon: "screens"; tip: "All workspaces"; onClicked: Ui.toggle("overview", rail.screen) } }
     Component { id: clips; BarTool { icon: "clipboard"; tip: "Copied before"; onClicked: Ui.toggle("clipboard", rail.screen) } }
     Component { id: settings; BarTool { icon: "settings"; tip: "Settings"; onClicked: Ui.page = Ui.lastPage } }
     Component { id: power; BarTool { icon: "lock"; tip: "Lock"; onClicked: Sfx.lock() } }
     Component { id: gap; Item {} }
-    readonly property var parts: ({ start: start, spaces: spaces, apps: apps, gap: gap, tray: tray, live: live, claude: claude, volume: volume, clock: clock, snip: snip, record: record, game: game, windows: windows, clips: clips, settings: settings, lock: power })
+    readonly property var parts: ({ start: start, spaces: spaces, apps: apps, gap: gap, tray: tray, live: live, claude: claude, volume: volume, clock: clock, snip: snip, record: record, game: game, games: games, windows: windows, clips: clips, settings: settings, lock: power })
 
     Rectangle {
         anchors.fill: parent

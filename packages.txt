@@ -68,3 +68,5 @@ zenity
 jq
 gnome-keyring
 libsecret
+mangohud
+python

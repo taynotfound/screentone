@@ -56,7 +56,7 @@ Overlay {
         if (query) for (const a of [...actions, ...Layouts.list.map(l => ({ name: "Layout " + l.name, icon: "layout", run: () => Layouts.open(l.name) }))]) out.push({ s: score(a.name, "") , name: a.name, sub: "", act: a });
         return out.filter(r => r.s > 0).sort((a, b) => b.s - a.s || a.name.localeCompare(b.name)).slice(0, 7);
     }
-    function go(r) { if (!r) return; Ui.open = ""; r.app ? r.app.execute() : r.act.run(); }
+    function go(r) { if (!r) return; Ui.open = ""; r.app ? Apps.start(r.app) : r.act.run(); }
     onShownChanged: if (shown) { input.text = Ui.start; Ui.start = ""; list.currentIndex = 0; input.forceActiveFocus(); }
 
     card.width: 620
