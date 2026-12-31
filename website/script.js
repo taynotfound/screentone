@@ -61,7 +61,7 @@ void main() {
 }`;
 const LETTERS = { S: [70, 73, 73, 73, 49], C: [62, 65, 65, 65, 34], R: [127, 9, 25, 41, 70], E: [127, 73, 73, 73, 65], N: [127, 4, 8, 16, 127], T: [1, 1, 127, 1, 1], O: [62, 65, 65, 65, 62] };
 const canvas = $("hills"), gl = canvas.getContext("webgl", { antialias: false });
-let U, P, at, columns, frame = 0, seen = true, began = 0, drop = [0, 0], dropped = -9, mouse = [0, 0], hover = 0, over = false;
+let U, P, at, columns, frame = 0, seen = true, began = 0, drop = [0, 0], dropped = -1e5, mouse = [0, 0], hover = 0, over = false;
 
 // "SCREENTONE" in one row, or in two on a narrow screen.
 function name(rows) {
