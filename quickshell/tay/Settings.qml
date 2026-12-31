@@ -7,8 +7,8 @@ LazyLoader {
     id: root
     active: Ui.page !== ""
     readonly property var pages: [
-        ["screens", "Screens", "screens"], ["sound", "Sound", "volume"], ["look", "Look", "look"], ["input", "Mouse and keys", "terminal"],
-        ["bluetooth", "Bluetooth", "wave"], ["network", "Network", "server"], ["apps", "Default apps", "apps"], ["claude", "Claude", "claude"], ["system", "System", "settings"]]
+        ["screens", "Screens", "screens"], ["sound", "Sound", "volume"], ["look", "Look", "look"], ["input", "Mouse and keys", "keyboard"],
+        ["bluetooth", "Bluetooth", "bluetooth"], ["network", "Network", "server"], ["apps", "Default apps", "apps"], ["claude", "Claude", "claude"], ["system", "System", "settings"]]
     FloatingWindow {
         id: win
         title: "Settings"

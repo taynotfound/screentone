@@ -16,7 +16,9 @@ GridLayout {
     component Level: RowLayout {
         id: lv
         property var node
-        Tap { tip: "Mute"; onClicked: lv.node.audio.muted = !lv.node.audio.muted; Icon { anchors.centerIn: parent; name: lv.node?.audio?.muted ? "mute" : "volume" } }
+        property string icon: "volume"
+        property string iconOff: "mute"
+        Tap { tip: "Mute"; onClicked: lv.node.audio.muted = !lv.node.audio.muted; Icon { anchors.centerIn: parent; name: lv.node?.audio?.muted ? lv.iconOff : lv.icon } }
         Slide { Layout.preferredWidth: 330; wheels: false; label: "Volume"; value: lv.node?.audio?.volume ?? 0; fill: lv.node?.audio?.muted ? Cfg.dim : Cfg.accent; onMoved: v => { lv.node.audio.volume = v; } }
         Label { text: Math.round((lv.node?.audio?.volume ?? 0) * 100) + " %"; font.family: "Maerz Mono"; font.pixelSize: 14 }
     }
@@ -44,7 +46,7 @@ GridLayout {
     Name { text: "" } Btn { text: "Play a test sound"; onClicked: Quickshell.execDetached(["pw-play", Quickshell.shellPath("chime.wav")]) }
     Name { text: "Microphone" }
     Devices { nodes: root.ins; current: Pipewire.defaultAudioSource; onPicked: n => { Pipewire.preferredDefaultAudioSource = n; } }
-    Name { text: "Mic volume" } Level { node: Pipewire.defaultAudioSource }
+    Name { text: "Mic volume" } Level { node: Pipewire.defaultAudioSource; icon: "mic"; iconOff: "micoff" }
     Head { text: "Apps playing now" }
     Hint { visible: !root.apps.length; text: "Nothing is playing." }
     Repeater {
