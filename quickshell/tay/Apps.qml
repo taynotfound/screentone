@@ -17,5 +17,6 @@ Singleton {
     }
     function entry(id) { DesktopEntries.applications.values.length;   // names load after the shell starts, so look again then
         if (id === "org.quickshell") id = "tay-settings";   // the settings window
+        if (id === "claude-desktop" && !DesktopEntries.byId(id)) id = "com.anthropic.Claude";   // its new name
         return DesktopEntries.byId(id) ?? DesktopEntries.heuristicLookup(id); }
 }
