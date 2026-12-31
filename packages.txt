@@ -64,3 +64,5 @@ tesseract-data-deu
 libqalculate
 zbar
 kdeconnect
+gnome-keyring
+libsecret

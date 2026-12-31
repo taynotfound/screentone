@@ -1,0 +1,3 @@
+#!/bin/sh
+# Claude does not know Hyprland, so it would leave its secrets unencrypted. This tells it to use the keyring.
+exec /usr/bin/claude-desktop --password-store=gnome-libsecret "$@"

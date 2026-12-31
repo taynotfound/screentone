@@ -40,6 +40,7 @@ put gtk/kdeglobals "$C/kdeglobals"
 put fastfetch/globe.py "$C/fastfetch/globe.py"
 put fastfetch/config.jsonc "$C/fastfetch/config.jsonc"
 mkdir -p "$HOME/.local/share/applications" "$C/menus"; cp apps/tay-settings.desktop "$HOME/.local/share/applications/"
+mkdir -p "$HOME/.local/bin"; [ -e "$HOME/.local/bin/claude-desktop" ] || install -m755 apps/claude-desktop "$HOME/.local/bin/"
 [ -e "$C/mimeapps.list" ] || cp apps/mimeapps.list "$C/mimeapps.list"   # which app opens which file
 [ -e "$C/menus/applications.menu" ] || ln -s /etc/xdg/menus/plasma-applications.menu "$C/menus/applications.menu"   # lets Dolphin find apps
 A="$HOME/.local/share/tay-claude"; mkdir -p "$A"; rm -rf "$A/app"; cp -r claude "$A/app"
