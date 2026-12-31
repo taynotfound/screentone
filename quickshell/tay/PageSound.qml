@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Io
 import Quickshell.Services.Pipewire
 
 ColumnLayout {
@@ -46,10 +47,34 @@ ColumnLayout {
         title: "Screentone's own sounds"
         Line { text: "Sounds"; Switch { key: "sounds" } }
         Line { visible: Cfg.s.sounds; text: "Loudness"; Num { from: 0; to: 100; step: 5; unit: " %"; label: "Loudness of the sounds"; value: Cfg.s.soundVolume; onMoved: v => { Cfg.set("soundVolume", v); Sfx.play("volume"); } } }
+        Line { visible: Cfg.s.sounds; text: "Set"; Pick { value: Cfg.s.soundPack; options: [["wood", "Wood"], ["glass", "Glass"], ["soft", "Soft"], ["pixel", "Pixel"], ["own", "Own"]]; onPicked: v => Sfx.pack(v) } }
         Own { visible: Cfg.s.sounds; text: "Hello and goodbye"; key: "soundStart"; sound: "startup" }
         Own { visible: Cfg.s.sounds; text: "Notifications"; key: "soundNotes"; sound: "notify" }
         Own { visible: Cfg.s.sounds; text: "Keys and tools"; key: "soundKeys"; sound: "shutter" }
         Own { visible: Cfg.s.sounds; text: "Plugging in"; key: "soundPlug"; sound: "plug" }
+    }
+    Group {
+        visible: Cfg.s.sounds && Cfg.s.soundPack === "own"
+        title: "Your sounds"
+        note: "Any WAV, OGG, FLAC or MP3 file. It is copied, so the original may move. What you leave out comes from the set Wood."
+        Repeater {
+            model: [["startup", "Hello"], ["goodbye", "Goodbye"], ["notify", "Notification"], ["urgent", "Urgent notification"], ["timer", "Timer"], ["shutter", "Screenshot"], ["volume", "Volume"], ["record", "Recording starts"], ["recorded", "Recording ends"], ["plug", "Plugged in"], ["unplug", "Unplugged"], ["lock", "Lock"], ["game", "Game mode"], ["error", "Error"]]
+            Line {
+                id: mine
+                required property var modelData
+                readonly property string path: Sfx.own[modelData[0]] ?? ""
+                text: modelData[1]; sub: path.split("/").pop()
+                Btn { visible: !!mine.path; text: "Remove"; onClicked: Sfx.setOwn(mine.modelData[0], "") }
+                Btn { text: "Hear it"; onClicked: Sfx.test(mine.modelData[0]) }
+                Btn { text: "Choose"; onClicked: { choose.sound = mine.modelData[0]; choose.running = true; } }
+            }
+        }
+    }
+    Process {
+        id: choose
+        property string sound
+        command: ["bash", "-c", 'f=$(zenity --file-selection --title="Choose a sound" --file-filter="Sounds | *.wav *.ogg *.oga *.flac *.mp3") || exit; d="$HOME/.local/share/screentone-sounds/$1"; mkdir -p "$d"; cp -f "$f" "$d/" && printf %s "$d/${f##*/}"', "bash", sound]
+        stdout: StdioCollector { onStreamFinished: if (text) { Sfx.setOwn(choose.sound, text); Sfx.test(choose.sound); } }
     }
     Group { Line { text: "Ports and profiles"; Btn { text: "Open"; onClicked: Quickshell.execDetached(["pavucontrol"]) } } }
 }

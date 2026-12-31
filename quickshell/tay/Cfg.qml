@@ -101,6 +101,8 @@ Singleton {
             property list<string> mutedApps: []
             property bool sounds: true
             property int soundVolume: 60
+            property string soundPack: "wood"   // wood, glass, soft, pixel or own
+            property string soundsOwn: "{}"     // own files by sound, as text
             property bool soundStart: true
             property bool soundNotes: true
             property bool soundKeys: true

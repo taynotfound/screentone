@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Offers the shell's sounds to other apps as the sound theme "screentone". Links, so new sounds arrive by themselves.
+# Offers the chosen sound pack to other apps as the sound theme "screentone". Usage: sound-theme.sh [wood|glass|soft|pixel]
 set -e
-from="${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/tay/sounds"; T="${XDG_DATA_HOME:-$HOME/.local/share}/sounds/screentone"
+from="${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/tay/sounds/${1:-wood}"; T="${XDG_DATA_HOME:-$HOME/.local/share}/sounds/screentone"
 mkdir -p "$T/stereo"
 printf '[Sound Theme]\nName=Screentone\nInherits=freedesktop\nDirectories=stereo\n\n[stereo]\nOutputProfile=stereo\n' > "$T/index.theme"
 while read -r sound names; do for n in $names; do ln -sfn "$from/$sound.wav" "$T/stereo/$n.wav"; done; done <<'L'
