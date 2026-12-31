@@ -22,7 +22,7 @@ jobs:
         run: |
           mkdir -p out
           docker run --rm --privileged -v "$PWD:/src:ro" -v "$PWD/out:/out" cachyos/cachyos:latest bash -euc '
-            pacman -Syu --noconfirm --needed archiso git base-devel squashfs-tools python jq sudo
+            pacman -Syu --noconfirm --needed archiso grub git base-devel squashfs-tools python jq sudo
             useradd -m build; echo "build ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/build
             cp -r /src /home/build/screentone; rm -rf /home/build/screentone/out; chown -R build: /home/build/screentone /out
             runuser -u build -- env HOME=/home/build bash /home/build/screentone/iso/build.sh /out'

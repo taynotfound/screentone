@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the ISO. Run on Arch or CachyOS with archiso, git, base-devel and squashfs-tools installed, about 20 GB free.
+# Builds the ISO. Run on Arch or CachyOS with archiso, grub, git, base-devel and squashfs-tools installed, about 20 GB free.
 # Usage: build.sh [folder for the finished ISO]. Speech models are included if they lie next to the desktop folder.
 set -euo pipefail
 here=$(cd "$(dirname "$(readlink -f "$0")")/.."; pwd); out=${1:-$PWD}; W=${TMPDIR:-$HOME}/tay-iso
