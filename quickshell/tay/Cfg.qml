@@ -13,20 +13,21 @@ Singleton {
     readonly property color base: opts.accentFrom === "picture" && opts.wall === "image" && opts.wallImage ? (pictureAccent || opts.accent) : opts.accent
     property string pictureAccent: ""
     readonly property color accent: readable(base)
-    readonly property color bg: tinted(light ? "#f3f2f5" : "#161618")
-    readonly property color raised: tinted(light ? "#fcfbfd" : "#1f1f22")
-    readonly property color line: tinted(light ? "#dedde3" : "#2c2c30")
-    readonly property color lift: tinted(light ? "#cfced6" : "#3a3a41")   // under the pointer, chosen part of a row
+    readonly property color bg: strong ? (light ? "#ffffff" : "#000000") : tinted(light ? "#f3f2f5" : "#161618")
+    readonly property bool strong: opts.contrast
+    readonly property color raised: strong ? (light ? "#f2f2f2" : "#141414") : tinted(light ? "#fcfbfd" : "#1f1f22")
+    readonly property color line: strong ? (light ? "#8a8a8a" : "#6e6e6e") : tinted(light ? "#dedde3" : "#2c2c30")
+    readonly property color lift: strong ? (light ? "#b8b8b8" : "#555555") : tinted(light ? "#cfced6" : "#3a3a41")   // under the pointer, chosen part of a row
     readonly property color knob: tinted(light ? "#b9b8c2" : "#4a4a51")   // unlit dots
-    readonly property color text: light ? "#1b1b1f" : "#f2f2f2"
-    readonly property color dim: light ? "#5f5f69" : "#9a9aa2"
+    readonly property color text: strong ? (light ? "#000000" : "#ffffff") : light ? "#1b1b1f" : "#f2f2f2"
+    readonly property color dim: strong ? (light ? "#303030" : "#d8d8d8") : light ? "#5f5f69" : "#9a9aa2"
     function tinted(c) { c = Qt.color(c); return opts.tint ? Qt.hsla(base.hslHue < 0 ? 0 : base.hslHue, base.hslSaturation * (light ? 0.35 : 0.16), c.hslLightness, 1) : c; }
     function shine(c) { const f = v => v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); }
     function contrast(a, b) { const x = shine(a), y = shine(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
     // The same colour, darker on light or lighter on dark until words in it can be read.
     function readable(c) {
         const under = Qt.color(light ? "#f3f2f5" : "#161618");
-        for (let i = 0; i < 20 && contrast(c, under) < 4; i++) c = Qt.hsla(Math.max(0, c.hslHue), c.hslSaturation, c.hslLightness + (light ? -0.03 : 0.03), 1);
+        for (let i = 0; i < 30 && contrast(c, under) < (strong ? 7 : 4); i++) c = Qt.hsla(Math.max(0, c.hslHue), c.hslSaturation, c.hslLightness + (light ? -0.03 : 0.03), 1);
         return c;
     }
     // The picture's strongest colour.
@@ -100,6 +101,15 @@ Singleton {
             property int nightTemp: 1000
             property bool snipSave: false   // copied screenshots are saved as files too
             property bool quiet: false
+            property int focusMinutes: 25
+            property list<string> focusHide: ["discord", "com.discordapp.Discord", "vesktop", "org.telegram.desktop", "signal-desktop", "steam"]   // out of sight during focus
+            property int textSize: 100      // per cent, in apps
+            property int pointer: 24
+            property bool contrast: false
+            property string filter: "none"  // colours for colour-blind eyes: none, red, green, blue or grey
+            property bool flash: false
+            property bool reader: false
+            property bool fps: false        // MangoHud in games
             property list<string> mutedApps: []
             property bool sounds: true
             property int soundVolume: 60

@@ -75,6 +75,11 @@ new={
 'bar':f'<rect x="58" y="70" width="140" height="116" rx="18" {S}/><path d="M94 70v116" {A}/>',
 'down':f'<path d="M84 108l44 44 44-44" {S}/>',
 'grip':f'<path d="M104 84h.1M152 84h.1M104 128h.1M152 128h.1M104 172h.1M152 172h.1" {S}/>',
+'focus':f'<circle cx="128" cy="128" r="64" {S}/><circle cx="128" cy="128" r="34" {S}/><circle cx="128" cy="128" r="10" {F}/>',
+'hotspot':f'<path d="M78 178a70 70 0 1 1 100 0" {S}/><path d="M102 154a36 36 0 1 1 52 0" {S}/><circle cx="128" cy="130" r="11" {F}/><path d="M128 156v36" {A}/>',
+'access':f'<circle cx="128" cy="72" r="14" {F}/><path d="M72 104l40 10v28l-16 48M184 104l-40 10v28l16 48M112 114h32" {S}/>',
+'case':f'<rect x="58" y="92" width="140" height="92" rx="16" {S}/><path d="M104 92V74h48v18" {S}/><path d="M58 134h140" {A}/>',
+'back':f'<path d="M78 92a62 62 0 1 1-12 48" {S}/><path d="M72 60v38h38" {S}/><path d="M128 98v34l22 14" {A}/>',
 }
 for n,b in new.items(): (out/(n+'.svg')).write_text(H+b+'</svg>')
 print(len(list(out.glob('*.svg'))),'icons')
