@@ -61,6 +61,9 @@ new={
 'check':f'<path d="M70 132l40 40 78-84" {A}/>',
 'save':f'<path d="M66 150v34h124v-34" {S}/><path d="M128 66v80M98 118l30 30 30-30" {A}/>',
 'gif':f'<rect x="58" y="78" width="140" height="100" rx="18" {S}/><path d="M78 78v100M178 78v100" {S}/><path d="M116 108l28 20-28 20z" {F}/>',
+'bar':f'<rect x="58" y="70" width="140" height="116" rx="18" {S}/><path d="M94 70v116" {A}/>',
+'down':f'<path d="M84 108l44 44 44-44" {S}/>',
+'grip':f'<path d="M104 84h.1M152 84h.1M104 128h.1M152 128h.1M104 172h.1M152 172h.1" {S}/>',
 }
 for n,b in new.items(): (out/(n+'.svg')).write_text(H+b+'</svg>')
 print(len(list(out.glob('*.svg'))),'icons')

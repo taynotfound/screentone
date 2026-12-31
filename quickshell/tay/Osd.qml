@@ -8,7 +8,7 @@ PanelWindow {
     property bool ready: false
     property bool on: false
     property bool lamp: false
-    function flash(isLamp) { lamp = !!isLamp; if (ready && Ui.open !== "panel") { on = true; off.restart(); } }
+    function flash(isLamp) { lamp = !!isLamp; if (ready && Ui.open !== "panel") { if (!on) screen = Ui.keyScreen; on = true; off.restart(); } }
     visible: on
     screen: Ui.mainScreen
     WlrLayershell.layer: WlrLayer.Overlay

@@ -6,7 +6,7 @@ import Quickshell
 Overlay {
     id: root
     name: "calendar"
-    readonly property string rail: Cfg.s.rail
+    readonly property string rail: Cfg.bar(screen?.name).side
     property int ahead: 0   // months from now
     readonly property var first: new Date(clock.date.getFullYear(), clock.date.getMonth() + ahead, 1)
     readonly property var start: new Date(first.getFullYear(), first.getMonth(), 1 - (first.getDay() + 6) % 7)   // the Monday before

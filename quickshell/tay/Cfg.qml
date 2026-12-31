@@ -13,7 +13,12 @@ Singleton {
     readonly property color text: "#f2f2f2"
     readonly property color dim: "#9a9aa2"
     readonly property color accent: opts.accent
-    readonly property bool vertical: opts.rail === "left" || opts.rail === "right"
+    // The bar of one screen: its side ("off" hides it) and what is on it, in order.
+    readonly property var barsNow: { try { return JSON.parse(opts.bars); } catch (e) { return {}; } }
+    readonly property var barFull: ["start", "spaces", "apps", "gap", "tray", "live", "claude", "volume", "clock"]
+    readonly property var barShort: ["start", "spaces", "apps", "gap", "live", "volume", "clock"]
+    function bar(name) { const b = barsNow[name] ?? {}; return { side: b.side ?? opts.rail, items: b.items ?? (name === Ui.mainScreen?.name ? barFull : barShort) }; }
+    function setBar(name, change) { const all = JSON.parse(JSON.stringify(barsNow)); all[name] = Object.assign(all[name] ?? {}, change); opts.bars = JSON.stringify(all); }
     readonly property bool motion: opts.motion && !Game.on   // the one switch every animation follows
     readonly property int ms: motion ? 160 : 0
     // Windows and apps (GTK, browsers) follow it too.
@@ -24,7 +29,7 @@ Singleton {
 
     function set(key, value) { opts[key] = value; }
     function reset() {
-        const d = { accent: "#a978ff", rail: "left", railSize: 56, railFloat: false, radius: 10, gap: 4, border: 2, motion: true,
+        const d = { accent: "#a978ff", rail: "left", bars: "{}", railSize: 56, railFloat: false, radius: 10, gap: 4, border: 2, motion: true,
             clock: "dots", clockPlace: "bottom-left", clockSize: 9, clockDate: true, wall: "hills", wallImage: "", wallDots: 100, wallMotion: "calm",
             claudeAsk: "once", claudeSpeak: "voice", claudeFollow: true, claudeModel: "sonnet", claudeVoice: 0, claudeSpeed: 110 };
         for (const k in d) opts[k] = d[k];
@@ -42,6 +47,8 @@ Singleton {
             property string accent: "#a978ff"
             property string rail: "left"
             property int railSize: 56
+            property string bars: "{}"      // per screen, as text: Cfg.bar() reads it
+            property bool menusHere: true   // menus opened with keys come up on the screen in use
             property bool railFloat: false
             property int radius: 10
             property int gap: 4

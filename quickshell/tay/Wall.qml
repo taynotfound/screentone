@@ -46,9 +46,10 @@ PanelWindow {
         visible: Cfg.s.clock !== "off" && win.screen === Ui.mainScreen
         spacing: Cfg.s.clockSize * 2.4
         readonly property int edge: 56
-        readonly property int railX: Cfg.vertical && Cfg.s.rail === "left" ? Cfg.s.railSize : 0
-        x: at.endsWith("left") ? edge + railX : at.endsWith("right") ? win.width - width - edge - (Cfg.s.rail === "right" ? Cfg.s.railSize : 0) : (win.width - width) / 2
-        y: at.startsWith("top") ? edge + (Cfg.s.rail === "top" ? Cfg.s.railSize : 0) : at.startsWith("bottom") ? win.height - height - edge - (Cfg.s.rail === "bottom" ? Cfg.s.railSize : 0) : (win.height - height) / 2
+        readonly property string rail: Cfg.bar(win.screen?.name).side
+        readonly property int railX: rail === "left" ? Cfg.s.railSize : 0
+        x: at.endsWith("left") ? edge + railX : at.endsWith("right") ? win.width - width - edge - (rail === "right" ? Cfg.s.railSize : 0) : (win.width - width) / 2
+        y: at.startsWith("top") ? edge + (rail === "top" ? Cfg.s.railSize : 0) : at.startsWith("bottom") ? win.height - height - edge - (rail === "bottom" ? Cfg.s.railSize : 0) : (win.height - height) / 2
         DotText { visible: Cfg.s.clock === "dots"; text: Qt.formatTime(clock.date, "HH:mm"); pitch: Cfg.s.clockSize; mark: Cfg.accent }
         Text { visible: Cfg.s.clock === "plain"; text: Qt.formatTime(clock.date, "HH:mm"); color: Cfg.text; font.family: "Maerz"; font.weight: Font.Light; font.pixelSize: Cfg.s.clockSize * 11 }
         Text { visible: Cfg.s.clockDate; text: Qt.locale("en_GB").toString(clock.date, "dddd d MMMM"); color: Cfg.text; font.family: "Maerz"; font.weight: Font.Medium; font.pixelSize: Math.max(15, Cfg.s.clockSize * 2.3) }
