@@ -11,6 +11,7 @@ ShellRoot {
     Launcher {}
     Panel {}
     Clipboard {}
+    Games {}
     Calendar {}
     Switcher {}
     Overview { id: over }
@@ -21,6 +22,14 @@ ShellRoot {
     Popups {}
     Osd {}
     NightLight {}
+    Access {}
+    // The installer brought the apps of the old PC along: ask about them at the first login
+    Process {
+        running: true; command: ["python3", Quickshell.shellPath("move.py"), "waiting"]
+        stdout: StdioCollector { onStreamFinished: if (text.trim()) Quickshell.execDetached(["kitty", "--hold", "--class", "tay-update", "python3", Quickshell.shellPath("move.py"), "apps", text.trim()]) }
+    }
+    readonly property bool focusing: Focus.on   // starts Focus with the shell
+    DictateBar {}
     ClaudeBar {}
     Variants { model: Quickshell.screens; ClaudeMarks { required property var modelData; screen: modelData } }
     Variants { model: Quickshell.screens; SnipScreen { required property var modelData; screen: modelData } }
@@ -41,6 +50,9 @@ ShellRoot {
         function game(): void { Game.manual = !Game.manual; }
         function layout(which: string): void { Layouts.open(which); }
         function emoji(): void { Ui.start = ":"; Ui.open = ""; Ui.toggle("launcher"); }
+        function games(): void { Ui.toggle("games"); }
+        function focus(): void { Focus.toggle(); }
+        function dictate(key: string): void { key === "down" ? Dictate.down() : Dictate.up(); }
         function clipboard(): void { Ui.toggle("clipboard"); }
         function calendar(): void { Ui.toggle("calendar"); }
         function keys(): void { Ui.toggle("keys"); }

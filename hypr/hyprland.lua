@@ -79,6 +79,19 @@ hl.bind("SUPER + V", ui("clipboard"))
 hl.bind("SUPER + Tab", ui("overview"))
 hl.bind("SUPER + period", ui("emoji"))
 hl.bind("SUPER + G", ui("game"))
+hl.bind("SUPER + SHIFT + G", ui("games"))
+hl.bind("SUPER + SHIFT + F", ui("focus"))
+-- Dictation while D is held. Super has to be up as well before the words are typed, or they would be shortcuts.
+local ear
+hl.bind("SUPER + D", function()
+  if ear then return end
+  hl.dispatch(ui("dictate down"))
+  ear = hl.timer(function()
+    if hl.is_key_down("d") or hl.is_key_down("Super_L") then return end
+    ear:set_enabled(false); ear = nil
+    hl.dispatch(ui("dictate up"))
+  end, { timeout = 25, type = "repeat" })
+end)
 hl.bind("SUPER + SHIFT + R", ui("record"))
 hl.bind("SUPER + SHIFT + T", ui("tool text"))
 hl.bind("SUPER + SHIFT + P", ui("tool color"))

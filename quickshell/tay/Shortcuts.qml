@@ -29,7 +29,8 @@ Overlay {
                 "Super Ctrl wheel", "Magnifier", "Alt Tab", "Switch windows",
                 "Super C", "Talk to Claude", "Super Shift C", "Type to Claude",
                 "Esc Esc", "Stop Claude", "Super + and −", "Brightness",
-                "Super Ctrl 1–9", "Open a layout"
+                "Super Ctrl 1–9", "Open a layout", "Super D, hold", "Dictation",
+                "Super Shift G", "Games", "Super Shift F", "Focus"
             ]
             Label { required property string modelData; required property int index; text: modelData; font.family: index % 2 ? "Maerz" : "Maerz Mono"; font.pixelSize: index % 2 ? 15 : 14; color: index % 2 ? Cfg.text : Cfg.accent; Layout.fillWidth: index % 2 === 1 }
         }
