@@ -128,5 +128,5 @@ Singleton {
         }
     }
     // Window borders, gaps and corners live in Hyprland, so it rereads its config after a change. That would end game mode's stillness, so set it again.
-    Timer { id: apply; interval: 250; onTriggered: Quickshell.execDetached(["sh", "-c", 'python3 "$0" "$1"; hyprctl reload; ' + root.still(), Quickshell.shellPath("theme.py"), root.palette]) }
+    Timer { id: apply; interval: 250; onTriggered: if (!Quickshell.env("TAY_LOCK")) Quickshell.execDetached(["sh", "-c", 'python3 "$0" "$1"; hyprctl reload; ' + root.still(), Quickshell.shellPath("theme.py"), root.palette]) }
 }

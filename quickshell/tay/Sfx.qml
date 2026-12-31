@@ -21,8 +21,11 @@ Singleton {
         const say = Cfg.s.sounds && Cfg.s.soundStart && !Cfg.s.quiet;
         Quickshell.execDetached(["sh", "-c", (say ? 'timeout 2.5 pw-play --volume "$1" "$2"; ' : "") + cmd, "sh", String(Cfg.s.soundVolume / 100), Quickshell.shellPath("sounds/goodbye.wav")]);
     }
-    function lock() { play("lock", "soundKeys"); Quickshell.execDetached(["hyprlock"]); }
+    function lock() { play("lock", "soundKeys"); Quickshell.execDetached(["bash", Quickshell.shellPath("lock.sh")]); }
 
+    // True right after login. The file is the one hello() leaves.
+    readonly property bool fresh: !seen.loaded
+    FileView { id: seen; path: Quickshell.env("XDG_RUNTIME_DIR") + "/tay-hello-" + Quickshell.env("XDG_SESSION_ID") + "-" + Quickshell.env("HYPRLAND_INSTANCE_SIGNATURE"); blockLoading: true; printErrors: false; watchChanges: false }
     // Once per login: a restarted shell stays silent. Tries again while the speakers wake up.
     function hello() {
         Quickshell.execDetached(["sh", "-c", 'f="$XDG_RUNTIME_DIR/tay-hello-$XDG_SESSION_ID-$HYPRLAND_INSTANCE_SIGNATURE"; [ -e "$f" ] && exit; : > "$f"; [ "$3" = yes ] || exit; for i in 1 2 3 4 5 6 7 8; do wpctl inspect @DEFAULT_AUDIO_SINK@ >/dev/null 2>&1 && break; sleep 0.5; done; sleep 0.3; exec pw-play --volume "$1" "$2"',

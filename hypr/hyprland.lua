@@ -52,7 +52,7 @@ hl.config({
     numlock_by_default = bool("numlock", false), sensitivity = num("mouseSpeed", 0), accel_profile = bool("mouseFlat", false) and "flat" or "adaptive",
     natural_scroll = bool("scrollFlip", false), follow_mouse = bool("focusFollows", true) and 1 or 2, float_switch_override_focus = 0,
   },
-  misc = { force_default_wallpaper = 0, disable_hyprland_logo = true, background_color = "rgb(" .. hue("bg", "161618") .. ")", focus_on_activate = true },
+  misc = { allow_session_lock_restore = true, force_default_wallpaper = 0, disable_hyprland_logo = true, background_color = "rgb(" .. hue("bg", "161618") .. ")", focus_on_activate = true },
   ecosystem = { no_update_news = true, no_donation_nag = true },
 })
 

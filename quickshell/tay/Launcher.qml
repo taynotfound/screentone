@@ -7,7 +7,7 @@ Overlay {
     id: root
     name: "launcher"
     readonly property var actions: [
-        { name: "Lock", icon: "lock", run: () => Ui.sh("hyprlock") },
+        { name: "Lock", icon: "lock", run: () => Sfx.lock() },
         { name: "Restart", icon: "restart", run: () => Ui.sh("systemctl reboot") },
         { name: "Shut down", icon: "power", run: () => Ui.sh("systemctl poweroff") },
         { name: "Log out", icon: "logout", run: () => Ui.hypr("hl.dsp.exit()") },

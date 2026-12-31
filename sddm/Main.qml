@@ -23,7 +23,8 @@ Rectangle {
     ShaderEffect {
         id: dots
         anchors.fill: parent
-        property real time: 0
+        // The time of day, as on the desktop, so the hills go on where they are.
+        property real time: { const d = new Date(); return d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds() + d.getMilliseconds() / 1000; }
         property real dots: 1
         property real hills: 1
         property real rise: 1
@@ -37,7 +38,6 @@ Rectangle {
         property color ground: Cfg.bg
         property color ink: Cfg.text
         fragmentShader: Qt.resolvedUrl("wall.frag.qsb")
-        NumberAnimation on rise { from: 0; to: 1; duration: 1400; easing.type: Easing.OutCubic }
         Timer { running: true; repeat: true; interval: 33; onTriggered: dots.time += 0.033 }
     }
 
