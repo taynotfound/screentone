@@ -23,5 +23,13 @@ arch-chroot "$root" runuser -l "$user" -s /bin/bash -c 'mkdir -p ~/.local/share/
 # The keyboard from the installer, and the welcome screen at the first login
 layout=$(sed -n 's/^XKBLAYOUT="\?\([a-z][a-z]\).*/\1/p' "$root/etc/vconsole.conf"); [ -n "$layout" ] || layout=$(sed -n 's/.*"XkbLayout" "\([a-z][a-z]\).*/\1/p' "$root"/etc/X11/xorg.conf.d/*keyboard.conf 2>/dev/null | head -1) || true
 arch-chroot "$root" runuser -l "$user" -s /bin/sh -c "echo '{ \"welcomed\": false, \"kbLayout\": \"${layout:-us}\" }' > ~/.config/tay-shell/settings.json"
+# The desktop saved on the old PC: settings now, its apps at the first login
+if [ -e /run/tay-move.screentone ]; then
+  install -m644 /run/tay-move.screentone "$root/opt/tay/move.screentone"
+  arch-chroot "$root" runuser -l "$user" -s /bin/bash -c 'python3 ~/.config/quickshell/tay/move.py look /opt/tay/move.screentone && install -m600 /opt/tay/move.screentone ~/.config/tay-shell/move.screentone' || echo "Your saved desktop could not be brought back. Settings, New PC opens it later."
+  rm -f "$root/opt/tay/move.screentone"
+fi
+# Settings, Undo shows the snapshots without a password
+arch-chroot "$root" snapper --no-dbus -c root set-config "ALLOW_USERS=$user" SYNC_ACL=yes || true
 rm -rf "$root/opt/tay/speech-models"   # now in the home folder
 touch /run/tay-desktop-ok
