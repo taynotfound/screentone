@@ -38,6 +38,18 @@
 
 **Sounds.** Four sets, made by `sounds.py`, or your own files.
 
+**Dictation.** Hold <kbd>Super</kbd> <kbd>D</kbd> and speak, and the words are typed into the window in use. It understands 25 European languages and runs on your PC. The speech model is a 620 MB download in Settings.
+
+**Games.** <kbd>Super</kbd> <kbd>Shift</kbd> <kbd>G</kbd> shows what Steam and Heroic have installed, on all drives, with a switch for an FPS display.
+
+**Focus.** For 25 minutes nothing pops up and the apps you chose are out of sight. A message at the end says what waited.
+
+**Undo.** Every update makes a snapshot first, and Settings can go back to one. This needs btrfs and Snapper, as the installer image sets them up.
+
+**Easier to use.** Bigger text and pointer, strong contrast, colours shifted for colour-blind eyes, a flash for new notifications and a screen reader.
+
+**A new PC.** Settings saves your apps, settings, fonts and pictures to one file, and the installer brings them back from a stick. Passwords, logins and browser data are not in it.
+
 Widgets for music, weather, timers and system load are off until you turn them on. The screen is not dimmed, warmed or locked unless you ask for it. An update can be undone, and it keeps your own changes to the files.
 
 | Dark | Light |
@@ -81,6 +93,9 @@ For an empty PC there is an [installer image](https://github.com/taynotfound/scr
 | <kbd>Alt</kbd> <kbd>Tab</kbd> | Switch windows |
 | <kbd>Super</kbd> <kbd>Ctrl</kbd> <kbd>1</kbd> to <kbd>9</kbd> | Open a saved layout |
 | <kbd>Super</kbd> <kbd>G</kbd> | Game mode: no animations, no pop-ups. Comes on by itself for fullscreen games |
+| <kbd>Super</kbd> <kbd>D</kbd>, held | Dictation. Tap it instead, and a pause ends it |
+| <kbd>Super</kbd> <kbd>Shift</kbd> <kbd>G</kbd> | Games |
+| <kbd>Super</kbd> <kbd>Shift</kbd> <kbd>F</kbd> | Focus |
 | <kbd>Print</kbd> | Screenshot: drag an area or click a window, then draw, hide, pin, read the text or record. It is copied, and saved only if you press Save |
 | <kbd>Super</kbd> <kbd>F1</kbd> | All keys |
 
