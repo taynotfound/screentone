@@ -1,4 +1,4 @@
-# Halftone
+# Screentone
 
 An opinionated flavour of CachyOS: Hyprland, one purple, and dots everywhere.
 
@@ -9,7 +9,7 @@ An opinionated flavour of CachyOS: Hyprland, one purple, and dots everywhere.
 ## The opinions
 
 - **One look.** Charcoal `#161618`, purple `#a978ff`, one font family. It covers the login screen, terminal, editor and apps.
-- **Dots.** Wallpaper, clock, sliders and the terminal globe are all halftones: more light, bigger dots.
+- **Dots.** Wallpaper, clock, sliders and the terminal globe are all screentones: more light, bigger dots.
 - **Wide middle.** Your main window takes the centre half of the screen, the others go left and right.
 - **Settings are an app, not a text file.** Super+, opens it: screens, sound, look, input, Bluetooth, network, default apps.
 - **Changes to screens undo themselves** after 15 seconds unless you keep them.

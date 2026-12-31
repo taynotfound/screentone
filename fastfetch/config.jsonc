@@ -5,7 +5,7 @@
   "display": { "separator": "  ", "color": { "keys": "magenta" }, "key": { "width": 11 }, "size": { "maxPrefix": "GB", "ndigits": 0 }, "bar": { "char": { "elapsed": "●", "total": "·" }, "width": 14, "border": { "left": "", "right": "" }, "color": { "elapsed": "magenta", "total": "38;2;106;106;115" } }, "percent": { "type": ["bar", "num"], "color": { "green": "white", "yellow": "white", "red": "red" } } },
   "modules": [
     "break",
-    { "type": "custom", "format": "{#1;magenta}halftone{#0}{#38;2;154;154;162}  unofficial CachyOS flavour" },
+    { "type": "custom", "format": "{#1;magenta}screentone{#0}{#38;2;154;154;162}  unofficial CachyOS flavour" },
     "break",
     { "type": "title", "key": "you", "format": "{user-name} on {host-name}" },
     { "type": "kernel", "key": "kernel", "format": "{release}" },

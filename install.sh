@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs Halftone on CachyOS or Arch for the current user. Existing configs are kept as *.before-tay.
+# Installs Screentone on CachyOS or Arch for the current user. Existing configs are kept as *.before-tay.
 set -euo pipefail
 cd "$(dirname "$(readlink -f "$0")")"
 C=${XDG_CONFIG_HOME:-$HOME/.config}

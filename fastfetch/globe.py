@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Halftone's fastfetch: a 3D globe drawn live in ASCII, lit by a small ball that circles it.
+"""Screentone's fastfetch: a 3D globe drawn live in ASCII, lit by a small ball that circles it.
 It plays until a key is pressed (the key still reaches the shell) or for 20 seconds.   globe.py [--still] [seconds]"""
 import math, re, select, shutil, subprocess, sys, termios, time, tty
 
