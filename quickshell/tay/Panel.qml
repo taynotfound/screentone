@@ -130,9 +130,9 @@ Overlay {
             Tap { implicitWidth: 60; implicitHeight: 28; tip: "Clear notifications"; onClicked: Notes.clear(); Label { anchors.centerIn: parent; text: "Clear"; font.pixelSize: 14 } }
         }
         ListView {
-            visible: count > 0; Layout.fillWidth: true; implicitHeight: Math.min(contentHeight, Phone.there || Echo.there ? 200 : 300); clip: true; spacing: 6
-            model: [...Notes.all].reverse()
-            delegate: Note { required property var modelData; note: modelData; width: ListView.view.width; color: Cfg.raised; border.width: 0 }
+            visible: count > 0; Layout.fillWidth: true; implicitHeight: Math.min(contentHeight, Phone.there || Echo.there ? 200 : 300); clip: true; spacing: 10; boundsBehavior: Flickable.StopAtBounds
+            model: Notes.groups
+            delegate: NoteGroup { required property var modelData; group: modelData; width: ListView.view.width }
         }
 
         Label { visible: !!root.sure; Layout.alignment: Qt.AlignRight; text: "Click again to " + root.sure.toLowerCase(); color: Cfg.accent; font.weight: Font.Medium }

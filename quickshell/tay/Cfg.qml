@@ -65,6 +65,7 @@ Singleton {
             property bool night: false   // only its own switch may turn this on
             property int nightTemp: 1000
             property bool quiet: false
+            property list<string> mutedApps: []
             property bool sounds: true
             property int soundVolume: 60
             property bool soundStart: true
