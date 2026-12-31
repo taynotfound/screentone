@@ -33,7 +33,7 @@ Tap {
                             required property var modelData
                             readonly property bool on: root.value === modelData[0]
                             width: col.width; height: 34; tip: modelData[1]
-                            onClicked: { list.visible = false; root.key ? Cfg.set(root.key, modelData[0]) : root.picked(modelData[0]); }
+                            onClicked: { root.key ? Cfg.set(root.key, modelData[0]) : root.picked(modelData[0]); list.visible = false; }   // closing removes this row, so it comes last
                             Label { x: 10; width: parent.width - 44; anchors.verticalCenter: parent.verticalCenter; text: o.modelData[1]; font.pixelSize: 14; font.weight: o.on ? Font.DemiBold : Font.Normal }
                             Icon { visible: o.on; anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter } name: "check"; size: 18 }
                         }
