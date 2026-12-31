@@ -57,6 +57,7 @@ def main():
     total = len(out); secs = next((float(a) for a in args if a.replace(".", "").isdigit()), 20)
     if "--still" in args or not (sys.stdin.isatty() and sys.stdout.isatty()) or total + 1 > lines: return
     fd = sys.stdin.fileno(); old = termios.tcgetattr(fd); rest = total - top - H
+    t = secs
     try:
         tty.setcbreak(fd, termios.TCSANOW); sys.stdout.write("\x1b[?25l")
         while (t := time.monotonic() - start) < secs and shutil.get_terminal_size() == (cols, lines):
@@ -65,4 +66,6 @@ def main():
     except KeyboardInterrupt: pass
     finally:
         sys.stdout.write("\x1b[?25h"); sys.stdout.flush(); termios.tcsetattr(fd, termios.TCSANOW, old)
+    if t < secs and shutil.get_terminal_size() != (cols, lines):   # the window changed its size, which breaks the lines up: start over
+        time.sleep(0.2); sys.stdout.write("\x1b[H\x1b[2J"); main()
 main()
