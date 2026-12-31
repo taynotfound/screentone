@@ -30,7 +30,7 @@ PanelWindow {
             if (!a) out.push(a = { id: id, wins: [] });
             a.wins.push(w);
         }
-        return out;
+        return out.filter(o => o.wins.length || Apps.entry(o.id));   // a pinned app that is not installed stays out
     }
 
     // Name of the icon under the pointer. Waits a moment first, then follows without waiting.
