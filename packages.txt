@@ -64,5 +64,4 @@ tesseract-data-eng
 tesseract-data-deu
 libqalculate
 zbar
-gamemode
 kdeconnect
