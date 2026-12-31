@@ -26,7 +26,7 @@ PanelWindow {
                 visible: m.kind !== "arrow"; anchors.centerIn: parent; width: m.w + 12; height: m.h + 12; color: "transparent"
                 radius: m.kind === "box" ? Cfg.s.radius + 3 : Math.min(width, height) / 2; border.width: 7; border.color: Qt.alpha(Cfg.bg, 0.75)
                 Rectangle { anchors.fill: parent; anchors.margins: 2; color: "transparent"; radius: Math.max(0, parent.radius - 2); border.width: 3; border.color: Cfg.accent }
-                scale: 1; NumberAnimation on scale { running: Cfg.s.motion; from: 1.5; to: 1; duration: 260; easing.type: Easing.OutCubic }
+                scale: 1; NumberAnimation on scale { running: Cfg.s.motion; from: 1.5; to: 1; duration: Game.on ? 0 : 260; easing.type: Easing.OutCubic }
             }
             Canvas {
                 id: arrow

@@ -15,7 +15,7 @@ PanelWindow {
     Image { anchors.fill: parent; visible: Cfg.s.wall === "image"; source: visible && Cfg.s.wallImage ? "file://" + Cfg.s.wallImage : ""; fillMode: Image.PreserveAspectCrop; asynchronous: true }
 
     // Moves only while you can see it: no windows on this workspace, screen not covered.
-    readonly property bool alive: Cfg.s.motion && !Game.on && Cfg.s.wallMotion !== "off" && !(Hyprland.monitorFor(screen)?.activeWorkspace?.toplevels.values.length > 0)
+    readonly property bool alive: Cfg.motion && Cfg.s.wallMotion !== "off" && !(Hyprland.monitorFor(screen)?.activeWorkspace?.toplevels.values.length > 0)
     ShaderEffect {
         id: dots
         anchors.fill: parent
@@ -32,8 +32,8 @@ PanelWindow {
         property vector4d hole: face.visible ? Qt.vector4d(face.x - 22, face.y - 22, face.x + face.width + 22, face.y + face.height + 18) : Qt.vector4d(-9, -9, -9, -9)
         property color accent: Cfg.accent
         fragmentShader: Qt.resolvedUrl("wall.frag.qsb")
-        Behavior on hover { NumberAnimation { duration: 400 } }
-        NumberAnimation on rise { running: Cfg.s.motion && Cfg.s.wallMotion !== "off"; from: 0; to: 1; duration: 1400; easing.type: Easing.OutCubic }
+        Behavior on hover { NumberAnimation { duration: Cfg.motion ? 400 : 0 } }
+        NumberAnimation on rise { running: Cfg.s.motion && Cfg.s.wallMotion !== "off"; from: 0; to: 1; duration: Game.on ? 0 : 1400; easing.type: Easing.OutCubic }
         // 30 pictures a second are enough for dots and keep the graphics card asleep.
         Timer { running: win.alive && dots.visible; repeat: true; interval: 33; onTriggered: { dots.time += 0.033 * (Cfg.s.wallMotion === "lively" ? 3 : 1); if (dots.ring < 9) dots.ring += 0.033; } }
     }

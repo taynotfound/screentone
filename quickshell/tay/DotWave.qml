@@ -15,7 +15,7 @@ Canvas {
     onModeChanged: { past = new Array(cols).fill(0); requestPaint(); }
     onOnChanged: requestPaint()
     Timer {
-        running: root.visible && Cfg.s.motion && !["idle", "asking", "paused"].includes(root.mode); repeat: true; interval: 40
+        running: root.visible && Cfg.motion && !["idle", "asking", "paused"].includes(root.mode); repeat: true; interval: 40
         onTriggered: { root.t += 0.04; root.past = [...root.past.slice(1), root.level]; root.requestPaint(); }
     }
     onPaint: {

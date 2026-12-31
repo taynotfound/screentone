@@ -32,7 +32,7 @@ Canvas {
     property var shown: []
     property var old: []
     property real turn: 1   // 0 to 1 while the text changes, dot by dot from left to right
-    onColsChanged: { old = shown; shown = cols; if (Cfg.s.motion && old.length === cols.length) flip.restart(); else { flip.stop(); turn = 1; } requestPaint(); }
+    onColsChanged: { old = shown; shown = cols; if (Cfg.motion && old.length === cols.length) flip.restart(); else { flip.stop(); turn = 1; } requestPaint(); }
     onTurnChanged: requestPaint()
     NumberAnimation { id: flip; target: root; property: "turn"; from: 0; to: 1; duration: 700 }
     onOnChanged: requestPaint()

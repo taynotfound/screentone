@@ -14,7 +14,11 @@ Singleton {
     readonly property color dim: "#9a9aa2"
     readonly property color accent: opts.accent
     readonly property bool vertical: opts.rail === "left" || opts.rail === "right"
-    readonly property int ms: opts.motion ? 160 : 0
+    readonly property bool motion: opts.motion && !Game.on   // the one switch every animation follows
+    readonly property int ms: motion ? 160 : 0
+    // Windows and apps (GTK, browsers) follow it too.
+    function still() { return `hyprctl eval 'hl.config({ animations = { enabled = ${motion} } })'; gsettings set org.gnome.desktop.interface enable-animations ${motion}`; }
+    onMotionChanged: Quickshell.execDetached(["sh", "-c", still()])
     property bool ready: false   // true once the saved settings are in
     readonly property string home: Quickshell.env("HOME")
 
@@ -72,6 +76,6 @@ Singleton {
             property list<string> pinned: ["org.kde.dolphin", "firefox", "discord", "claude-desktop", "kitty"]
         }
     }
-    // Window borders, gaps and corners live in Hyprland, so it rereads its config after a change.
-    Timer { id: apply; interval: 250; onTriggered: Quickshell.execDetached(["hyprctl", "reload"]) }
+    // Window borders, gaps and corners live in Hyprland, so it rereads its config after a change. That would end game mode's stillness, so set it again.
+    Timer { id: apply; interval: 250; onTriggered: Quickshell.execDetached(["sh", "-c", "hyprctl reload; " + root.still()]) }
 }
