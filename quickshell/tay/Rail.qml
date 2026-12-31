@@ -148,6 +148,20 @@ PanelWindow {
                     IconImage { anchors.centerIn: parent; implicitSize: 18; source: tray.modelData.icon }
                 }
             }
+            // Only while something runs: recording and the next timer.
+            Tap {
+                visible: rail.main && Rec.on; Layout.alignment: Qt.AlignCenter; implicitWidth: rail.v ? 40 : 66; tip: "Stop recording"; onClicked: Rec.toggle()
+                Column { anchors.centerIn: parent; spacing: 4
+                    Rectangle { anchors.horizontalCenter: parent.horizontalCenter; width: 10; height: 10; radius: 5; color: Cfg.accent }
+                    Label { text: Rec.time; font.family: "Maerz Mono"; font.pixelSize: 12 } }
+            }
+            Tap {
+                visible: rail.main && !!Timers.first; Layout.alignment: Qt.AlignCenter; implicitWidth: rail.v ? 40 : 66
+                tip: Timers.first ? Timers.first.label + ", " + Timers.left(Timers.first) + " left" : ""; onClicked: Ui.toggle("panel", rail.screen)
+                Column { anchors.centerIn: parent; spacing: 1
+                    Icon { anchors.horizontalCenter: parent.horizontalCenter; name: "clock"; size: 18 }
+                    Label { text: Timers.first ? Timers.left(Timers.first) : ""; font.family: "Maerz Mono"; font.pixelSize: 11 } }
+            }
             Tap {
                 visible: rail.main; Layout.alignment: Qt.AlignCenter; tip: "Talk to Claude, right click to type"; active: Claude.open
                 onClicked: m => m.button === Qt.RightButton ? Claude.type() : Claude.open && Claude.s.state !== "listening" ? Claude.close() : Claude.talk()

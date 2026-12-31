@@ -56,14 +56,18 @@ Overlay {
                 Tap { width: 36; height: 36; tip: "Next"; onClicked: root.player.next(); Icon { anchors.centerIn: parent; name: "next"; size: 22 } } }
         }
 
-        RowLayout {
-            spacing: 8
+        GridLayout {
+            columns: 4; columnSpacing: 8; rowSpacing: 8; uniformCellWidths: true
             Repeater {
                 model: [
                     { icon: "night", label: "Night light", on: Cfg.s.night, go: () => Cfg.set("night", !Cfg.s.night) },
                     { icon: "bell", label: "Quiet", on: Cfg.s.quiet, go: () => Cfg.set("quiet", !Cfg.s.quiet) },
                     { icon: Audio.micMuted ? "micoff" : "mic", label: "Mic", on: !Audio.micMuted, go: () => Audio.toggleMic() },
-                    { icon: "settings", label: "Settings", on: false, go: () => Ui.page = Ui.lastPage }
+                    { icon: "settings", label: "Settings", on: false, go: () => Ui.page = Ui.lastPage },
+                    { icon: "game", label: "Game mode", on: Game.on, go: () => Game.manual = !Game.manual },
+                    { icon: "record", label: Rec.on ? "Stop" : "Record", on: Rec.on, go: () => { Ui.open = ""; Rec.toggle(); } },
+                    { icon: "scan", label: "Copy text", on: false, go: () => Ui.tool("text") },
+                    { icon: "drop", label: "Colour", on: false, go: () => Ui.tool("color") }
                 ]
                 Tap {
                     id: sw
@@ -74,6 +78,18 @@ Overlay {
                     Icon { anchors.horizontalCenter: parent.horizontalCenter; y: 10; name: sw.modelData.icon }
                     Label { anchors.horizontalCenter: parent.horizontalCenter; y: 41; text: sw.modelData.label; font.pixelSize: 13; color: sw.modelData.on ? Cfg.text : Cfg.dim }
                 }
+            }
+        }
+
+        Repeater {
+            model: Timers.list
+            RowLayout {
+                id: tm
+                required property var modelData
+                Icon { name: "clock"; size: 22 }
+                Label { Layout.fillWidth: true; text: tm.modelData.label }
+                Label { text: Timers.left(tm.modelData); font.family: "Maerz Mono" }
+                Tap { implicitWidth: 60; implicitHeight: 28; tip: "Cancel " + tm.modelData.label; onClicked: Timers.drop(tm.modelData); Label { anchors.centerIn: parent; text: "Cancel"; font.pixelSize: 14 } }
             }
         }
 

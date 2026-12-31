@@ -1,0 +1,21 @@
+pragma Singleton
+import QtQuick
+import Quickshell
+import Quickshell.Io
+
+// Screen recording with wf-recorder. Drag an area or click a screen, then stop from the bar or with the same keys.
+Singleton {
+    id: root
+    readonly property bool on: since > 0
+    property double since: 0
+    property double now: 0
+    readonly property string time: { const s = Math.max(0, Math.floor((now - since) / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+    function toggle() { if (run.running) run.signal(15); else run.running = true; }
+    Timer { running: root.on; repeat: true; interval: 500; onTriggered: root.now = Date.now() }
+    Process {
+        id: run
+        command: ["bash", Quickshell.shellPath("tools.sh"), "record"]
+        stdout: SplitParser { onRead: l => { if (l === "started") root.now = root.since = Date.now(); } }
+        onExited: root.since = 0
+    }
+}

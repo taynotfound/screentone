@@ -9,6 +9,7 @@ ShellRoot {
     Launcher {}
     Panel {}
     Clipboard {}
+    Overview { id: over }
     Settings {}
     Variants { model: Quickshell.screens; Guides { required property var modelData; screen: modelData } }
     Shortcuts {}
@@ -24,6 +25,11 @@ ShellRoot {
         function look(): void { Ui.page = "look"; }
         function settings(): void { Ui.page = Ui.page ? "" : Ui.lastPage; }
         function page(name: string): void { Ui.page = name; }
+        function overview(): void { if (Ui.open === "overview") over.next(1); else Ui.toggle("overview"); }
+        function record(): void { Rec.toggle(); }
+        function tool(name: string): void { Ui.tool(name); }
+        function game(): void { Game.manual = !Game.manual; }
+        function emoji(): void { Ui.start = ":"; Ui.open = ""; Ui.toggle("launcher"); }
         function clipboard(): void { Ui.toggle("clipboard"); }
         function keys(): void { Ui.toggle("keys"); }
         function close(): void { Ui.open = ""; }

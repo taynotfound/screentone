@@ -17,7 +17,7 @@ Singleton {
             n.tracked = true;
             n.closed.connect(() => root.hide(n));
             if (Ui.open !== "panel") root.unread++;
-            if (!Cfg.s.quiet || n.urgency === NotificationUrgency.Critical) root.popups = [n, ...root.popups].slice(0, 4);
+            if (!(Cfg.s.quiet || Game.on) || n.urgency === NotificationUrgency.Critical) root.popups = [n, ...root.popups].slice(0, 4);
         }
     }
 }

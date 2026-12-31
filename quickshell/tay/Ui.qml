@@ -6,6 +6,7 @@ import Quickshell
 Singleton {
     property string open: ""
     property var at: null           // screen it opens on, the main one unless a bar was clicked
+    property string start: ""       // what the launcher begins with
     property string page: ""        // page of the settings window, empty when closed
     property string lastPage: "screens"
     property bool guides: false     // alignment lines on the real screens
@@ -19,5 +20,6 @@ Singleton {
         if (open === "panel") { Notes.unread = 0; Notes.popups = []; }
     }
     function hypr(lua) { Quickshell.execDetached(["hyprctl", "dispatch", lua]); }
+    function tool(what) { open = ""; Quickshell.execDetached(["sh", "-c", 'sleep 0.2; exec bash "$1" "$2"', "sh", Quickshell.shellPath("tools.sh"), what]); }   // waits until the menu is gone
     function sh(cmd) { Quickshell.execDetached(["sh", "-c", cmd]); }
 }

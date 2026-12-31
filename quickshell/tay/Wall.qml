@@ -15,7 +15,7 @@ PanelWindow {
     Image { anchors.fill: parent; visible: Cfg.s.wall === "image"; source: visible && Cfg.s.wallImage ? "file://" + Cfg.s.wallImage : ""; fillMode: Image.PreserveAspectCrop; asynchronous: true }
 
     // Moves only while you can see it: no windows on this workspace, screen not covered.
-    readonly property bool alive: Cfg.s.motion && Cfg.s.wallMotion !== "off" && !(Hyprland.monitorFor(screen)?.activeWorkspace?.toplevels.values.length > 0)
+    readonly property bool alive: Cfg.s.motion && !Game.on && Cfg.s.wallMotion !== "off" && !(Hyprland.monitorFor(screen)?.activeWorkspace?.toplevels.values.length > 0)
     ShaderEffect {
         id: dots
         anchors.fill: parent
