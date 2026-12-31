@@ -1,0 +1,43 @@
+"""Builds the shell's icon set: tay's own CMF icons without their tile, plus missing ones in the same line style."""
+import re,sys,pathlib
+src,out=map(pathlib.Path,sys.argv[1:3])
+own={'firefox':'firefox','discord':'com.discord','files':'com.android.documentsui','terminal':'kitty','settings':'com.android.settings',
+ 'telegram':'org.telegram.messenger','signal':'org.thoughtcrime.securesms','shield':'com.x8bit.bitwarden','music':'io.bassi.Amberol','monitor-graph':'htop','chat':'org.denialwm.Messages','camera':'org.denialwm.Camera'}
+H='<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="40 40 176 176">'
+for n,f in own.items():
+    p=src/(f+'.svg')
+    if not p.exists(): print('no source icon:',n,f); continue
+    b=re.sub(r'<rect x="8" y="8"[^>]*/>','',p.read_text(),count=1)
+    (out/(n+'.svg')).write_text(re.sub(r'<svg[^>]*>',H,b,count=1))
+S='fill="none" stroke="#f2f2f2" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"'
+A='fill="none" stroke="#ff6a1a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"'
+F='fill="#ff6a1a"'
+new={
+'claude':f'<path d="M178 92a62 62 0 1 0 0 72" {S}/><circle cx="140" cy="128" r="15" {F}/>',
+'steam':f'<rect x="58" y="86" width="140" height="88" rx="40" {S}/><path d="M98 114v32M82 130h32" {S}/><circle cx="162" cy="130" r="12" {F}/>',
+'obs':f'<circle cx="128" cy="128" r="66" {S}/><circle cx="128" cy="128" r="26" {F}/>',
+'video':f'<rect x="60" y="74" width="136" height="108" rx="20" {S}/><path d="M114 104v48l40-24z" {F}/>',
+'spotify':f'<path d="M66 100q62-26 124 6M74 132q54-20 104 6" {S}/><path d="M84 162q42-14 80 5" {A}/>',
+'server':f'<rect x="62" y="68" width="132" height="50" rx="14" {S}/><rect x="62" y="138" width="132" height="50" rx="14" {S}/><path d="M90 93h1M90 163h1" {A}/>',
+'remote':f'<rect x="60" y="70" width="136" height="92" rx="16" {S}/><path d="M104 190h48" {S}/><path d="M112 116h32" {A}/>',
+'code':f'<path d="M102 88l-40 40 40 40M154 88l40 40-40 40" {S}/><path d="M138 80l-20 96" {A}/>',
+'power':f'<path d="M92 84a62 62 0 1 0 72 0" {S}/><path d="M128 62v56" {A}/>',
+'volume':f'<path d="M66 108v40h26l36 30V78l-36 30z" {S}/><path d="M156 106q18 22 0 44" {A}/>',
+'mic':f'<rect x="104" y="58" width="48" height="82" rx="24" {S}/><path d="M78 122a50 50 0 0 0 100 0M128 172v26" {S}/><path d="M128 86v22" {A}/>',
+'wave':f'<path d="M68 112v32M98 92v72M158 92v72M188 112v32" {S}/><path d="M128 70v116" {A}/>',
+'mute':f'<path d="M66 108v40h26l36 30V78l-36 30z" {S}/><path d="M156 112l34 34M190 112l-34 34" {A}/>',
+'night':f'<path d="M184 150a64 64 0 1 1-70-84 52 52 0 0 0 70 84z" {S}/><circle cx="170" cy="92" r="11" {F}/>',
+'install':f'<path d="M128 58v84" {A}/><path d="M94 112l34 34 34-34M66 160v30h124v-30" {S}/>',
+'sun':f'<circle cx="128" cy="128" r="25" {A}/><path d="M128 66v14M128 176v14M66 128h14M176 128h14M84 84l10 10M162 162l10 10M172 84l-10 10M94 162l-10 10" {S}/>',
+'bell':f'<path d="M76 164h104l-12-20v-32a40 40 0 0 0-80 0v32z" {S}/><path d="M116 190h24" {A}/>',
+'lock':f'<rect x="72" y="112" width="112" height="78" rx="16" {S}/><path d="M96 112V92a32 32 0 0 1 64 0v20" {S}/><circle cx="128" cy="151" r="11" {F}/>',
+'restart':f'<path d="M186 128a58 58 0 1 1-18-42" {S}/><path d="M172 54v36h-36" {A}/>',
+'logout':f'<path d="M120 66H82a14 14 0 0 0-14 14v96a14 14 0 0 0 14 14h38" {S}/><path d="M112 128h80M164 98l30 30-30 30" {A}/>',
+'prev':f'<path d="M176 80v96l-68-48z" {S}/><path d="M82 82v92" {A}/>','next':f'<path d="M80 80v96l68-48z" {S}/><path d="M174 82v92" {A}/>',
+'play':f'<path d="M92 72v112l92-56z" {S}/>','pause':f'<path d="M100 76v104" {S}/><path d="M156 76v104" {A}/>',
+'look':f'<path d="M62 86h132M62 128h132M62 170h132" {S}/><circle cx="102" cy="86" r="17" fill="#161618"/><circle cx="102" cy="86" r="17" {A}/><circle cx="154" cy="128" r="17" fill="#161618"/><circle cx="154" cy="128" r="17" {S}/><circle cx="90" cy="170" r="17" fill="#161618"/><circle cx="90" cy="170" r="17" {S}/>',
+'apps':''.join(f'<circle cx="{84+44*x}" cy="{84+44*y}" r="13" fill="{"#ff6a1a" if (x,y)==(2,0) else "#f2f2f2"}"/>' for x in range(3) for y in range(3)),
+'close':f'<path d="M82 82l92 92M174 82l-92 92" {S}/>',
+}
+for n,b in new.items(): (out/(n+'.svg')).write_text(H+b+'</svg>')
+print(len(list(out.glob('*.svg'))),'icons')

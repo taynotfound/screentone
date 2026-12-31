@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Installs CachyOS with tay's desktop on one disk, which it erases completely.
+set -uo pipefail
+[ "$(id -u)" = 0 ] || exec sudo "$0" "$@"
+A="#a978ff"; export GUM_INPUT_CURSOR_FOREGROUND=$A GUM_INPUT_PROMPT_FOREGROUND=$A GUM_CHOOSE_CURSOR_FOREGROUND=$A GUM_CHOOSE_SELECTED_FOREGROUND=$A GUM_CHOOSE_HEADER_FOREGROUND="#9a9aa2" GUM_CONFIRM_SELECTED_BACKGROUND=$A GUM_CONFIRM_PROMPT_FOREGROUND=$A GUM_FILTER_CURSOR_FOREGROUND=$A GUM_FILTER_INDICATOR_FOREGROUND=$A GUM_FILTER_MATCH_FOREGROUND=$A GUM_FILTER_HEADER_FOREGROUND="#9a9aa2" GUM_INPUT_HEADER_FOREGROUND="#9a9aa2"
+head1() { clear; echo; gum style --foreground "$A" --bold --margin "0 2" "$1"; [ -z "${2:-}" ] || gum style --margin "0 2" --width $(( $(tput cols) - 4 )) "$2"; echo; }
+stop() { echo; gum style --margin "0 2" --width $(( $(tput cols) - 4 )) "${1:-Stopped. Nothing was changed.}"; read -rsn1 -p "  Press a key to close."; exit 1; }
+ask() { gum input --header "$1" --value "${2:-}" --width 50 || stop; }
+
+head1 "Install CachyOS" "This puts CachyOS and your desktop on one disk. The disk you choose is erased completely. Nothing happens before you confirm. It needs internet."
+gum confirm "Start?" || stop
+until curl -sfm 8 -o /dev/null https://mirror.cachyos.org; do
+  gum confirm "No internet yet. Plug in a cable, or choose a Wi-Fi." --affirmative "Wi-Fi" --negative "Try again"; case $? in 0) nmtui-connect;; 1) sleep 2;; *) stop;; esac
+done
+
+# The stick this system runs from carries an iso9660 file system, so it is left out.
+mapfile -t disks < <(lsblk -dnpo NAME,TYPE,RO | awk '$2=="disk"&&$3==0&&$1!~/zram|loop/{print $1}' | while read -r d; do lsblk -nro FSTYPE "$d" | grep -q iso9660 || lsblk -dno NAME,SIZE,MODEL "$d"; done)
+[ ${#disks[@]} -gt 0 ] || stop "No disk found."
+head1 "Which disk?" "Everything on it will be lost. Your 2.7 TB disk with the backup must stay as it is."
+row=$(printf '%s\n' "${disks[@]}" | gum choose --header "Disk, size, model") || stop
+disk=${row%% *}; dev=/dev/$disk
+[ -b "$dev" ] || stop
+
+name=$(ask "Your user name (small letters)" tay)
+[[ $name =~ ^[a-z_][a-z0-9_-]{0,30}$ ]] && [ "$name" != root ] || stop "That name does not work. Use small letters, digits, - and _."
+while :; do
+  PW=$(gum input --password --header "Password" --width 50) || stop
+  again=$(gum input --password --header "Password again" --width 50) || stop
+  [ -n "$PW" ] && [ "$PW" = "$again" ] && break
+  echo "  They were empty or not the same. Once more."
+done
+host=$(ask "Name of this PC" cachyos)
+[[ $host =~ ^[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?$ ]] || stop "That PC name does not work. Use letters, digits and -."
+keys=$(printf 'de\nus\ngb\nat\nch\nfr\nes\nit\npl\nnl\n' | gum choose --header "Keyboard") || stop
+zone=$( (echo Europe/Berlin; timedatectl list-timezones | grep -vx Europe/Berlin) | gum filter --height 12 --header "Time zone, type to search") || stop
+
+head1 "Last check" "This will be erased, with everything on it:"
+lsblk -o NAME,SIZE,FSTYPE,LABEL,MODEL "$dev" | sed 's/^/    /'
+echo; echo "  New: CachyOS with your desktop"; echo "  User $name, keyboard $keys, $zone"; echo
+[ "$(ask "Type $disk to erase it and install. Anything else stops.")" = "$disk" ] || stop
+
+p=$dev; [[ $disk =~ [0-9]$ ]] && p=${dev}p
+[ -d /sys/firmware/efi ] || stop "This PC started in the old BIOS mode. Start the stick in UEFI mode instead."
+conf=$(mktemp -p /dev/shm); trap 'rm -f "$conf"' EXIT   # mktemp makes it readable for root only; a umask here would end up in the new system
+rm -f /run/tay-desktop-ok
+export PW
+jq -n --arg dev "$dev" --arg p "$p" --arg name "$name" --arg host "$host" --arg keys "$keys" --arg zone "$zone" '{
+  install_type: "simple", headless_mode: true, device: $dev, fs_name: "btrfs", subvolumes: "default", mount_opts: "compress=zstd:1,noatime",
+  partitions: [ {name: ($p + "1"), mountpoint: "/boot", size: "4G", fs_name: "vfat", type: "boot"}, {name: ($p + "2"), mountpoint: "/", size: "100%", fs_name: "btrfs", type: "root"} ],
+  hostname: $host, locale: "en_US.UTF-8", xkbmap: $keys, console_keymap: (if $keys == "gb" then "uk" elif $keys == "ch" then "de_CH-latin1" else $keys end), timezone: $zone,
+  user_name: $name, user_pass: env.PW, root_pass: env.PW, user_shell: "/usr/bin/fish",
+  kernel: "linux-cachyos", desktop: "hyprland", bootloader: "limine", post_install: "/opt/tay/iso/after-install.sh" }' > "$conf"
+unset PW again
+head1 "Installing" "This takes a while. Do not turn the PC off."
+cachyos-installer --config "$conf"; rc=$?
+rm -f "$conf"
+[ $rc = 0 ] || stop "The installation failed, so the disk is not usable yet. The messages above and /tmp/cachyos-install.log say why. You can start again."
+if [ -e /run/tay-desktop-ok ]; then head1 "Done" "Remove the stick after the restart begins, then log in."
+else head1 "Almost done" "CachyOS is installed, but your desktop was not set up completely. After the restart, log in and run: bash /opt/tay/desktop/install.sh"; fi
+gum confirm "Restart now?" && systemctl reboot

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  // Plain "fastfetch" in fish runs globe.py, which draws the moving 3D logo next to this list.
+  "logo": { "type": "builtin", "source": "cachyos_small" },
+  "display": { "separator": "  ", "color": { "keys": "magenta" }, "key": { "width": 11 }, "size": { "maxPrefix": "GB", "ndigits": 0 }, "bar": { "char": { "elapsed": "●", "total": "·" }, "width": 14, "border": { "left": "", "right": "" }, "color": { "elapsed": "magenta", "total": "38;2;106;106;115" } }, "percent": { "type": ["bar", "num"], "color": { "green": "white", "yellow": "white", "red": "red" } } },
+  "modules": [
+    "break",
+    { "type": "custom", "format": "{#1;magenta}halftone{#0}{#38;2;154;154;162}  unofficial CachyOS flavour" },
+    "break",
+    { "type": "title", "key": "you", "format": "{user-name} on {host-name}" },
+    { "type": "kernel", "key": "kernel", "format": "{release}" },
+    { "type": "wm", "key": "desktop", "format": "{pretty-name} {version}" },
+    { "type": "packages", "key": "packages", "format": "{all}" },
+    { "type": "uptime", "key": "awake" },
+    "break",
+    { "type": "cpu", "key": "cpu", "format": "{name}" },
+    { "type": "gpu", "key": "gpu", "format": "{name}" },
+    { "type": "display", "key": "screen", "format": "{width} × {height} at {refresh-rate} Hz" },
+    "break",
+    { "type": "memory", "key": "memory", "format": "{percentage-bar} {used} / {total}" },
+    { "type": "disk", "key": "disk", "folders": "/", "format": "{size-percentage-bar} {size-used} / {size-total}" },
+    "break",
+    { "type": "colors", "symbol": "circle" }
+  ]
+}

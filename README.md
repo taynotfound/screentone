@@ -1,0 +1,42 @@
+# Halftone
+
+An opinionated flavour of CachyOS: Hyprland, one purple, and dots everywhere.
+
+> Unofficial. Not made, checked or supported by the CachyOS team. Please report problems here, not to them.
+
+![Desktop](screenshots/desktop.png)
+
+## The opinions
+
+- **One look.** Charcoal `#161618`, purple `#a978ff`, one font family. It covers the login screen, terminal, editor and apps.
+- **Dots.** Wallpaper, clock, sliders and the terminal globe are all halftones: more light, bigger dots.
+- **Wide middle.** Your main window takes the centre half of the screen, the others go left and right.
+- **Settings are an app, not a text file.** Super+, opens it: screens, sound, look, input, Bluetooth, network, default apps.
+- **Changes to screens undo themselves** after 15 seconds unless you keep them.
+- **Nothing warms, dims or locks the screen** unless you ask for it.
+
+![Settings](screenshots/settings.png)
+![Terminal](screenshots/fastfetch.png)
+
+## Install
+
+On CachyOS or Arch, as your normal user:
+
+    ./install.sh
+
+Old settings are kept next to the new ones as `*.before-tay`. Then choose Hyprland on the login screen. Super+F1 lists the shortcuts.
+`iso/build.sh` builds an installer image.
+
+## What is where
+
+| Folder | What |
+|---|---|
+| `quickshell/tay` | Bar, launcher, panels, settings app, wallpaper |
+| `hypr` | Windows, shortcuts, lock screen |
+| `claude` | Voice assistant. Needs your own Claude Code login |
+| `fastfetch` | The ASCII globe |
+| `nvim`, `kitty`, `fish`, `btop`, `gtk`, `sddm` | The same look for the rest |
+
+## Licence
+
+MIT, see `LICENSE`. The Maerz fonts in `fonts` are under the SIL Open Font License 1.1.

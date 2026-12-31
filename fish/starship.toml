@@ -1,0 +1,15 @@
+format = "$directory$git_branch$git_status$cmd_duration$line_break$character"
+[directory]
+style = "bold #f2f2f2"
+truncation_length = 4
+[git_branch]
+format = "[$branch]($style) "
+style = "#a978ff"
+[git_status]
+format = "[$all_status$ahead_behind]($style) "
+style = "#8d8d95"
+[cmd_duration]
+format = "[$duration](#6a6a73)"
+[character]
+success_symbol = "[❯](#a978ff)"
+error_symbol = "[❯](#f0718a)"

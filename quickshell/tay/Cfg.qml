@@ -1,0 +1,77 @@
+pragma Singleton
+import QtQuick
+import Quickshell
+import Quickshell.Io
+
+// Every look option. Saved to ~/.config/tay-shell/settings.json, which hyprland.lua also reads.
+Singleton {
+    id: root
+    property alias s: opts
+    readonly property color bg: "#161618"
+    readonly property color raised: "#1f1f22"
+    readonly property color line: "#2c2c30"
+    readonly property color text: "#f2f2f2"
+    readonly property color dim: "#9a9aa2"
+    readonly property color accent: opts.accent
+    readonly property bool vertical: opts.rail === "left" || opts.rail === "right"
+    readonly property int ms: opts.motion ? 160 : 0
+    property bool ready: false   // true once the saved settings are in
+    readonly property string home: Quickshell.env("HOME")
+
+    function set(key, value) { opts[key] = value; }
+    function reset() {
+        const d = { accent: "#a978ff", rail: "left", railSize: 56, railFloat: false, radius: 10, gap: 4, border: 2, motion: true,
+            clock: "dots", clockPlace: "bottom-left", clockSize: 9, clockDate: true, wall: "hills", wallImage: "", wallDots: 100, wallMotion: "calm",
+            claudeAsk: "once", claudeSpeak: "voice", claudeFollow: true, claudeModel: "sonnet", claudeVoice: 0, claudeSpeed: 110 };
+        for (const k in d) opts[k] = d[k];
+    }
+
+    FileView {
+        path: root.home + "/.config/tay-shell/settings.json"
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: { root.ready = true; apply.restart(); }
+        onAdapterUpdated: { writeAdapter(); apply.restart(); }
+        onLoadFailed: { writeAdapter(); root.ready = true; }
+        JsonAdapter {
+            id: opts
+            property string accent: "#a978ff"
+            property string rail: "left"
+            property int railSize: 56
+            property bool railFloat: false
+            property int radius: 10
+            property int gap: 4
+            property int border: 2
+            property bool motion: true
+            property string clock: "dots"
+            property string clockPlace: "bottom-left"
+            property int clockSize: 9
+            property bool clockDate: true
+            property string wall: "hills"
+            property string wallImage: ""
+            property int wallDots: 100
+            property string wallMotion: "calm"
+            property bool night: false   // only its own switch may turn this on
+            property int nightTemp: 1000
+            property bool quiet: false
+            property string mainScreen: ""
+            property string kbLayout: "de"
+            property int keyDelay: 600
+            property int keyRate: 25
+            property bool numlock: false
+            property real mouseSpeed: 0
+            property bool mouseFlat: false
+            property bool scrollFlip: false
+            property bool focusFollows: true
+            property string claudeAsk: "once"
+            property string claudeSpeak: "voice"
+            property bool claudeFollow: true
+            property string claudeModel: "sonnet"
+            property int claudeVoice: 0
+            property int claudeSpeed: 110
+            property list<string> pinned: ["org.kde.dolphin", "firefox", "discord", "claude-desktop", "kitty"]
+        }
+    }
+    // Window borders, gaps and corners live in Hyprland, so it rereads its config after a change.
+    Timer { id: apply; interval: 250; onTriggered: Quickshell.execDetached(["hyprctl", "reload"]) }
+}

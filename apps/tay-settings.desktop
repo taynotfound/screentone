@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+Comment=Screens, sound, look, network and more
+Keywords=monitor;display;audio;bluetooth;wifi;theme;night;
+Exec=qs -c tay ipc call ui settings
+Icon=systemsettings
+Categories=Settings;

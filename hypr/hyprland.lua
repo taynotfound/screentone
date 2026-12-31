@@ -1,0 +1,128 @@
+-- tay's desktop. Look values come from the shell's settings file, so the Look panel controls both.
+local home = os.getenv("HOME")
+local look = ""
+local f = io.open(home .. "/.config/tay-shell/settings.json")
+if f then look = f:read("a"); f:close() end
+local function num(k, d) return tonumber(look:match('"' .. k .. '"%s*:%s*(-?[%d%.]+)')) or d end
+local function bool(k, d) local v = look:match('"' .. k .. '"%s*:%s*(%a+)'); if v == nil then return d end; return v == "true" end
+local accent = look:match('"accent"%s*:%s*"#(%x%x%x%x%x%x)"') or "a978ff"
+
+-- Screens. Every monitor starts at its best mode; Settings, Screens does the rest.
+hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
+
+-- What Settings, Screens saved. It overrides the lines above.
+pcall(dofile, home .. "/.config/tay-shell/monitors.lua")
+local main = look:match('"mainScreen"%s*:%s*"([%w%-_]+)"')
+if main then
+  hl.workspace_rule({ workspace = "1", monitor = main, default = true })
+  hl.config({ cursor = { default_monitor = main } })
+end
+
+hl.env("XCURSOR_SIZE", "24")
+hl.env("QT_QPA_PLATFORMTHEME", "kde")
+hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
+
+hl.on("hyprland.start", function()
+  hl.exec_cmd("systemctl --user start hyprpolkitagent")
+  hl.exec_cmd("qs -c tay")
+  hl.exec_cmd("wl-paste --watch cliphist store")
+end)
+
+local gap = num("gap", 4)
+hl.config({
+  general = {
+    gaps_in = gap / 2, gaps_out = gap, border_size = num("border", 2), layout = "master",
+    col = { active_border = "rgb(" .. accent .. ")", inactive_border = "rgb(2c2c30)" },
+    resize_on_border = true,
+  },
+  -- Main window in the middle, 25 / 50 / 25 like the old KDE tiling.
+  master = { orientation = "center", mfact = 0.5, new_status = "slave" },
+  decoration = {
+    rounding = num("radius", 10), rounding_power = 2,
+    shadow = { enabled = false }, blur = { enabled = false },
+  },
+  animations = { enabled = bool("motion", true) },
+  input = {
+    kb_layout = look:match('"kbLayout"%s*:%s*"(%a+)"') or "de", repeat_delay = num("keyDelay", 600), repeat_rate = num("keyRate", 25),
+    numlock_by_default = bool("numlock", false), sensitivity = num("mouseSpeed", 0), accel_profile = bool("mouseFlat", false) and "flat" or "adaptive",
+    natural_scroll = bool("scrollFlip", false), follow_mouse = bool("focusFollows", true) and 1 or 2, float_switch_override_focus = 0,
+  },
+  misc = { force_default_wallpaper = 0, disable_hyprland_logo = true, background_color = "rgb(161618)", focus_on_activate = true },
+  ecosystem = { no_update_news = true, no_donation_nag = true },
+})
+
+hl.curve("settle", { type = "bezier", points = { { 0.2, 0.9 }, { 0.2, 1 } } })
+hl.animation({ leaf = "windows", enabled = true, speed = 3, bezier = "settle", style = "popin 92%" })
+hl.animation({ leaf = "border", enabled = true, speed = 3, bezier = "settle" })
+hl.animation({ leaf = "fade", enabled = true, speed = 2, bezier = "settle" })
+hl.animation({ leaf = "layers", enabled = true, speed = 2, bezier = "settle", style = "fade" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 3, bezier = "settle", style = "slidevert" })
+
+local run = hl.dsp.exec_cmd
+local function ui(what) return run("qs -c tay ipc call ui " .. what) end
+
+-- Shell
+hl.bind("SUPER + SUPER_L", ui("launcher"), { release = true })
+hl.bind("ALT + F1", ui("launcher"))
+hl.bind("SUPER + N", ui("panel"))
+hl.bind("SUPER + comma", ui("settings"))
+hl.bind("SUPER + F1", ui("keys"))
+hl.bind("CTRL + ALT + Delete", ui("panel"))
+hl.bind("SUPER + L", run("hyprlock"))
+hl.bind("SUPER + C", ui("talk"))
+hl.bind("SUPER + SHIFT + C", ui("type"))
+hl.bind("Escape", hl.dsp.global("tay:esc"), { non_consuming = true,   -- twice stops Claude; apps still get the key
+  device = { inclusive = false, list = { "hl-virtual-keyboard-wtype" } } })   -- wtype sends its first letter with Escape's key code
+
+-- Apps
+hl.bind("SUPER + Return", run("kitty"))
+hl.bind("CTRL + ALT + T", run("kitty"))
+hl.bind("SUPER + E", run("dolphin"))
+hl.bind("SUPER + B", run("firefox"))
+hl.bind("CTRL + ALT + space", run("claude-desktop"))
+hl.bind("CTRL + SHIFT + space", run("gtk-launch command-code"))
+hl.bind("Print", run("grim - | satty --filename - --early-exit --copy-command wl-copy"))
+hl.bind("SUPER + SHIFT + S", run('grim -g "$(slurp -d)" - | satty --filename - --early-exit --copy-command wl-copy'))
+
+-- Windows, on the keys KDE used
+hl.bind("ALT + F4", hl.dsp.window.close())
+hl.bind("SUPER + Q", hl.dsp.window.close())
+hl.bind("SUPER + F", hl.dsp.window.fullscreen())
+hl.bind("SUPER + space", hl.dsp.window.float({ action = "toggle" }))
+hl.bind("SUPER + M", hl.dsp.layout("swapwithmaster"))
+hl.bind("ALT + Tab", hl.dsp.window.cycle_next())
+for key, dir in pairs({ left = "left", right = "right", up = "up", down = "down" }) do
+  hl.bind("SUPER + " .. key, hl.dsp.window.move({ direction = dir }))
+  hl.bind("SUPER + ALT + " .. key, hl.dsp.focus({ direction = dir }))
+end
+hl.bind("SUPER + SHIFT + left", hl.dsp.window.move({ monitor = "-1" }))
+hl.bind("SUPER + SHIFT + right", hl.dsp.window.move({ monitor = "+1" }))
+hl.bind("SUPER + CTRL + left", hl.dsp.focus({ workspace = "e-1" }))
+hl.bind("SUPER + CTRL + right", hl.dsp.focus({ workspace = "e+1" }))
+hl.bind("SUPER + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+hl.bind("SUPER + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
+for i = 1, 9 do
+  hl.bind("SUPER + " .. i, hl.dsp.focus({ workspace = i }))
+  hl.bind("SUPER + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
+end
+hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true })
+hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
+
+-- Media keys
+local held = { locked = true, repeating = true }
+hl.bind("XF86AudioRaiseVolume", run("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), held)
+hl.bind("XF86AudioLowerVolume", run("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), held)
+hl.bind("XF86MonBrightnessUp", ui("brighter"), held)
+hl.bind("XF86MonBrightnessDown", ui("darker"), held)
+hl.bind("SUPER + plus", ui("brighter"), held)
+hl.bind("SUPER + minus", ui("darker"), held)
+hl.bind("XF86AudioMute", run("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true })
+hl.bind("XF86AudioPlay", run("playerctl play-pause"), { locked = true })
+hl.bind("XF86AudioNext", run("playerctl next"), { locked = true })
+hl.bind("XF86AudioPrev", run("playerctl previous"), { locked = true })
+
+-- Games go fullscreen without borders; small dialogs float.
+hl.window_rule({ name = "no-self-maximize", match = { class = ".*" }, suppress_event = "maximize" })
+hl.window_rule({ name = "steam-dialogs", match = { class = "^steam$", title = "^(Friends List|Steam Settings)$" }, float = true })
+hl.window_rule({ name = "settings", match = { class = "^org.quickshell$", title = "^Settings$" }, float = true, size = "960 700", center = true })
+hl.window_rule({ name = "pip", match = { title = "^Picture-in-Picture$" }, float = true, pin = true })

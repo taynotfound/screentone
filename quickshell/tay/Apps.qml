@@ -1,0 +1,21 @@
+pragma Singleton
+import QtQuick
+import Quickshell
+
+// Maps apps to tay's own icons. Anything else keeps its normal icon.
+Singleton {
+    readonly property var icons: ({
+        "tay-install": "install", firefox: "firefox", discord: "discord", nvim: "code", dolphin: "files", nautilus: "files", claude: "claude", kitty: "terminal", konsole: "terminal", alacritty: "terminal",
+        telegram: "telegram", signal: "signal", steam: "steam", heroic: "steam", obs: "obs", stremio: "video", vlc: "video", haruna: "video", spotify: "spotify",
+        "ente.auth": "shield", bitwarden: "shield", proton: "shield", termius: "server", rustdesk: "remote", code: "code", systemsettings: "settings", quickshell: "settings", "tay-settings": "settings", btop: "monitor-graph",
+        systemmonitor: "monitor-graph", mixxx: "music", audacity: "music", element: "chat", scrcpy: "camera"
+    })
+    function icon(id) {
+        const k = (id ?? "").toLowerCase();
+        for (const n in icons) if (k.includes(n)) return icons[n];
+        return "";
+    }
+    function entry(id) { DesktopEntries.applications.values.length;   // names load after the shell starts, so look again then
+        if (id === "org.quickshell") id = "tay-settings";   // the settings window
+        return DesktopEntries.byId(id) ?? DesktopEntries.heuristicLookup(id); }
+}

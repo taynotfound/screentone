@@ -1,0 +1,62 @@
+import QtQuick
+import QtQuick.Layouts
+import Quickshell
+import Quickshell.Services.Pipewire
+
+GridLayout {
+    id: root
+    readonly property var all: Pipewire.nodes.values.filter(n => n.audio)
+    readonly property var outs: all.filter(n => n.type === PwNodeType.AudioSink)
+    readonly property var ins: all.filter(n => n.type === PwNodeType.AudioSource)
+    readonly property var apps: all.filter(n => n.type === PwNodeType.AudioOutStream)
+    function label(n) { return (n.description || n.nickname || n.name).replace(/ Analog (Stereo|Surround.*)$/, ""); }
+    columns: 2; rowSpacing: 14; columnSpacing: 10
+    PwObjectTracker { objects: root.all }
+
+    component Level: RowLayout {
+        id: lv
+        property var node
+        Tap { tip: "Mute"; onClicked: lv.node.audio.muted = !lv.node.audio.muted; Icon { anchors.centerIn: parent; name: lv.node?.audio?.muted ? "mute" : "volume" } }
+        Slide { Layout.preferredWidth: 330; wheels: false; label: "Volume"; value: lv.node?.audio?.volume ?? 0; fill: lv.node?.audio?.muted ? Cfg.dim : Cfg.accent; onMoved: v => { lv.node.audio.volume = v; } }
+        Label { text: Math.round((lv.node?.audio?.volume ?? 0) * 100) + " %"; font.family: "Maerz Mono"; font.pixelSize: 14 }
+    }
+    component Devices: Column {
+        id: dv
+        property var nodes
+        property var current
+        signal picked(var n)
+        spacing: 4
+        Repeater {
+            model: dv.nodes
+            Tap {
+                id: d
+                required property var modelData
+                readonly property bool on: modelData === dv.current
+                width: 480; height: 40; tip: root.label(modelData); color: on ? Cfg.accent : hovered ? Cfg.line : Cfg.raised
+                onClicked: dv.picked(modelData)
+                Label { x: 14; width: 450; anchors.verticalCenter: parent.verticalCenter; text: root.label(d.modelData); color: d.on ? Cfg.bg : Cfg.text; font.weight: d.on ? Font.DemiBold : Font.Normal }
+            }
+        }
+    }
+    Name { text: "Play sound on" }
+    Devices { nodes: root.outs; current: Pipewire.defaultAudioSink; onPicked: n => { Pipewire.preferredDefaultAudioSink = n; } }
+    Name { text: "Volume" } Level { node: Pipewire.defaultAudioSink }
+    Name { text: "" } Btn { text: "Play a test sound"; onClicked: Quickshell.execDetached(["pw-play", Quickshell.shellPath("chime.wav")]) }
+    Name { text: "Microphone" }
+    Devices { nodes: root.ins; current: Pipewire.defaultAudioSource; onPicked: n => { Pipewire.preferredDefaultAudioSource = n; } }
+    Name { text: "Mic volume" } Level { node: Pipewire.defaultAudioSource }
+    Head { text: "Apps playing now" }
+    Hint { visible: !root.apps.length; text: "Nothing is playing." }
+    Repeater {
+        model: root.apps
+        RowLayout {
+            id: ap
+            required property var modelData
+            Layout.columnSpan: 2; spacing: 10
+            Name { text: ap.modelData.properties["application.name"] ?? root.label(ap.modelData); topPadding: 0; Layout.alignment: Qt.AlignVCenter }
+            Level { node: ap.modelData }
+        }
+    }
+    Head { text: "More" }
+    Name { text: "" } Btn { text: "Ports and profiles"; onClicked: Quickshell.execDetached(["pavucontrol"]) }
+}

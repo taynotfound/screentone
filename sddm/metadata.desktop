@@ -1,0 +1,7 @@
+[SddmGreeterTheme]
+Name=tay
+Description=Dot hills and a dot clock
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+QtVersion=6
