@@ -5,7 +5,7 @@ import Quickshell.Io
 
 ShellRoot {
     Variants { model: Quickshell.screens; Wall { required property var modelData; screen: modelData } }
-    Variants { model: Quickshell.screens; Rail { required property var modelData; screen: modelData } }
+    Variants { model: Quickshell.screens.filter(s => s.name !== "Virtual-Echo"); Rail { required property var modelData; screen: modelData } }
     Launcher {}
     Panel {}
     Settings {}
