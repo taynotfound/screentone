@@ -15,7 +15,11 @@ PanelWindow {
     Image { anchors.fill: parent; visible: Cfg.s.wall === "image"; source: visible && Cfg.s.wallImage ? "file://" + Cfg.s.wallImage : ""; fillMode: Image.PreserveAspectCrop; asynchronous: true }
 
     // Moves only while you can see it: no windows on this workspace, screen not covered.
-    readonly property bool alive: Cfg.motion && Cfg.s.wallMotion !== "off" && !(Hyprland.monitorFor(screen)?.activeWorkspace?.toplevels.values.length > 0)
+    readonly property bool bare: !(Hyprland.monitorFor(screen)?.activeWorkspace?.toplevels.values.length > 0)
+    readonly property bool alive: Cfg.motion && Cfg.s.wallMotion !== "off" && bare
+    readonly property var screens: Quickshell.screens
+    // The screen without its bar, for the widgets.
+    readonly property rect room: { const b = Cfg.bar(screen?.name).side, r = Cfg.s.railSize, e = 14; return Qt.rect(e + (b === "left" ? r : 0), e + (b === "top" ? r : 0), width - 2 * e - (b === "left" || b === "right" ? r : 0), height - 2 * e - (b === "top" || b === "bottom" ? r : 0)); }
     ShaderEffect {
         id: dots
         anchors.fill: parent
@@ -54,4 +58,5 @@ PanelWindow {
         Text { visible: Cfg.s.clock === "plain"; text: Qt.formatTime(clock.date, "HH:mm"); color: Cfg.text; font.family: "Maerz"; font.weight: Font.Light; font.pixelSize: Cfg.s.clockSize * 11 }
         Text { visible: Cfg.s.clockDate; text: Qt.locale("en_GB").toString(clock.date, "dddd d MMMM"); color: Cfg.text; font.family: "Maerz"; font.weight: Font.Medium; font.pixelSize: Math.max(15, Cfg.s.clockSize * 2.3) }
     }
+    Widgets { anchors.fill: parent; wall: win }
 }

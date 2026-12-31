@@ -19,6 +19,10 @@ Singleton {
     readonly property var barShort: ["start", "spaces", "apps", "gap", "live", "volume", "clock"]
     function bar(name) { const b = barsNow[name] ?? {}; return { side: b.side ?? opts.rail, items: b.items ?? (name === Ui.mainScreen?.name ? barFull : barShort) }; }
     function setBar(name, change) { const all = JSON.parse(JSON.stringify(barsNow)); all[name] = Object.assign(all[name] ?? {}, change); opts.bars = JSON.stringify(all); }
+    // A widget on the desktop: { screen, x, y } with x and y from 0 to 1, or nothing while it is off.
+    readonly property var widgetsNow: { try { return JSON.parse(opts.widgets); } catch (e) { return {}; } }
+    function widget(kind) { return widgetsNow[kind] ?? null; }
+    function setWidget(kind, spot) { const all = JSON.parse(JSON.stringify(widgetsNow)); if (spot) all[kind] = spot; else delete all[kind]; opts.widgets = JSON.stringify(all); }
     readonly property bool motion: opts.motion && !Game.on   // the one switch every animation follows
     readonly property int ms: motion ? 160 : 0
     // Windows and apps (GTK, browsers) follow it too.
@@ -88,6 +92,9 @@ Singleton {
             property string claudeModel: "sonnet"
             property int claudeVoice: 0
             property int claudeSpeed: 110
+            property string widgets: "{}"   // where each desktop widget is, as text: Cfg.widget() reads it
+            property string weatherPlace: ""
+            property bool weatherF: false
             property string layoutStart: ""   // layout opened at login
             property list<string> pinned: ["org.kde.dolphin", "firefox", "discord", "claude-desktop", "kitty"]
         }
