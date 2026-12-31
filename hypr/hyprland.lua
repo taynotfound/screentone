@@ -89,8 +89,8 @@ hl.bind("SUPER + E", run("dolphin"))
 hl.bind("SUPER + B", run("firefox"))
 hl.bind("CTRL + ALT + space", run("claude-desktop"))
 hl.bind("CTRL + SHIFT + space", run("gtk-launch command-code"))
-hl.bind("Print", run("grim - | satty --filename - --early-exit --copy-command wl-copy"))
-hl.bind("SUPER + SHIFT + S", run('grim -g "$(slurp -d)" - | satty --filename - --early-exit --copy-command wl-copy'))
+hl.bind("Print", ui("snip"))
+hl.bind("SUPER + SHIFT + S", ui("snip"))
 
 -- Windows, on the keys KDE used
 hl.bind("ALT + F4", hl.dsp.window.close())
@@ -158,3 +158,4 @@ end)
 -- File pickers, password questions and small tools.
 hl.window_rule({ name = "dialogs", match = { class = "^(xdg-desktop-portal.*|org.freedesktop.impl.portal.*|hyprpolkitagent|org.kde.polkit.*|kdialog|zenity|org.pulseaudio.pavucontrol|org.kde.kdeconnect.*|nm-connection-editor)$" }, float = true, center = true })
 hl.window_rule({ name = "dialog-titles", match = { title = "^(Open|Save|Choose|Select) (File|Files|Folder|As|Image|a File).*$|^(Save As|Properties|Preferences)$" }, float = true, center = true })
+hl.window_rule({ name = "pins", match = { class = "^org.quickshell$", title = "^Pinned picture.*$" }, float = true, pin = true, border_size = 0 })

@@ -19,6 +19,8 @@ ShellRoot {
     NightLight {}
     ClaudeBar {}
     Variants { model: Quickshell.screens; ClaudeMarks { required property var modelData; screen: modelData } }
+    Variants { model: Quickshell.screens; SnipScreen { required property var modelData; screen: modelData } }
+    Variants { model: Snip.pins; Pin {} }
     IpcHandler {
         target: "ui"
         function launcher(): void { Ui.toggle("launcher"); }
@@ -27,6 +29,7 @@ ShellRoot {
         function settings(): void { Ui.page = Ui.page ? "" : Ui.lastPage; }
         function page(name: string): void { Ui.page = name; }
         function overview(): void { if (Ui.open === "overview") over.next(1); else Ui.toggle("overview"); }
+        function snip(): void { Snip.start(); }
         function record(): void { Rec.toggle(); }
         function tool(name: string): void { Ui.tool(name); }
         function lock(): void { Sfx.lock(); }

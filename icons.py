@@ -49,6 +49,18 @@ new={
 'bluetooth':f'<path d="M128 128l34 34-34 30V64l34 30-34 34" {S}/><path d="M94 96l34 32-34 32" {A}/>',
 'micoff':f'<rect x="104" y="58" width="48" height="82" rx="24" {S}/><path d="M78 122a50 50 0 0 0 100 0M128 172v26" {S}/><path d="M74 70l108 116" {A}/>',
 'close':f'<path d="M82 82l92 92M174 82l-92 92" {S}/>',
+'pen':f'<path d="M72 184l10-38 74-74 28 28-74 74z" {S}/><path d="M138 90l28 28" {A}/>',
+'arrow':f'<path d="M74 182l100-100" {S}/><path d="M118 78h60v60" {A}/>',
+'box':f'<rect x="66" y="78" width="124" height="100" rx="14" {S}/><circle cx="190" cy="178" r="13" {F}/>',
+'marker':f'<path d="M100 146l58-74 32 26-58 74-34 6z" {S}/><path d="M66 192h84" {A}/>',
+'hide':f'<path d="M72 72h.1M110 72h.1M148 72h.1M186 72h.1M72 184h.1M110 184h.1M148 184h.1M186 184h.1" {S}/><path d="M72 110h.1M110 110h.1M148 110h.1M186 110h.1M72 147h.1M110 147h.1M148 147h.1M186 147h.1" stroke-width="24" fill="none" stroke="#ff6a1a" stroke-linecap="round"/>',
+'number':f'<circle cx="128" cy="128" r="64" {S}/><path d="M114 108l18-12v64" {A}/>',
+'text':f'<path d="M76 92V76h104v16M128 76v104" {S}/><path d="M108 184h40" {A}/>',
+'undo':f'<path d="M80 104h70a38 38 0 0 1 0 76h-46" {S}/><path d="M106 74l-32 30 32 30" {A}/>',
+'pin':f'<path d="M100 64h56M108 64v50l-26 30h92l-26-30V64" {S}/><path d="M128 146v48" {A}/>',
+'check':f'<path d="M70 132l40 40 78-84" {A}/>',
+'save':f'<path d="M66 150v34h124v-34" {S}/><path d="M128 66v80M98 118l30 30 30-30" {A}/>',
+'gif':f'<rect x="58" y="78" width="140" height="100" rx="18" {S}/><path d="M78 78v100M178 78v100" {S}/><path d="M116 108l28 20-28 20z" {F}/>',
 }
 for n,b in new.items(): (out/(n+'.svg')).write_text(H+b+'</svg>')
 print(len(list(out.glob('*.svg'))),'icons')

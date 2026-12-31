@@ -10,11 +10,13 @@ Singleton {
     property double since: 0
     property double now: 0
     readonly property string time: { const s = Math.max(0, Math.floor((now - since) / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
-    function toggle() { if (run.running) run.signal(15); else run.running = true; }
+    property var extra: []   // area and "gif", when the screenshot tool already knows them
+    function toggle() { if (run.running) run.signal(15); else { extra = []; run.running = true; } }
+    function start(area, gif) { if (run.running) return; extra = gif ? [area, "gif"] : [area]; run.running = true; }
     Timer { running: root.on; repeat: true; interval: 500; onTriggered: root.now = Date.now() }
     Process {
         id: run
-        command: ["bash", Quickshell.shellPath("tools.sh"), "record"]
+        command: ["bash", Quickshell.shellPath("tools.sh"), "record", ...root.extra]
         stdout: SplitParser { onRead: l => { if (l === "started") root.now = root.since = Date.now(); else if (l === "ready") Sfx.play("record", "soundKeys"); } }
         onExited: { if (root.on) Sfx.play("recorded", "soundKeys"); root.since = 0; }
     }
