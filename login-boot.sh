@@ -10,8 +10,9 @@ if command -v sddm >/dev/null; then
   L=/usr/share/sddm/themes/tay; sudo mkdir -p "$L" /etc/sddm.conf.d
   sudo cp sddm/* quickshell/tay/DotText.qml quickshell/tay/wall.frag.qsb fonts/*.ttf "$L/"
   # The desktop writes its colours into this one file, and only this user may.
-  [ -e "$L/theme.conf.user" ] || sudo cp sddm/theme.conf "$L/theme.conf.user"; sudo chown "$(id -un)" "$L/theme.conf.user"
-  sed -i "s/^bg=.*/bg=#$bg/; s/^raised=.*/raised=#$(hue raised 1f1f22)/; s/^line=.*/line=#$(hue line 2c2c30)/; s/^text=.*/text=#$text/; s/^dim=.*/dim=#$(hue dim 9a9aa2)/; s/^accent=.*/accent=#$accent/" "$L/theme.conf.user"
+  [ -e "$L/theme.conf.user" ] || sudo cp sddm/theme.conf "$L/theme.conf.user"
+  sudo sed -i "s/^bg=.*/bg=#$bg/; s/^raised=.*/raised=#$(hue raised 1f1f22)/; s/^line=.*/line=#$(hue line 2c2c30)/; s/^text=.*/text=#$text/; s/^dim=.*/dim=#$(hue dim 9a9aa2)/; s/^accent=.*/accent=#$accent/" "$L/theme.conf.user"
+  sudo chown "$(id -un)" "$L/theme.conf.user"
   printf '[Theme]\nCurrent=tay\n' | sudo tee /etc/sddm.conf.d/tay.conf >/dev/null
   echo "Login screen: done"
 fi
@@ -29,6 +30,6 @@ if command -v plymouth-set-default-theme >/dev/null; then
   sudo plymouth-set-default-theme screentone
   if command -v limine-mkinitcpio >/dev/null; then sudo limine-mkinitcpio; else sudo mkinitcpio -P; fi   # the boot screen lives in the start image
   grep -qE '^HOOKS=.*plymouth' /etc/mkinitcpio.conf || echo "Add the word plymouth to HOOKS in /etc/mkinitcpio.conf, then run: sudo mkinitcpio -P"
-  grep -qw splash /proc/cmdline || echo "The boot screen shows once the word splash is in the kernel's options"
+  grep -qsw splash /proc/cmdline /etc/default/limine /etc/default/grub /etc/kernel/cmdline || echo "The boot screen shows once the word splash is in the kernel's options"
   echo "Boot screen: done"
 fi
