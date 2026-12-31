@@ -81,7 +81,7 @@ PanelWindow {
             rows: rail.v ? 99 : 1; columns: rail.v ? 1 : 99
             rowSpacing: 4; columnSpacing: 4
 
-            Tap { Layout.alignment: Qt.AlignCenter; tip: "Search apps"; onClicked: Ui.toggle("launcher"); Icon { anchors.centerIn: parent; name: "apps"; size: 26 } }
+            Tap { Layout.alignment: Qt.AlignCenter; tip: "Search apps"; onClicked: Ui.toggle("launcher", rail.screen); Icon { anchors.centerIn: parent; name: "apps"; size: 26 } }
 
             // Workspaces: a long pill is where you are, a dot has windows.
             Grid {
@@ -155,7 +155,7 @@ PanelWindow {
             }
             Tap {
                 visible: rail.main; Layout.alignment: Qt.AlignCenter; tip: "Volume and more"; active: Ui.open === "panel"
-                onClicked: m => m.button === Qt.RightButton ? Audio.toggleMute() : Ui.toggle("panel")
+                onClicked: m => m.button === Qt.RightButton ? Audio.toggleMute() : Ui.toggle("panel", rail.screen)
                 wheels: true; onWheel: e => Audio.step(e.angleDelta.y > 0 ? 0.05 : -0.05)
                 Icon { anchors.centerIn: parent; name: Audio.muted ? "mute" : "volume"; size: 24 }
                 Rectangle { visible: Notes.unread > 0; width: 8; height: 8; radius: 4; color: Cfg.accent; anchors { top: parent.top; right: parent.right; margins: 5 } }
@@ -163,7 +163,7 @@ PanelWindow {
             Tap {
                 Layout.alignment: Qt.AlignCenter; Layout.topMargin: rail.v ? 4 : 0
                 implicitWidth: rail.v ? 40 : 66; implicitHeight: rail.v ? 58 : 40
-                tip: Qt.formatDateTime(clock.date, "dddd d MMMM, HH:mm"); onClicked: Ui.toggle("panel")
+                tip: Qt.formatDateTime(clock.date, "dddd d MMMM, HH:mm"); onClicked: Ui.toggle("panel", rail.screen)
                 SystemClock { id: clock; precision: SystemClock.Minutes }
                 Grid {
                     anchors.centerIn: parent; columns: rail.v ? 1 : 2; spacing: 7

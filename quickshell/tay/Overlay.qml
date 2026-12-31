@@ -10,7 +10,7 @@ PanelWindow {
     default property alias content: card.data
     readonly property bool shown: Ui.open === name
     visible: shown
-    screen: Ui.mainScreen
+    screen: Ui.at ?? Ui.mainScreen
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.namespace: "tay-" + name
     WlrLayershell.keyboardFocus: shown ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
