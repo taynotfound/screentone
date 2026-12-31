@@ -110,3 +110,6 @@ Theme=breeze-dark
 
 [KDE]
 widgetStyle=Breeze
+
+[Sounds]
+Theme=screentone

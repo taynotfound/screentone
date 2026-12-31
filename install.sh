@@ -60,4 +60,5 @@ if command -v gsettings >/dev/null; then
   g() { gsettings set org.gnome.desktop.interface "$1" "$2" || true; }
   g color-scheme prefer-dark; g gtk-theme adw-gtk3-dark; g accent-color purple; g icon-theme breeze-dark; g font-name 'Maerz 11'; g monospace-font-name 'JetBrainsMono Nerd Font 11'
 fi
+bash sound-theme.sh
 echo "Done. Pick Hyprland on the login screen, or run: start-hyprland"
