@@ -10,6 +10,9 @@ Overlay {
     name: "panel"
     readonly property var player: Mpris.players.values.find(p => p.isPlaying) ?? Mpris.players.values[0] ?? null
     readonly property string rail: Cfg.s.rail
+    property string sure: ""   // power button that was clicked once
+    onShownChanged: sure = ""
+    Timer { id: unsure; interval: 4000; onTriggered: root.sure = "" }
     card.width: 380
     card.height: Math.min(col.implicitHeight + 32, height - 20)
     card.x: rail === "left" ? 10 : width - card.width - 10
@@ -59,7 +62,7 @@ Overlay {
                 model: [
                     { icon: "night", label: "Night light", on: Cfg.s.night, go: () => Cfg.set("night", !Cfg.s.night) },
                     { icon: "bell", label: "Quiet", on: Cfg.s.quiet, go: () => Cfg.set("quiet", !Cfg.s.quiet) },
-                    { icon: "mic", label: "Mic", on: !Audio.micMuted, go: () => Audio.toggleMic() },
+                    { icon: Audio.micMuted ? "micoff" : "mic", label: "Mic", on: !Audio.micMuted, go: () => Audio.toggleMic() },
                     { icon: "settings", label: "Settings", on: false, go: () => Ui.page = Ui.lastPage }
                 ]
                 Tap {
@@ -86,10 +89,13 @@ Overlay {
         }
 
         RowLayout {
-            Label { Layout.fillWidth: true; text: Qt.locale("en_GB").toString(clock.date, "dddd d MMMM"); font.weight: Font.Medium; SystemClock { id: clock; precision: SystemClock.Hours } }
+            Label { Layout.fillWidth: true; text: root.sure ? "Again to " + root.sure.toLowerCase() : Qt.locale("en_GB").toString(clock.date, "dddd d MMMM"); color: root.sure ? Cfg.accent : Cfg.text; font.weight: Font.Medium; SystemClock { id: clock; precision: SystemClock.Hours } }
             Repeater {
-                model: [ { icon: "lock", tip: "Lock", cmd: "hyprlock" }, { icon: "restart", tip: "Restart", cmd: "systemctl reboot" }, { icon: "power", tip: "Shut down", cmd: "systemctl poweroff" } ]
-                Tap { id: pw; required property var modelData; tip: modelData.tip; onClicked: { Ui.open = ""; Ui.sh(modelData.cmd); } Icon { anchors.centerIn: parent; name: pw.modelData.icon } }
+                model: [ { icon: "lock", tip: "Lock", go: () => Ui.sh("hyprlock") }, { icon: "logout", tip: "Log out", ask: true, go: () => Ui.hypr("hl.dsp.exit()") },
+                    { icon: "restart", tip: "Restart", ask: true, go: () => Ui.sh("systemctl reboot") }, { icon: "power", tip: "Shut down", ask: true, go: () => Ui.sh("systemctl poweroff") } ]
+                Tap { id: pw; required property var modelData; tip: modelData.tip; active: root.sure === modelData.tip
+                    onClicked: { if (modelData.ask && root.sure !== modelData.tip) { root.sure = modelData.tip; unsure.restart(); return; } Ui.open = ""; modelData.go(); }
+                    Icon { anchors.centerIn: parent; name: pw.modelData.icon } }
             }
         }
     }
