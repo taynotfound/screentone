@@ -9,7 +9,7 @@ Overlay {
     id: root
     name: "panel"
     readonly property var player: Mpris.players.values.find(p => p.isPlaying) ?? Mpris.players.values[0] ?? null
-    readonly property string rail: Cfg.s.rail
+    readonly property string rail: Cfg.bar(screen?.name).side
     property string sure: ""   // power button that was clicked once
     onShownChanged: sure = ""
     Timer { id: unsure; interval: 4000; onTriggered: root.sure = "" }
@@ -60,14 +60,10 @@ Overlay {
             columns: 4; columnSpacing: 8; rowSpacing: 8; uniformCellWidths: true
             Repeater {
                 model: [
-                    { icon: "night", label: "Night light", on: Cfg.s.night, go: () => Cfg.set("night", !Cfg.s.night) },
+                    { icon: "night", label: "Night", on: Cfg.s.night, go: () => Cfg.set("night", !Cfg.s.night) },
                     { icon: "bell", label: "Quiet", on: Cfg.s.quiet, go: () => Cfg.set("quiet", !Cfg.s.quiet) },
                     { icon: Audio.micMuted ? "micoff" : "mic", label: "Mic", on: !Audio.micMuted, go: () => Audio.toggleMic() },
-                    { icon: "settings", label: "Settings", on: false, go: () => Ui.page = Ui.lastPage },
-                    { icon: "game", label: "Game mode", on: Game.on, go: () => Game.manual = !Game.manual },
-                    { icon: "record", label: Rec.on ? "Stop" : "Record", on: Rec.on, go: () => { Ui.open = ""; Rec.toggle(); } },
-                    { icon: "scan", label: "Screenshot", on: false, go: () => { Ui.open = ""; Snip.start(); } },
-                    { icon: "drop", label: "Colour", on: false, go: () => Ui.tool("color") }
+                    { icon: "game", label: "Game", on: Game.on, go: () => Game.manual = !Game.manual }
                 ]
                 Tap {
                     id: sw
@@ -104,8 +100,15 @@ Overlay {
             delegate: Note { required property var modelData; note: modelData; width: ListView.view.width; color: Cfg.raised; border.width: 0 }
         }
 
+        Label { visible: !!root.sure; Layout.alignment: Qt.AlignRight; text: "Click again to " + root.sure.toLowerCase(); color: Cfg.accent; font.weight: Font.Medium }
+        // Tools on the left, leaving on the right.
         RowLayout {
-            Label { Layout.fillWidth: true; text: root.sure ? "Again to " + root.sure.toLowerCase() : Qt.locale("en_GB").toString(clock.date, "dddd d MMMM"); color: root.sure ? Cfg.accent : Cfg.text; font.weight: Font.Medium; SystemClock { id: clock; precision: SystemClock.Hours } }
+            spacing: 2
+            BarTool { icon: "settings"; tip: "Settings"; onClicked: Ui.page = Ui.lastPage }
+            BarTool { icon: "scan"; tip: "Screenshot"; onClicked: { Ui.open = ""; Snip.start(); } }
+            BarTool { icon: "record"; tip: Rec.on ? "Stop recording" : "Record"; active: Rec.on; onClicked: { Ui.open = ""; Rec.toggle(); } }
+            BarTool { icon: "drop"; tip: "Pick a colour"; onClicked: Ui.tool("color") }
+            Item { Layout.fillWidth: true }
             Repeater {
                 model: [ { icon: "lock", tip: "Lock", go: () => Sfx.lock() }, { icon: "logout", tip: "Log out", ask: true, go: () => Sfx.leave("hyprctl dispatch 'hl.dsp.exit()'") },
                     { icon: "restart", tip: "Restart", ask: true, go: () => Sfx.leave("systemctl reboot") }, { icon: "power", tip: "Shut down", ask: true, go: () => Sfx.leave("systemctl poweroff") } ]

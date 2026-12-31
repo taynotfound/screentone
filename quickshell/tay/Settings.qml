@@ -7,7 +7,7 @@ LazyLoader {
     id: root
     active: Ui.page !== ""
     readonly property var pages: [
-        ["screens", "Screens", "screens"], ["sound", "Sound", "volume"], ["look", "Look", "look"], ["input", "Mouse and keys", "keyboard"],
+        ["screens", "Screens", "screens"], ["sound", "Sound", "volume"], ["bar", "Bar", "bar"], ["look", "Look", "look"], ["input", "Mouse and keys", "keyboard"],
         ["bluetooth", "Bluetooth", "bluetooth"], ["network", "Network", "server"], ["apps", "Default apps", "apps"], ["claude", "Claude", "claude"], ["system", "System", "settings"]]
     FloatingWindow {
         id: win
@@ -18,8 +18,7 @@ LazyLoader {
         Item {
             anchors.fill: parent; focus: true
             Keys.onEscapePressed: Ui.page = ""
-            Rectangle { x: 212; width: 1; height: parent.height; color: Cfg.line }
-            Column {
+                        Column {
                 x: 12; y: 16; width: 188; spacing: 4
                 Repeater {
                     model: root.pages
@@ -27,16 +26,16 @@ LazyLoader {
                         id: it
                         required property var modelData
                         readonly property bool on: Ui.page === modelData[0]
-                        width: 188; height: 42; tip: modelData[1]; active: on
+                        width: 188; height: 40; tip: modelData[1]; active: on
                         onClicked: Ui.page = modelData[0]
                         Icon { x: 10; anchors.verticalCenter: parent.verticalCenter; name: it.modelData[2]; size: 22 }
                         Label { x: 42; width: 142; anchors.verticalCenter: parent.verticalCenter; text: it.modelData[1]; color: it.on ? Cfg.text : Cfg.dim; font.weight: it.on ? Font.DemiBold : Font.Normal }
                     }
                 }
             }
-            Label { x: 240; y: 20; text: root.pages.find(p => p[0] === Ui.page)?.[1] ?? ""; font.pixelSize: 24; font.weight: Font.DemiBold }
+            Label { x: 232; y: 22; text: root.pages.find(p => p[0] === Ui.page)?.[1] ?? ""; font.pixelSize: 24; font.weight: Font.DemiBold }
             Flickable {
-                x: 240; y: 70; width: parent.width - 256; height: parent.height - 70; clip: true; boundsBehavior: Flickable.StopAtBounds
+                x: 232; y: 70; width: parent.width - 244; height: parent.height - 70; clip: true; boundsBehavior: Flickable.StopAtBounds
                 contentHeight: page.height + 28
                 Loader {
                     id: page

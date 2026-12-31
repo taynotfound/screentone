@@ -35,7 +35,7 @@ An opinionated flavour of CachyOS: Hyprland, one purple, and dots everywhere.
 | Super+Shift+R | Record an area, or click a screen. Again to stop |
 | Super+G | Game mode: no animations anywhere (windows, desktop, apps) and no pop-ups. Comes on by itself for fullscreen games |
 
-Click the clock for a calendar and quick timers. Every sound, from login to the camera click, is made by `sounds.py`; Settings, Sound turns them down or off.
+Every screen has its own bar: right-click an empty spot on it to choose its side and drag its parts into order. Click the clock for a calendar and quick timers. Every sound, from login to the camera click, is made by `sounds.py`; Settings, Sound turns them down or off.
 
 ## Install
 

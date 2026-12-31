@@ -3,11 +3,11 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 
-GridLayout {
+ColumnLayout {
     id: root
     property var cons: []   // { uuid, type, dev, name }
     property string info: ""
-    columns: 2; rowSpacing: 14; columnSpacing: 10
+    spacing: 24
     function act(verb, uuid) { run.command = ["nmcli", "connection", verb, uuid]; run.running = true; }
     Process { id: run; onExited: look.running = true }
     Timer { interval: 4000; running: true; repeat: true; triggeredOnStart: true; onTriggered: look.running = true }
@@ -22,20 +22,23 @@ GridLayout {
             }
         }
     }
-    Name { text: "Address" } Label { Layout.fillWidth: true; topPadding: 7; text: root.info.split("\n")[0] || "Not connected"; font.family: "Maerz Mono"; font.pixelSize: 14 }
-    Name { text: "Router" } Label { Layout.fillWidth: true; topPadding: 7; text: root.info.split("\n")[1] ?? ""; font.family: "Maerz Mono"; font.pixelSize: 14 }
-    Name { text: "DNS" } Label { Layout.fillWidth: true; topPadding: 7; text: root.info.split("\n").slice(2).join(", "); font.family: "Maerz Mono"; font.pixelSize: 14 }
-    Head { text: "Connections" }
-    Repeater {
-        model: root.cons
-        Rectangle {
-            id: row
-            required property var modelData
-            Layout.columnSpan: 2; Layout.fillWidth: true; implicitHeight: 52; color: Cfg.raised; radius: Cfg.s.radius
-            Label { x: 14; y: 8; width: parent.width - 180; text: row.modelData.name; font.weight: Font.Medium }
-            Label { x: 14; y: 28; color: Cfg.dim; font.pixelSize: 13; text: row.modelData.dev ? "Connected on " + row.modelData.dev : "Not connected" }
-            Btn { anchors { right: parent.right; rightMargin: 9; verticalCenter: parent.verticalCenter } text: row.modelData.dev ? "Disconnect" : "Connect"; onClicked: root.act(row.modelData.dev ? "down" : "up", row.modelData.uuid) }
-        }
+    component Fact: Label { Layout.maximumWidth: 420; color: Cfg.dim; font.family: "Maerz Mono"; font.pixelSize: 14 }
+    Group {
+        Line { text: "Address"; Fact { text: root.info.split("\n")[0] || "Not connected" } }
+        Line { visible: root.info !== ""; text: "Router"; Fact { text: root.info.split("\n")[1] ?? "" } }
+        Line { visible: root.info !== ""; text: "DNS"; Fact { text: root.info.split("\n").slice(2).join(", ") } }
     }
-    Name { text: "" } Btn { text: "Edit connections and Wi-Fi"; onClicked: Quickshell.execDetached(["kitty", "nmtui"]) }
+    Group {
+        title: "Connections"
+        Repeater {
+            model: root.cons
+            Line {
+                id: row
+                required property var modelData
+                text: modelData.name; sub: modelData.dev ? "Connected on " + modelData.dev : "Not connected"
+                Btn { text: row.modelData.dev ? "Disconnect" : "Connect"; onClicked: root.act(row.modelData.dev ? "down" : "up", row.modelData.uuid) }
+            }
+        }
+        Line { text: "Wi-Fi and more"; Btn { text: "Edit"; onClicked: Quickshell.execDetached(["kitty", "nmtui"]) } }
+    }
 }
