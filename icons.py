@@ -29,6 +29,8 @@ new={
 'night':f'<path d="M184 150a64 64 0 1 1-70-84 52 52 0 0 0 70 84z" {S}/><circle cx="170" cy="92" r="11" {F}/>',
 'install':f'<path d="M128 58v84" {A}/><path d="M94 112l34 34 34-34M66 160v30h124v-30" {S}/>',
 'sun':f'<circle cx="128" cy="128" r="25" {A}/><path d="M128 66v14M128 176v14M66 128h14M176 128h14M84 84l10 10M162 162l10 10M172 84l-10 10M94 162l-10 10" {S}/>',
+'phone':f'<rect x="84" y="56" width="88" height="144" rx="16" {S}/><path d="M118 176h20" {A}/>',
+'send':f'<path d="M70 150v34h116v-34" {S}/><path d="M128 156V70M98 98l30-30 30 30" {A}/>',
 'bell':f'<path d="M76 164h104l-12-20v-32a40 40 0 0 0-80 0v32z" {S}/><path d="M116 190h24" {A}/>',
 'lock':f'<rect x="72" y="112" width="112" height="78" rx="16" {S}/><path d="M96 112V92a32 32 0 0 1 64 0v20" {S}/><circle cx="128" cy="151" r="11" {F}/>',
 'restart':f'<path d="M186 128a58 58 0 1 1-18-42" {S}/><path d="M172 54v36h-36" {A}/>',

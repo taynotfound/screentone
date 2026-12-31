@@ -77,6 +77,18 @@ Overlay {
             }
         }
 
+        // The phone, while it is in reach.
+        Rectangle {
+            visible: Phone.there; Layout.fillWidth: true; implicitHeight: 60; color: Cfg.raised; radius: Math.max(0, Cfg.s.radius - 3)
+            Icon { x: 14; anchors.verticalCenter: parent.verticalCenter; name: "phone" }
+            Label { x: 50; y: 11; width: 150; text: Phone.info.name ?? ""; font.weight: Font.Medium }
+            Label { x: 50; y: 32; width: 150; text: (Phone.info.charge ?? 0) + "%" + (Phone.info.charging ? ", charging" : ""); color: Phone.info.charge <= 15 && !Phone.info.charging ? Cfg.accent : Cfg.dim; font.pixelSize: 13 }
+            Row { anchors { right: parent.right; rightMargin: 6; verticalCenter: parent.verticalCenter }
+                BarTool { width: 36; height: 36; icon: "bell"; tip: "Ring it"; onClicked: Phone.run("ring") }
+                BarTool { width: 36; height: 36; icon: "clipboard"; tip: "Send the clipboard"; onClicked: Phone.run("clip") }
+                BarTool { width: 36; height: 36; icon: "send"; tip: "Send files"; onClicked: { Ui.open = ""; Phone.run("files"); } } }
+        }
+
         Repeater {
             model: Timers.list
             RowLayout {
@@ -95,7 +107,7 @@ Overlay {
             Tap { implicitWidth: 60; implicitHeight: 28; tip: "Clear notifications"; onClicked: Notes.clear(); Label { anchors.centerIn: parent; text: "Clear"; font.pixelSize: 14 } }
         }
         ListView {
-            visible: count > 0; Layout.fillWidth: true; implicitHeight: Math.min(contentHeight, 300); clip: true; spacing: 6
+            visible: count > 0; Layout.fillWidth: true; implicitHeight: Math.min(contentHeight, Phone.there ? 200 : 300); clip: true; spacing: 6
             model: [...Notes.all].reverse()
             delegate: Note { required property var modelData; note: modelData; width: ListView.view.width; color: Cfg.raised; border.width: 0 }
         }
