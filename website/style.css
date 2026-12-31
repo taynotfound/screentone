@@ -1,0 +1,82 @@
+@font-face { font-family: Maerz; src: url(fonts/Maerz-Regular.ttf); font-weight: 400; font-display: swap; }
+@font-face { font-family: Maerz; src: url(fonts/Maerz-SemiBold.ttf); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Maerz Mono"; src: url(fonts/MaerzMono-Regular.ttf); font-display: swap; }
+
+:root { --bg: #161618; --raised: #1f1f22; --line: #2c2c30; --lift: #3a3a41; --text: #f2f2f2; --dim: #9a9aa2; --accent: #a978ff; --on: #161618; --edge: clamp(20px, 4vw, 72px); color-scheme: dark; }
+:root.light { --bg: #f3f2f5; --raised: #fcfbfd; --line: #dedde3; --lift: #cfced6; --text: #1b1b1f; --dim: #5f5f69; color-scheme: light; }
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; background: var(--bg); }
+body { font: 400 1.125rem/1.55 Maerz, system-ui, sans-serif; color: var(--text); background: var(--bg); }
+h2 { font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem); font-weight: 600; line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
+p { max-width: 62ch; text-wrap: pretty; }
+a { color: var(--accent); text-underline-offset: 0.2em; }
+:focus-visible, label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+kbd, code, pre { font: 0.9375rem/1.6 "Maerz Mono", monospace; }
+img, video { display: block; width: 100%; height: auto; border-radius: 10px; border: 2px solid var(--line); background: var(--raised); }
+
+/* The first screen is the desktop itself. The name is made of the wallpaper's own dots, see script.js. */
+.desk { position: relative; min-height: max(100svh, 620px); overflow: hidden; }
+#hills { position: absolute; inset: 0; width: 100%; height: 100%; }
+#name { position: absolute; color: transparent; font-size: 1rem; pointer-events: none; }
+.no-dots #name { color: var(--text); font-size: clamp(3rem, 12vw, 11rem); line-height: 1; left: var(--edge); top: 12vh; }
+.intro { position: absolute; max-width: 30rem; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); }
+.no-dots .intro { left: var(--edge); top: 40vh; }
+.go { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; font-size: 1.0625rem; }
+.button, #copy { font: 600 1.0625rem/1 Maerz, system-ui, sans-serif; color: var(--on); background: var(--accent); border: 0; border-radius: 10px; padding: 0.9rem 1.25rem; text-decoration: none; cursor: pointer; }
+.colours { position: absolute; right: var(--edge); bottom: var(--edge); width: 20rem; max-width: calc(100% - 2 * var(--edge)); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; display: grid; gap: 0.875rem; }
+.colours p { font-size: 0.9375rem; line-height: 1.45; color: var(--dim); }
+.pick { display: grid; grid-template-columns: 1fr 1fr; background: var(--raised); border-radius: 8px; padding: 3px; }
+.pick label { position: relative; text-align: center; border-radius: 6px; padding: 0.4rem; font-size: 1rem; cursor: pointer; }
+.pick label:has(:checked) { background: var(--lift); }
+.colours input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.dots { display: flex; justify-content: space-between; }
+.dots label { position: relative; width: 40px; height: 40px; display: grid; place-items: center; }
+.dots label::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--c); transition: width 0.16s, height 0.16s; }
+.dots label:hover::before { width: 20px; height: 20px; }
+.dots label:has(:checked)::before { width: 30px; height: 30px; }
+.dots span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+main > section { padding: clamp(56px, 9vw, 128px) var(--edge) 0; }
+.film h2 { margin-bottom: 1.5rem; }
+.film video { border-color: var(--accent); }
+
+/* Three windows, the middle one wide: how the desktop itself places them. */
+.wide { display: grid; grid-template-columns: 1fr 2.4fr 1fr; gap: clamp(24px, 3vw, 56px); align-items: center; }
+.say p { margin-top: 1rem; color: var(--dim); }
+.keys { display: grid; gap: 1.25rem; }
+.keys dt { font-weight: 600; }
+.keys dd { color: var(--dim); font-size: 1rem; line-height: 1.45; margin: 0.25rem 0 0; }
+kbd { background: var(--raised); border: 1px solid var(--line); border-radius: 6px; padding: 0.1em 0.5em; font-weight: 400; white-space: nowrap; }
+
+.sounds { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(24px, 5vw, 96px); align-items: center; }
+.sounds table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.sounds th { font-weight: 400; color: var(--dim); font-size: 1rem; }
+.sounds tbody th { text-align: left; font-weight: 600; color: var(--text); font-size: 1.125rem; }
+.sounds tbody td { text-align: center; padding: 0; }
+.sounds button { width: 100%; height: clamp(56px, 7vw, 92px); background: none; border: 0; cursor: pointer; display: grid; place-items: center; }
+.sounds button::before { content: ""; width: 34%; max-width: 22px; aspect-ratio: 1; border-radius: 50%; background: var(--dim); transition: transform 0.16s, background 0.16s; }
+.sounds button:hover::before { background: var(--accent); transform: scale(1.4); }
+.sounds button.on::before { background: var(--accent); transform: scale(2.4); }
+
+.rest dl { margin-top: 2rem; columns: 3 18rem; column-gap: clamp(32px, 5vw, 96px); }
+.rest dl div { break-inside: avoid; padding-bottom: 1.75rem; }
+.rest dt { font-weight: 600; }
+.rest dd { margin: 0.25rem 0 0; color: var(--dim); max-width: 42ch; }
+
+.install { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(24px, 5vw, 96px); align-items: center; }
+.code { position: relative; background: var(--raised); border: 2px solid var(--accent); border-radius: 10px; padding: 1.5rem; }
+.code pre { overflow-x: auto; padding-bottom: 1rem; }
+
+footer { margin-top: clamp(56px, 9vw, 128px); padding: 2rem var(--edge) 3rem; border-top: 1px solid var(--line); color: var(--dim); font-size: 1rem; display: grid; gap: 0.5rem; }
+
+@media (max-width: 1000px) {
+  .wide, .sounds, .install { grid-template-columns: minmax(0, 1fr); }
+  .keys { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+}
+@media (max-width: 700px) {
+  .desk { min-height: max(100svh, 760px); }
+  .sounds th { font-size: 0.8125rem; }
+  .sounds tbody th { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
