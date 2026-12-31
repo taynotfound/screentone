@@ -13,7 +13,7 @@ Rectangle {
         anchors.fill: parent; cursorShape: Qt.PointingHandCursor; acceptedButtons: Qt.LeftButton | Qt.RightButton
         onClicked: m => { const d = root.note.actions.find(a => a.identifier === "default"); if (m.button === Qt.LeftButton && d) d.invoke(); else root.note.dismiss(); }
     }
-    AppIcon { x: 14; y: 14; appId: root.note?.desktopEntry || root.note?.appName || ""; fallback: root.note?.appIcon ?? ""; size: 28; visible: !root.note?.image }
+    AppIcon { x: 14; y: 14; appId: root.note?.desktopEntry || root.note?.appName || ""; fallback: root.note?.appIcon ?? ""; last: "bell"; size: 28; visible: !root.note?.image }
     ClippingRectangle { x: 12; y: 12; width: 34; height: 34; radius: 8; color: "transparent"; visible: !!root.note?.image; Image { anchors.fill: parent; source: root.note?.image ?? ""; fillMode: Image.PreserveAspectCrop } }
     Label { id: title; x: 56; y: 11; width: parent.width - 70; text: root.note?.summary ?? ""; font.weight: Font.Medium }
     Label { id: body; x: 56; y: 33; width: parent.width - 70; text: root.note?.body ?? ""; color: Cfg.dim; font.pixelSize: 14; wrapMode: Text.Wrap; maximumLineCount: 4; textFormat: Text.StyledText }
