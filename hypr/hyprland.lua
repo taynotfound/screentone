@@ -58,6 +58,7 @@ hl.animation({ leaf = "border", enabled = true, speed = 3, bezier = "settle" })
 hl.animation({ leaf = "fade", enabled = true, speed = 2, bezier = "settle" })
 hl.animation({ leaf = "layers", enabled = true, speed = 2, bezier = "settle", style = "fade" })
 hl.animation({ leaf = "workspaces", enabled = true, speed = 3, bezier = "settle", style = "slidevert" })
+hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 3, bezier = "settle", style = "slidevert" })
 
 local run = hl.dsp.exec_cmd
 local function ui(what) return run("qs -c tay ipc call ui " .. what) end
@@ -92,13 +93,45 @@ hl.bind("CTRL + SHIFT + space", run("gtk-launch command-code"))
 hl.bind("Print", ui("snip"))
 hl.bind("SUPER + SHIFT + S", ui("snip"))
 
+-- A terminal that drops down over everything, on the key left of 1. It keeps running while hidden.
+hl.window_rule({ name = "drop", match = { class = "^tay-drop$" }, workspace = "special:drop", float = true, size = "monitor_w*0.62 monitor_h*0.5", move = "monitor_w*0.19 8" })
+hl.bind("SUPER + code:49", function()
+  for _, w in ipairs(hl.get_windows()) do
+    if w.class == "tay-drop" then hl.dispatch(hl.dsp.workspace.toggle_special("drop")); return end
+  end
+  hl.dispatch(hl.dsp.exec_cmd("kitty --class tay-drop"))
+end)
+
+-- Magnifier: Super+Ctrl and the wheel, or + and -.
+local function zoom(by)
+  return function()
+    local now = (tonumber(hl.get_config("cursor.zoom_factor")) or 1) * by
+    hl.config({ cursor = { zoom_factor = now < 1.05 and 1 or math.min(now, 10) } })
+  end
+end
+for key, by in pairs({ mouse_down = 1.25, mouse_up = 0.8, plus = 1.25, minus = 0.8 }) do hl.bind("SUPER + CTRL + " .. key, zoom(by), { repeating = true }) end
+
 -- Windows, on the keys KDE used
 hl.bind("ALT + F4", hl.dsp.window.close())
 hl.bind("SUPER + Q", hl.dsp.window.close())
 hl.bind("SUPER + F", hl.dsp.window.fullscreen())
 hl.bind("SUPER + space", hl.dsp.window.float({ action = "toggle" }))
 hl.bind("SUPER + M", hl.dsp.layout("swapwithmaster"))
-hl.bind("ALT + Tab", hl.dsp.window.cycle_next())
+-- Alt+Tab shows the windows for as long as Alt is held.
+local watch
+local function switch(way)
+  return function()
+    hl.dispatch(hl.dsp.global("tay:" .. way))
+    if watch then return end
+    watch = hl.timer(function()
+      if hl.is_key_down("Alt_L") then return end
+      watch:set_enabled(false); watch = nil
+      hl.dispatch(hl.dsp.global("tay:switch"))
+    end, { timeout = 25, type = "repeat" })
+  end
+end
+hl.bind("ALT + Tab", switch("next"))
+hl.bind("ALT + SHIFT + Tab", switch("prev"))
 for key, dir in pairs({ left = "left", right = "right", up = "up", down = "down" }) do
   hl.bind("SUPER + " .. key, hl.dsp.window.move({ direction = dir }))
   hl.bind("SUPER + ALT + " .. key, hl.dsp.focus({ direction = dir }))

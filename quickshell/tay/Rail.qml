@@ -177,7 +177,7 @@ PanelWindow {
             Tap {
                 Layout.alignment: Qt.AlignCenter; Layout.topMargin: rail.v ? 4 : 0
                 implicitWidth: rail.v ? 40 : 66; implicitHeight: rail.v ? 58 : 40
-                tip: Qt.formatDateTime(clock.date, "dddd d MMMM, HH:mm"); onClicked: Ui.toggle("panel", rail.screen)
+                tip: Qt.formatDateTime(clock.date, "dddd d MMMM, HH:mm"); active: Ui.open === "calendar"; onClicked: Ui.toggle("calendar", rail.screen)
                 SystemClock { id: clock; precision: SystemClock.Minutes }
                 Grid {
                     anchors.centerIn: parent; columns: rail.v ? 1 : 2; spacing: 7

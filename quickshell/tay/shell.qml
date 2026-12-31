@@ -10,6 +10,8 @@ ShellRoot {
     Launcher {}
     Panel {}
     Clipboard {}
+    Calendar {}
+    Switcher {}
     Overview { id: over }
     Settings {}
     Variants { model: Quickshell.screens; Guides { required property var modelData; screen: modelData } }
@@ -37,6 +39,7 @@ ShellRoot {
         function game(): void { Game.manual = !Game.manual; }
         function emoji(): void { Ui.start = ":"; Ui.open = ""; Ui.toggle("launcher"); }
         function clipboard(): void { Ui.toggle("clipboard"); }
+        function calendar(): void { Ui.toggle("calendar"); }
         function keys(): void { Ui.toggle("keys"); }
         function close(): void { Ui.open = ""; }
         function brighter(): void { Screens.step(0.1); }
