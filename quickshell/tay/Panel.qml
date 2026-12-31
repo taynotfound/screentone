@@ -89,6 +89,39 @@ Overlay {
                 BarTool { width: 36; height: 36; icon: "send"; tip: "Send files"; onClicked: { Ui.open = ""; Phone.run("files"); } } }
         }
 
+        Rectangle {
+            visible: Echo.there; Layout.fillWidth: true; implicitHeight: talk.implicitHeight + 20; color: Cfg.raised; radius: Math.max(0, Cfg.s.radius - 3)
+            ColumnLayout {
+                id: talk
+                x: 14; y: 10; width: parent.width - 28; spacing: 8
+                RowLayout {
+                    spacing: 12
+                    Icon { name: "echo" }
+                    Label { Layout.fillWidth: true; text: Echo.busy ? (Echo.player.title || "Playing") : "Echo"; font.weight: Font.Medium }
+                    BarTool { visible: Echo.busy; implicitWidth: 32; implicitHeight: 32; icon: Echo.player.state === "paused" ? "play" : "pause"; tip: "Play or pause on the Echo"; onClicked: Echo.media(Echo.player.state === "paused" ? "resume" : "pause") }
+                    BarTool { visible: Echo.busy; implicitWidth: 32; implicitHeight: 32; icon: "close"; tip: "Stop on the Echo"; onClicked: Echo.media("stop") }
+                }
+                RowLayout {
+                    spacing: 12
+                    Icon { name: "volume" }
+                    Slide { Layout.fillWidth: true; label: "Echo volume"; value: Echo.volume; onMoved: v => Echo.setVolume(v) }
+                    Label { text: Math.round(Echo.volume * 100); font.family: "Maerz Mono"; Layout.preferredWidth: 30; horizontalAlignment: Text.AlignRight }
+                }
+                Rectangle {
+                    Layout.fillWidth: true; implicitHeight: 36; radius: Math.min(Cfg.s.radius, 18); color: Cfg.bg; border.width: 1; border.color: words.activeFocus ? Cfg.accent : Cfg.line
+                    TextInput {
+                        id: words
+                        anchors { fill: parent; leftMargin: 12; rightMargin: 12 }
+                        verticalAlignment: Text.AlignVCenter; clip: true; maximumLength: 80; color: Cfg.text; font.family: "Maerz"; font.pixelSize: 14
+                        Accessible.name: "Say on the Echo"
+                        onAccepted: { Echo.say(text); text = ""; }
+                        Label { anchors.verticalCenter: parent.verticalCenter; visible: !words.text; text: "Say something in that room"; color: Cfg.dim; font.pixelSize: 14 }
+                    }
+                }
+                Label { visible: !!Echo.note; text: Echo.note; color: Cfg.dim; font.pixelSize: 13 }
+            }
+        }
+
         Repeater {
             model: Timers.list
             RowLayout {
@@ -107,7 +140,7 @@ Overlay {
             Tap { implicitWidth: 60; implicitHeight: 28; tip: "Clear notifications"; onClicked: Notes.clear(); Label { anchors.centerIn: parent; text: "Clear"; font.pixelSize: 14 } }
         }
         ListView {
-            visible: count > 0; Layout.fillWidth: true; implicitHeight: Math.min(contentHeight, Phone.there ? 200 : 300); clip: true; spacing: 6
+            visible: count > 0; Layout.fillWidth: true; implicitHeight: Math.min(contentHeight, Phone.there || Echo.there ? 200 : 300); clip: true; spacing: 6
             model: [...Notes.all].reverse()
             delegate: Note { required property var modelData; note: modelData; width: ListView.view.width; color: Cfg.raised; border.width: 0 }
         }
