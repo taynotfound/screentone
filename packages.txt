@@ -58,3 +58,11 @@ gwenview
 haruna
 ark
 rtkit
+wf-recorder
+tesseract
+tesseract-data-eng
+tesseract-data-deu
+libqalculate
+zbar
+gamemode
+kdeconnect
