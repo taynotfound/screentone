@@ -12,7 +12,7 @@ check() {
   if [ ! -d .git ]; then why="This copy cannot update itself"
   elif ! GIT_TERMINAL_PROMPT=0 timeout 20 git fetch -q 2>/dev/null; then why="No connection to the update server"
   else n=$(git rev-list --count HEAD..@{u}); list=$(git log --format=%s HEAD..@{u}); fi
-  jq -nc --arg why "$why" --argjson n "$n" --arg list "$list" --arg now "$(git log -1 --format='%cd' --date=format:'%-d %B %Y' 2>/dev/null)" \
+  jq -nc --arg why "$why" --argjson n "$n" --arg list "$list" --arg now "$(LC_ALL=C git log -1 --format='%cd' --date=format:'%-d %B %Y' 2>/dev/null)" \
     --argjson back "$([ -f "$B/old" ] && echo true || echo false)" '{why:$why, n:$n, now:$now, back:$back, list:($list|split("\n")|map(select(.!="")))}'
 }
 
@@ -84,6 +84,6 @@ back() {
   [ -f "$B/old" ] || stop "There is no update to undo."
   [ "$(git rev-parse HEAD)" = "$(cat "$B/new")" ] && [ -z "$(git status --porcelain)" ] || stop "The files in $PWD changed since the update. Nothing was undone."
   restore; git reset -q --keep "$(cat "$B/old")"; rm -rf "$B"
-  loaded || true; echo "Back to the version from $(git log -1 --format=%cd --date=format:'%-d %B %Y'). Settings are as they were before the update, too."
+  loaded || true; echo "Back to the version from $(LC_ALL=C git log -1 --format=%cd --date=format:'%-d %B %Y'). Settings are as they were before the update, too."
 }
 case ${1:-} in check|go|back) "$1" ;; *) sed -n 2,3p "$0" ;; esac
