@@ -15,7 +15,7 @@ Singleton {
     Process {
         id: run
         command: ["bash", Quickshell.shellPath("tools.sh"), "record"]
-        stdout: SplitParser { onRead: l => { if (l === "started") root.now = root.since = Date.now(); } }
-        onExited: root.since = 0
+        stdout: SplitParser { onRead: l => { if (l === "started") root.now = root.since = Date.now(); else if (l === "ready") Sfx.play("record", "soundKeys"); } }
+        onExited: { if (root.on) Sfx.play("recorded", "soundKeys"); root.since = 0; }
     }
 }

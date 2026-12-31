@@ -17,7 +17,9 @@ Singleton {
             n.tracked = true;
             n.closed.connect(() => root.hide(n));
             if (Ui.open !== "panel") root.unread++;
-            if (!(Cfg.s.quiet || Game.on) || n.urgency === NotificationUrgency.Critical) root.popups = [n, ...root.popups].slice(0, 4);
+            const loud = n.urgency === NotificationUrgency.Critical;
+            if (n.appName !== "Timer" && !n.hints["suppress-sound"]) Sfx.play(loud ? "urgent" : "notify", "soundNotes", loud);   // timers ring themselves
+            if (!(Cfg.s.quiet || Game.on) || loud) root.popups = [n, ...root.popups].slice(0, 4);
         }
     }
 }

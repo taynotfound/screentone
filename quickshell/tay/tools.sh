@@ -28,6 +28,7 @@ record)
   dir=$(xdg-user-dir VIDEOS)/Recordings; mkdir -p "$dir"; file=$dir/$(date +'%F %H-%M-%S').mp4
   codec=(); [ -e /proc/driver/nvidia/version ] && codec=(-c h264_nvenc)
   sink=$(pactl get-default-sink 2>/dev/null); sound=(); [ -n "$sink" ] && sound=("--audio=$sink.monitor")
+  echo ready; sleep 0.6   # the start sound stays out of the recording
   wf-recorder "${codec[@]}" "${sound[@]}" -g "$area" -f "$file" >"$tmp/log" 2>&1 & pid=$!
   trap 'kill -INT $pid 2>/dev/null' INT TERM
   sleep 0.4; kill -0 $pid 2>/dev/null && echo started

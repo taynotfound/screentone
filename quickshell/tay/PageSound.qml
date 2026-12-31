@@ -43,7 +43,7 @@ GridLayout {
     Name { text: "Play sound on" }
     Devices { nodes: root.outs; current: Pipewire.defaultAudioSink; onPicked: n => { Pipewire.preferredDefaultAudioSink = n; } }
     Name { text: "Volume" } Level { node: Pipewire.defaultAudioSink }
-    Name { text: "" } Btn { text: "Play a test sound"; onClicked: Quickshell.execDetached(["pw-play", Quickshell.shellPath("chime.wav")]) }
+    Name { text: "" } Btn { text: "Play a test sound"; onClicked: Sfx.test("notify") }
     Name { text: "Microphone" }
     Devices { nodes: root.ins; current: Pipewire.defaultAudioSource; onPicked: n => { Pipewire.preferredDefaultAudioSource = n; } }
     Name { text: "Mic volume" } Level { node: Pipewire.defaultAudioSource; icon: "mic"; iconOff: "micoff" }
@@ -59,6 +59,18 @@ GridLayout {
             Level { node: ap.modelData }
         }
     }
+    Head { text: "Screentone's sounds" }
+    Name { text: "Sounds" } Pick { key: "sounds"; options: [[true, "On"], [false, "Off"]] }
+    Name { text: "Loudness" }
+    RowLayout {
+        spacing: 10
+        Slide { Layout.preferredWidth: 330; wheels: false; label: "Loudness of the sounds"; value: Cfg.s.soundVolume / 100; onMoved: v => { Cfg.set("soundVolume", Math.round(v * 100)); Sfx.play("volume"); } }
+        Label { text: Cfg.s.soundVolume + " %"; font.family: "Maerz Mono"; font.pixelSize: 14 }
+    }
+    Name { text: "Hello and goodbye" } RowLayout { spacing: 4; Pick { key: "soundStart"; options: [[true, "On"], [false, "Off"]]; Layout.fillWidth: false; Layout.preferredWidth: 110 } Btn { text: "Hear it"; onClicked: Sfx.test("startup") } }
+    Name { text: "Notifications" } RowLayout { spacing: 4; Pick { key: "soundNotes"; options: [[true, "On"], [false, "Off"]]; Layout.fillWidth: false; Layout.preferredWidth: 110 } Btn { text: "Hear it"; onClicked: Sfx.test("notify") } }
+    Name { text: "Keys and tools" } RowLayout { spacing: 4; Pick { key: "soundKeys"; options: [[true, "On"], [false, "Off"]]; Layout.fillWidth: false; Layout.preferredWidth: 110 } Btn { text: "Hear it"; onClicked: Sfx.test("shutter") } }
+    Name { text: "Plugging in" } RowLayout { spacing: 4; Pick { key: "soundPlug"; options: [[true, "On"], [false, "Off"]]; Layout.fillWidth: false; Layout.preferredWidth: 110 } Btn { text: "Hear it"; onClicked: Sfx.test("plug") } }
     Head { text: "More" }
     Name { text: "" } Btn { text: "Ports and profiles"; onClicked: Quickshell.execDetached(["pavucontrol"]) }
 }

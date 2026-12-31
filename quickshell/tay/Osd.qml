@@ -19,7 +19,7 @@ PanelWindow {
     implicitWidth: 300; implicitHeight: 54
     color: "transparent"
     mask: Region {}
-    Connections { target: Audio; function onLevelChanged() { root.flash(); } function onMutedChanged() { root.flash(); } }
+    Connections { target: Audio; function onLevelChanged() { root.flash(); if (root.ready) Sfx.play("volume", "soundKeys"); } function onMutedChanged() { root.flash(); } }
     Connections { target: Screens; function onChanged() { root.flash(true); } }
     Timer { running: true; interval: 2500; onTriggered: root.ready = true }
     Timer { id: off; interval: 1300; onTriggered: root.on = false }

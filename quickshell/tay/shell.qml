@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Io
 
 ShellRoot {
+    readonly property var sounds: Sfx   // loaded right away, for the login sound
     Variants { model: Quickshell.screens; Wall { required property var modelData; screen: modelData } }
     Variants { model: Quickshell.screens.filter(s => s.name !== "Virtual-Echo"); Rail { required property var modelData; screen: modelData } }
     Launcher {}
@@ -28,6 +29,8 @@ ShellRoot {
         function overview(): void { if (Ui.open === "overview") over.next(1); else Ui.toggle("overview"); }
         function record(): void { Rec.toggle(); }
         function tool(name: string): void { Ui.tool(name); }
+        function lock(): void { Sfx.lock(); }
+        function sound(name: string): void { Sfx.play(name); }
         function game(): void { Game.manual = !Game.manual; }
         function emoji(): void { Ui.start = ":"; Ui.open = ""; Ui.toggle("launcher"); }
         function clipboard(): void { Ui.toggle("clipboard"); }

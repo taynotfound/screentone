@@ -58,6 +58,12 @@ Singleton {
             property bool night: false   // only its own switch may turn this on
             property int nightTemp: 1000
             property bool quiet: false
+            property bool sounds: true
+            property int soundVolume: 60
+            property bool soundStart: true
+            property bool soundNotes: true
+            property bool soundKeys: true
+            property bool soundPlug: true
             property string mainScreen: ""
             property string kbLayout: "de"
             property int keyDelay: 600

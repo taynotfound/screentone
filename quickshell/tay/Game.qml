@@ -12,6 +12,7 @@ Singleton {
     readonly property bool on: manual || playing
     property var before: PowerProfile.Balanced   // power profile to go back to
     onOnChanged: {
+        if (on) Sfx.play("game", "soundKeys", !Cfg.s.quiet);
         if (on) before = PowerProfiles.profile;
         if (!on) PowerProfiles.profile = before;
         else if (PowerProfiles.hasPerformanceProfile) PowerProfiles.profile = PowerProfile.Performance;

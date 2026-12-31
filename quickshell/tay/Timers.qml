@@ -26,7 +26,7 @@ Singleton {
             for (const t of root.list.filter(x => x.end <= root.now)) {
                 root.drop(t);
                 Quickshell.execDetached(["notify-send", "-u", "critical", "-a", "Timer", t.label, "Time is up"]);
-                Quickshell.execDetached(["pw-play", Quickshell.shellPath("chime.wav")]);
+                Sfx.play("timer", "", true);
             }
         }
     }

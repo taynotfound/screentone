@@ -107,8 +107,8 @@ Overlay {
         RowLayout {
             Label { Layout.fillWidth: true; text: root.sure ? "Again to " + root.sure.toLowerCase() : Qt.locale("en_GB").toString(clock.date, "dddd d MMMM"); color: root.sure ? Cfg.accent : Cfg.text; font.weight: Font.Medium; SystemClock { id: clock; precision: SystemClock.Hours } }
             Repeater {
-                model: [ { icon: "lock", tip: "Lock", go: () => Ui.sh("hyprlock") }, { icon: "logout", tip: "Log out", ask: true, go: () => Ui.hypr("hl.dsp.exit()") },
-                    { icon: "restart", tip: "Restart", ask: true, go: () => Ui.sh("systemctl reboot") }, { icon: "power", tip: "Shut down", ask: true, go: () => Ui.sh("systemctl poweroff") } ]
+                model: [ { icon: "lock", tip: "Lock", go: () => Sfx.lock() }, { icon: "logout", tip: "Log out", ask: true, go: () => Sfx.leave("hyprctl dispatch 'hl.dsp.exit()'") },
+                    { icon: "restart", tip: "Restart", ask: true, go: () => Sfx.leave("systemctl reboot") }, { icon: "power", tip: "Shut down", ask: true, go: () => Sfx.leave("systemctl poweroff") } ]
                 Tap { id: pw; required property var modelData; tip: modelData.tip; active: root.sure === modelData.tip
                     onClicked: { if (modelData.ask && root.sure !== modelData.tip) { root.sure = modelData.tip; unsure.restart(); return; } Ui.open = ""; modelData.go(); }
                     Icon { anchors.centerIn: parent; name: pw.modelData.icon } }

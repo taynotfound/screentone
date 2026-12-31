@@ -76,7 +76,7 @@ hl.bind("SUPER + SHIFT + T", ui("tool text"))
 hl.bind("SUPER + SHIFT + P", ui("tool color"))
 hl.bind("SUPER + F1", ui("keys"))
 hl.bind("CTRL + ALT + Delete", ui("panel"))
-hl.bind("SUPER + L", run("hyprlock"))
+hl.bind("SUPER + L", ui("lock"))
 hl.bind("SUPER + C", ui("talk"))
 hl.bind("SUPER + SHIFT + C", ui("type"))
 hl.bind("Escape", hl.dsp.global("tay:esc"), { non_consuming = true,   -- twice stops Claude; apps still get the key
