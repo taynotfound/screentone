@@ -25,13 +25,35 @@ ColumnLayout {
             Line { required property var modelData; text: modelData[0]; Label { Layout.maximumWidth: 460; text: parent.parent.modelData[1] ?? ""; color: Cfg.dim; font.pixelSize: 14 } }
         }
     }
+    // Screentone itself: update.sh in the folder it was installed from.
+    property var version: ({})
+    property bool looking: true
+    readonly property string script: 'bash "$(cat "${XDG_CONFIG_HOME:-$HOME/.config}/tay-shell/source")/update.sh" '
+    function inTerminal(what) { Quickshell.execDetached(["kitty", "--hold", "--class", "tay-update", "sh", "-c", script + what]); }
+    Process {
+        id: check
+        running: true
+        command: ["sh", "-c", root.script + "check 2>/dev/null"]
+        stdout: StdioCollector { onStreamFinished: { try { root.version = JSON.parse(text); } catch (e) { root.version = { why: "This copy cannot update itself" }; } root.looking = false; } }
+    }
+    Group {
+        title: "Screentone"
+        Line {
+            text: "Version"
+            sub: root.looking ? "Looking for something new" : root.version.why || "From " + root.version.now + (root.version.n ? "" : ", up to date")
+            Btn { visible: !root.looking && !root.version.n; text: "Look again"; onClicked: { root.looking = true; check.running = true; } }
+            Btn { visible: !!root.version.n; strong: true; text: "Update"; onClicked: root.inTerminal("go") }
+        }
+        Repeater { model: (root.version.list ?? []).slice(0, 8); Line { required property string modelData; text: modelData } }
+        Line { visible: root.version.back ?? false; text: "Undo the last update"; sub: "Also brings back the settings from before it"; Btn { text: "Go back"; onClicked: root.inTerminal("back") } }
+    }
     Group {
         title: "Power"
         Line { text: "Speed"; Pick { value: PowerProfiles.profile; options: [[PowerProfile.PowerSaver, "Save power"], [PowerProfile.Balanced, "Balanced"], [PowerProfile.Performance, "Fast"]]; onPicked: v => { PowerProfiles.profile = v; } } }
     }
     Group {
         title: "Look after it"
-        Line { text: "Updates"; Btn { text: "Install"; onClicked: Quickshell.execDetached(["kitty", "--hold", "sh", "-c", "if command -v paru >/dev/null; then paru; else sudo pacman -Syu; fi"]) } }
+        Line { text: "Updates"; sub: "Linux and all apps"; Btn { text: "Install"; onClicked: Quickshell.execDetached(["kitty", "--hold", "sh", "-c", "if command -v paru >/dev/null; then paru; else sudo pacman -Syu; fi"]) } }
         Line { text: "Apps"; Btn { text: "Add or remove"; onClicked: Quickshell.execDetached(["octopi"]) } }
         // Only on PCs with a home-backup service of their own
         Line { visible: root.backup !== ""; text: "Home backup"; sub: root.backup; Btn { enabled: root.backup !== "Running now"; text: "Back up now"; onClicked: { Quickshell.execDetached(["systemctl", "--user", "start", "--no-block", "home-backup.service"]); root.backup = "Running now"; } } }

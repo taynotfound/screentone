@@ -24,13 +24,13 @@ P=pathlib.Path(sys.argv[1])
 g=(P/'grub/grub.cfg').read_text()
 for i in ("--id 'cachyos-lts'",'(CLI)"'):   # both use the kernel that is left out
     g=re.sub(r'menuentry "[^\n]*'+re.escape(i)+r'.*?\n}\n','',g,count=1,flags=re.S)
-g=g.replace('Welcome to CachyOS $CACHYOS_VERSION Live ISO $bios_or_uefi','Try or install').replace('menuentry "CachyOS" ','menuentry "Start tay CachyOS" ').replace('CachyOS Legacy Hardware (GPU nomodeset)','Start with simple graphics')
+g=g.replace('Welcome to CachyOS $CACHYOS_VERSION Live ISO $bios_or_uefi','Try or install').replace('menuentry "CachyOS" ','menuentry "Start Screentone" ').replace('CachyOS Legacy Hardware (GPU nomodeset)','Start with simple graphics')
 g=re.sub(r'(\n\s*terminal_output gfxterm\n)',r'\1    insmod png\n    if background_image "${prefix}/splash.png"; then\n        set color_normal=light-gray/black\n        set color_highlight=white/magenta\n        set menu_color_normal=light-gray/black\n        set menu_color_highlight=white/magenta\n    fi\n',g,count=1)
 (P/'grub/grub.cfg').write_text(g)
 for f in P.rglob('*'):
     if f.is_file() and f.suffix in ('.cfg','.conf') and b'cachyos-lts' in f.read_bytes(): f.write_text(f.read_text().replace('cachyos-lts','cachyos'))
 d=P/'profiledef.sh'; t=d.read_text()
-t=t.replace('iso_name="cachyos"','iso_name="tay-cachyos"').replace('iso_label="COS_','iso_label="TAY_')
+t=t.replace('iso_name="cachyos"','iso_name="screentone"').replace('iso_label="COS_','iso_label="STONE_')
 t=re.sub(r"airootfs_image_tool_options=.*","airootfs_image_tool_options=('-comp' 'zstd' '-Xcompression-level' '15' '-b' '1M')",t)
 t=re.sub(r'\n[^\n]*calamares-online[^\n]*','',t).replace('file_permissions=(','file_permissions=(\n  ["/usr/local/bin/tay-install"]="0:0:755"\n  ["/opt/tay/iso/after-install.sh"]="0:0:755"')
 d.write_text(t)
@@ -40,11 +40,15 @@ cp "$here/iso/splash.png" "$P/grub/splash.png"; cp "$here/iso/splash.png" "$P/sy
 
 # The desktop, for the live system and for the new one
 mkdir -p "$R/opt/tay" "$R/usr/share/applications"
-cp -r "$here" "$R/opt/tay/desktop"; mv "$R/opt/tay/desktop/iso" "$R/opt/tay/iso"
+if [ -d "$here/.git" ]; then   # only what is committed, with a way to updates
+  git clone -q --no-local --depth 1 "file://$here" "$R/opt/tay/desktop"
+  git -C "$R/opt/tay/desktop" remote set-url origin https://github.com/taynotfound/screentone.git
+else cp -r "$here" "$R/opt/tay/desktop"; fi
+cp -r "$R/opt/tay/desktop/iso" "$R/opt/tay/iso"; rm -f "$R/opt/tay/iso/build.sh"
 find "$R/opt/tay" -name __pycache__ -prune -exec rm -r {} +
 if [ -d "$here/../speech-models" ]; then cp -rL "$here/../speech-models" "$R/opt/tay/"; else echo "NOTE: no speech-models next to the desktop folder, so Claude will have no voice"; fi
 mv "$R/opt/tay/iso/tay-install" "$R/usr/local/bin/"
-printf '[Desktop Entry]\nType=Application\nName=Install CachyOS\nExec=kitty --class tay-install -o font_size=13 tay-install\nIcon=system-software-install\nCategories=System;\n' > "$R/usr/share/applications/tay-install.desktop"
+printf '[Desktop Entry]\nType=Application\nName=Install Screentone\nExec=kitty --class tay-install -o font_size=13 tay-install\nIcon=system-software-install\nCategories=System;\n' > "$R/usr/share/applications/tay-install.desktop"
 # shortcut: cachyos-installer 0.13.1 asks for btrfs-assistant-git, which is now called btrfs-assistant. This stand-in
 # pulls in the new one; after-install.sh takes it out again. It also brings
 # an empty package list to the new system, or refreshing packages there (chwd, for the graphics driver) would fail. Drop both once the installer asks for the new name.
@@ -59,7 +63,7 @@ S=$R/etc/skel; (cd "$here"; HOME=$S XDG_CONFIG_HOME= DBUS_SESSION_BUS_ADDRESS=/d
 printf '\n-- Live system: open the installer right away\nhl.on("hyprland.start", function() hl.exec_cmd("kitty --class tay-install -o font_size=13 tay-install") end)\n' >> "$S/.config/hypr/hyprland.lua"
 echo '{ "pinned": ["tay-install", "org.kde.dolphin", "firefox", "kitty"], "welcomed": true }' > "$S/.config/tay-shell/settings.json"
 echo '[ "$(tty)" != /dev/tty1 ] || exec start-hyprland' >> "$S/.bash_profile"
-echo tay > "$R/etc/hostname"; echo "tay CachyOS live system. Install with: tay-install" > "$R/etc/motd"
+echo screentone > "$R/etc/hostname"; echo "Screentone live system. Install with: tay-install" > "$R/etc/motd"
 
 # CachyOS's own fix: no Arch key refresh timer on the ISO
 sed 's/_run_once _make_customize_airootfs/&\n\trm -f "${pacstrap_dir}\/usr\/lib\/systemd\/system\/timers.target.wants\/archlinux-keyring-wkd-sync.timer"/' /usr/bin/mkarchiso > "$W/mkarchiso"; chmod +x "$W/mkarchiso"

@@ -19,6 +19,6 @@ if grep -q Berlin <(readlink "$root/etc/localtime"); then
   sed -i 's/^#\s*\(de_DE.UTF-8 UTF-8\)/\1/' "$root/etc/locale.gen"; arch-chroot "$root" locale-gen >/dev/null
   { echo LANG=en_US.UTF-8; printf 'LC_%s=de_DE.UTF-8\n' NUMERIC TIME MONETARY PAPER NAME ADDRESS TELEPHONE MEASUREMENT IDENTIFICATION; } > "$root/etc/locale.conf"
 fi
-arch-chroot "$root" runuser -l "$user" -s /bin/bash -c 'cd /opt/tay/desktop && dbus-run-session bash install.sh'
+arch-chroot "$root" runuser -l "$user" -s /bin/bash -c 'mkdir -p ~/.local/share/screentone && cp -r /opt/tay/desktop ~/.local/share/screentone/src && cd ~/.local/share/screentone/src && dbus-run-session bash install.sh'
 rm -rf "$root/opt/tay/speech-models"   # now in the home folder
 touch /run/tay-desktop-ok

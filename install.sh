@@ -23,18 +23,10 @@ put() { # source, target
   fi
   rm -rf "$2"; cp -r "$1" "$2"
 }
-put hypr/hyprland.lua "$C/hypr/hyprland.lua"
-put hypr/hyprlock.conf "$C/hypr/hyprlock.conf"
-put quickshell/tay "$C/quickshell/tay"
-put kitty/kitty.conf "$C/kitty/kitty.conf"
-put fish/tay.fish "$C/fish/conf.d/tay.fish"
-put fish/starship.toml "$C/starship.toml"
-put nvim "$C/nvim"
-put btop/btop.conf "$C/btop/btop.conf"
-put btop/tay.theme "$C/btop/themes/tay.theme"
-put gtk/kdeglobals "$C/kdeglobals"
-put fastfetch/globe.py "$C/fastfetch/globe.py"
-put fastfetch/config.jsonc "$C/fastfetch/config.jsonc"
+while read -r from to; do
+  case $to in .config/*) to=$C/${to#.config/};; *) to=$HOME/$to;; esac
+  put "$from" "$to"
+done < <(grep -v '^claude ' files.txt)   # update.sh uses the same list
 mkdir -p "$HOME/.local/share/applications" "$C/menus"; cp apps/tay-settings.desktop "$HOME/.local/share/applications/"
 mkdir -p "$HOME/.local/bin"; [ -e "$HOME/.local/bin/claude-desktop" ] || install -m755 apps/claude-desktop "$HOME/.local/bin/"
 [ -e "$C/mimeapps.list" ] || cp apps/mimeapps.list "$C/mimeapps.list"   # which app opens which file
