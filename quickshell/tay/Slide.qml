@@ -28,7 +28,7 @@ Item {
             readonly property bool lit: index <= head && root.frac > 0
             width: index === head ? 13 : lit ? 7 : 4; height: width; radius: width / 2
             x: index * (root.width - 13) / (root.n - 1) + 6.5 - width / 2; y: (root.height - height) / 2
-            color: index === head ? (root.activeFocus ? Cfg.text : root.fill) : lit ? root.fill : "#4a4a51"
+            color: index === head ? (root.activeFocus ? Cfg.text : root.fill) : lit ? root.fill : Cfg.knob
         }
     }
     MouseArea {

@@ -16,23 +16,26 @@ layout(std140, binding = 0) uniform buf {
     vec2 drop;      // where that click was
     vec4 hole;      // left, top, right, bottom of the clock
     vec4 accent;
+    vec4 ground;    // the colour behind the dots
+    vec4 ink;       // the colour of words, the greys lie between the two
 };
+vec3 grey(float k) { return mix(ground.rgb, ink.rgb, k); }
 const float P = 14.0;
 // One dot per column is lit; it hands over softly to the next while the hill moves.
 float edge(float d) { return smoothstep(0.35, 0.65, 1.0 - abs(d - 0.5)); }
 void main() {
     vec2 px = qt_TexCoord0 * size, cell = floor(px / P), c = (cell + 0.5) * P;
     float ny = ceil(size.y / P), u = cell.x / ceil(size.x / P), y = cell.y, t = time;
-    vec3 acc = accent.rgb, col = vec3(0.173, 0.173, 0.188);
+    vec3 acc = accent.rgb, col = grey(0.10);
     float r = 1.1;
     if (hills > 0.5) {
         float low = (1.0 - rise) * ny * 0.6;
         float a = ny * (0.62 + 0.13 * sin(u * 5.1 + 0.6 + t * 0.11) + 0.07 * sin(u * 11.3 + 2.1 - t * 0.17)) + low;
         float b = ny * (0.47 + 0.10 * sin(u * 3.7 + 3.4 - t * 0.07) + 0.05 * sin(u * 9.1 + t * 0.12)) + low * 1.5;
         float da = y - a, db = y - b;
-        if (db >= 0.5) { r = max(1.1, 2.4 - db * 0.13); col = vec3(0.184, 0.184, 0.204); }
-        float e = edge(db); r = mix(r, 2.6, e); col = mix(col, vec3(0.42, 0.42, 0.459), e);
-        if (da >= 0.5) { r = max(1.1, 4.0 - da * 0.16); col = vec3(0.212, 0.212, 0.235); }
+        if (db >= 0.5) { r = max(1.1, 2.4 - db * 0.13); col = grey(0.115); }
+        float e = edge(db); r = mix(r, 2.6, e); col = mix(col, grey(0.39), e);
+        if (da >= 0.5) { r = max(1.1, 4.0 - da * 0.16); col = grey(0.148); }
         e = edge(da); r = mix(r, 4.2, e); col = mix(col, acc, e);
     } else r += 0.9 * smoothstep(0.75, 1.0, sin(u * 6.0 + y * 0.12 - t * 0.5)) * step(0.001, t);
     float m = hover * exp(-pow(distance(c, mouse) / 85.0, 2.0));

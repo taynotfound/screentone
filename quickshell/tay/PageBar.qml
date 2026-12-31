@@ -36,7 +36,7 @@ ColumnLayout {
                     Rectangle {
                         id: glass
                         height: 130; width: Math.round(height * desk.modelData.width / desk.modelData.height); radius: 8; color: Cfg.bg
-                        border.width: desk.sel ? 2 : 1; border.color: desk.sel ? Cfg.accent : "#3a3a41"
+                        border.width: desk.sel ? 2 : 1; border.color: desk.sel ? Cfg.accent : Cfg.lift
                         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: Ui.barScreen = desk.name }
                         Repeater {
                             model: ["left", "right", "top", "bottom"]
@@ -48,7 +48,7 @@ ColumnLayout {
                                 width: tall ? 9 : parent.width - 36; height: tall ? parent.height - 36 : 9; radius: 4.5
                                 x: modelData === "left" ? 8 : modelData === "right" ? parent.width - 17 : 18
                                 y: modelData === "top" ? 8 : modelData === "bottom" ? parent.height - 17 : 18
-                                color: on ? Cfg.accent : spot.containsMouse ? "#4a4a51" : "transparent"
+                                color: on ? Cfg.accent : spot.containsMouse ? Cfg.knob : "transparent"
                                 MouseArea { id: spot; anchors.fill: parent; anchors.margins: -7; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { Ui.barScreen = desk.name; Cfg.setBar(desk.name, { side: edge.modelData }); } }
                             }
                         }

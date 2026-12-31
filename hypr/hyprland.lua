@@ -5,7 +5,11 @@ local f = io.open(home .. "/.config/tay-shell/settings.json")
 if f then look = f:read("a"); f:close() end
 local function num(k, d) return tonumber(look:match('"' .. k .. '"%s*:%s*(-?[%d%.]+)')) or d end
 local function bool(k, d) local v = look:match('"' .. k .. '"%s*:%s*(%a+)'); if v == nil then return d end; return v == "true" end
-local accent = look:match('"accent"%s*:%s*"#(%x%x%x%x%x%x)"') or "a978ff"
+-- The colours the shell worked out: light, dark or from the wallpaper.
+local theme = ""
+f = io.open(home .. "/.config/tay-shell/theme.json")
+if f then theme = f:read("a"); f:close() end
+local function hue(k, d) return theme:match('"' .. k .. '"%s*:%s*"#(%x%x%x%x%x%x)"') or d end
 
 -- Screens. Every monitor starts at its best mode; Settings, Screens does the rest.
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
@@ -33,7 +37,7 @@ local gap = num("gap", 4)
 hl.config({
   general = {
     gaps_in = gap / 2, gaps_out = gap, border_size = num("border", 2), layout = "master",
-    col = { active_border = "rgb(" .. accent .. ")", inactive_border = "rgb(2c2c30)" },
+    col = { active_border = "rgb(" .. hue("accent", "a978ff") .. ")", inactive_border = "rgb(" .. hue("line", "2c2c30") .. ")" },
     resize_on_border = true,
   },
   -- Main window in the middle, 25 / 50 / 25 like the old KDE tiling.
@@ -48,7 +52,7 @@ hl.config({
     numlock_by_default = bool("numlock", false), sensitivity = num("mouseSpeed", 0), accel_profile = bool("mouseFlat", false) and "flat" or "adaptive",
     natural_scroll = bool("scrollFlip", false), follow_mouse = bool("focusFollows", true) and 1 or 2, float_switch_override_focus = 0,
   },
-  misc = { force_default_wallpaper = 0, disable_hyprland_logo = true, background_color = "rgb(161618)", focus_on_activate = true },
+  misc = { force_default_wallpaper = 0, disable_hyprland_logo = true, background_color = "rgb(" .. hue("bg", "161618") .. ")", focus_on_activate = true },
   ecosystem = { no_update_news = true, no_donation_nag = true },
 })
 

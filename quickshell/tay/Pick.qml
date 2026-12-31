@@ -19,7 +19,7 @@ Rectangle {
                 required property var modelData
                 readonly property bool on: root.value === modelData[0]
                 implicitWidth: t.implicitWidth + 24; implicitHeight: 28; radius: Math.max(0, root.radius - 3); tip: modelData[1]
-                color: on ? "#3a3a41" : hovered ? Cfg.raised : "transparent"
+                color: on ? Cfg.lift : hovered ? Cfg.raised : "transparent"
                 onClicked: root.key ? Cfg.set(root.key, modelData[0]) : root.picked(modelData[0])
                 Label { id: t; anchors.centerIn: parent; text: o.modelData[1]; color: o.on ? Cfg.text : Cfg.dim; font.pixelSize: 14; font.weight: o.on ? Font.DemiBold : Font.Normal }
             }

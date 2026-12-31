@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Screentone's fastfetch: a 3D globe drawn live in ASCII, lit by a small ball that circles it.
 It plays until a key is pressed (the key still reaches the shell) or for 20 seconds.   globe.py [--still] [seconds]"""
-import math, re, select, shutil, subprocess, sys, termios, time, tty
+import json, math, os, re, select, shutil, subprocess, sys, termios, time, tty
 
 W, H, ASPECT, SPAN = 46, 17, 2.33, 1.44        # cells, height of a cell against its width, half of what is visible
 RAMP = ".,'ircxzoaXO08@"      # none of these pairs melt together in coding fonts
 ACC, DARK, WHITE = (169, 120, 255), (58, 44, 86), (250, 247, 255)
 mix = lambda a, b, t: tuple(round(x + (y - x) * t) for x, y in zip(a, b))
+try:   # the desktop's own colours
+    T = json.load(open(os.path.expanduser("~/.config/tay-shell/theme.json"))); C = lambda k: tuple(bytes.fromhex(T[k][1:]))
+    ACC, DARK, WHITE = C("accent"), mix(C("bg"), C("accent"), 0.27), mix(C("accent"), C("text"), 0.95)
+except (OSError, ValueError, KeyError): pass
 SHADE = [mix(DARK, ACC, i / 18) if i < 18 else mix(ACC, WHITE, (i - 18) / 13) for i in range(32)]
 SHADE = ["\x1b[38;2;%d;%d;%dm" % c for c in SHADE]
 

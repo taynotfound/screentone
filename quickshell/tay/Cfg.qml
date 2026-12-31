@@ -7,12 +7,37 @@ import Quickshell.Io
 Singleton {
     id: root
     property alias s: opts
-    readonly property color bg: "#161618"
-    readonly property color raised: "#1f1f22"
-    readonly property color line: "#2c2c30"
-    readonly property color text: "#f2f2f2"
-    readonly property color dim: "#9a9aa2"
-    readonly property color accent: opts.accent
+    // Colours. Light, dark or by the time of day; with a hint of the accent in the greys if wanted.
+    SystemClock { id: day; precision: SystemClock.Hours }
+    readonly property bool light: opts.theme === "light" || opts.theme === "day" && day.hours >= 7 && day.hours < 19
+    readonly property color base: opts.accentFrom === "picture" && opts.wall === "image" && opts.wallImage ? (pictureAccent || opts.accent) : opts.accent
+    property string pictureAccent: ""
+    readonly property color accent: readable(base)
+    readonly property color bg: tinted(light ? "#f3f2f5" : "#161618")
+    readonly property color raised: tinted(light ? "#fcfbfd" : "#1f1f22")
+    readonly property color line: tinted(light ? "#dedde3" : "#2c2c30")
+    readonly property color lift: tinted(light ? "#cfced6" : "#3a3a41")   // under the pointer, chosen part of a row
+    readonly property color knob: tinted(light ? "#b9b8c2" : "#4a4a51")   // unlit dots
+    readonly property color text: light ? "#1b1b1f" : "#f2f2f2"
+    readonly property color dim: light ? "#5f5f69" : "#9a9aa2"
+    function tinted(c) { c = Qt.color(c); return opts.tint ? Qt.hsla(base.hslHue < 0 ? 0 : base.hslHue, base.hslSaturation * (light ? 0.35 : 0.16), c.hslLightness, 1) : c; }
+    function shine(c) { const f = v => v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); }
+    function contrast(a, b) { const x = shine(a), y = shine(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+    // The same colour, darker on light or lighter on dark until words in it can be read.
+    function readable(c) {
+        const under = Qt.color(light ? "#f3f2f5" : "#161618");
+        for (let i = 0; i < 20 && contrast(c, under) < 4; i++) c = Qt.hsla(Math.max(0, c.hslHue), c.hslSaturation, c.hslLightness + (light ? -0.03 : 0.03), 1);
+        return c;
+    }
+    // The picture's strongest colour.
+    ColorQuantizer {
+        source: opts.accentFrom === "picture" && opts.wall === "image" && opts.wallImage ? "file://" + opts.wallImage : ""
+        depth: 4; rescaleSize: 96
+        onColorsChanged: { const best = [...colors].sort((a, b) => root.vivid(b) - root.vivid(a))[0]; root.pictureAccent = best && root.vivid(best) > 0.05 ? String(best) : ""; }
+    }
+    function vivid(c) { return c.hslSaturation * (1 - Math.abs(2 * c.hslLightness - 1)); }
+    readonly property string palette: JSON.stringify({ light: light, bg: String(bg), raised: String(raised), line: String(line), text: String(text), dim: String(dim), accent: String(accent) })
+    onPaletteChanged: if (ready) apply.restart()
     // The bar of one screen: its side ("off" hides it) and what is on it, in order.
     readonly property var barsNow: { try { return JSON.parse(opts.bars); } catch (e) { return {}; } }
     readonly property var barFull: ["start", "spaces", "apps", "gap", "tray", "live", "claude", "volume", "clock"]
@@ -33,7 +58,7 @@ Singleton {
 
     function set(key, value) { opts[key] = value; }
     function reset() {
-        const d = { accent: "#a978ff", rail: "left", bars: "{}", railSize: 56, railFloat: false, radius: 10, gap: 4, border: 2, motion: true,
+        const d = { accent: "#a978ff", theme: "dark", accentFrom: "mine", tint: false, rail: "left", bars: "{}", railSize: 56, railFloat: false, radius: 10, gap: 4, border: 2, motion: true,
             clock: "dots", clockPlace: "bottom-left", clockSize: 9, clockDate: true, wall: "hills", wallImage: "", wallDots: 100, wallMotion: "calm",
             claudeAsk: "once", claudeSpeak: "voice", claudeFollow: true, claudeModel: "sonnet", claudeVoice: 0, claudeSpeed: 110 };
         for (const k in d) opts[k] = d[k];
@@ -49,6 +74,9 @@ Singleton {
         JsonAdapter {
             id: opts
             property string accent: "#a978ff"
+            property string theme: "dark"        // dark, light or day
+            property string accentFrom: "mine"   // mine or picture
+            property bool tint: false
             property string rail: "left"
             property int railSize: 56
             property string bars: "{}"      // per screen, as text: Cfg.bar() reads it
@@ -100,5 +128,5 @@ Singleton {
         }
     }
     // Window borders, gaps and corners live in Hyprland, so it rereads its config after a change. That would end game mode's stillness, so set it again.
-    Timer { id: apply; interval: 250; onTriggered: Quickshell.execDetached(["sh", "-c", "hyprctl reload; " + root.still()]) }
+    Timer { id: apply; interval: 250; onTriggered: Quickshell.execDetached(["sh", "-c", 'python3 "$0" "$1"; hyprctl reload; ' + root.still(), Quickshell.shellPath("theme.py"), root.palette]) }
 }

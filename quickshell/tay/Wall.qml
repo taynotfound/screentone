@@ -35,6 +35,8 @@ PanelWindow {
         property point drop: Qt.point(0, 0)
         property vector4d hole: face.visible ? Qt.vector4d(face.x - 22, face.y - 22, face.x + face.width + 22, face.y + face.height + 18) : Qt.vector4d(-9, -9, -9, -9)
         property color accent: Cfg.accent
+        property color ground: Cfg.bg
+        property color ink: Cfg.text
         fragmentShader: Qt.resolvedUrl("wall.frag.qsb")
         Behavior on hover { NumberAnimation { duration: Cfg.motion ? 400 : 0 } }
         NumberAnimation on rise { running: Cfg.s.motion && Cfg.s.wallMotion !== "off"; from: 0; to: 1; duration: Game.on ? 0 : 1400; easing.type: Easing.OutCubic }

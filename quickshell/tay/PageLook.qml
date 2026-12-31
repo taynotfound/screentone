@@ -1,10 +1,15 @@
 import QtQuick
 import QtQuick.Layouts
+import Quickshell.Io
 
 ColumnLayout {
     spacing: 24
+    Process { id: choose; command: ["zenity", "--file-selection", "--title=Choose a wallpaper", "--file-filter=Pictures | *.png *.jpg *.jpeg *.webp *.avif"]; stdout: StdioCollector { onStreamFinished: if (text.trim()) Cfg.set("wallImage", text.trim()) } }
     Group {
+        Line { text: "Theme"; sub: Cfg.s.theme === "day" ? "Light from 7 to 19 o'clock" : ""; Pick { key: "theme"; options: [["dark", "Dark"], ["light", "Light"], ["day", "By the time"]] } }
+        Line { visible: Cfg.s.wall === "image"; text: "Colour from the picture"; Switch { tip: "Colour from the picture"; on: Cfg.s.accentFrom === "picture"; onToggled: v => Cfg.set("accentFrom", v ? "picture" : "mine") } }
         Line {
+            visible: Cfg.s.accentFrom !== "picture" || Cfg.s.wall !== "image"
             text: "Accent"
             Repeater {
                 model: ["#a978ff", "#8a5cf0", "#7b3ce6", "#b98cff", "#c792ea", "#d66bff", "#8f8cff"]
@@ -23,8 +28,10 @@ ColumnLayout {
                     validator: RegularExpressionValidator { regularExpression: /#[0-9a-fA-F]{6}/ } onAccepted: Cfg.set("accent", text) }
             }
         }
+        Line { text: "Coloured greys"; sub: "A hint of the accent in every surface"; Switch { key: "tint" } }
         Line { text: "Animations"; sub: "Off in game mode anyway"; Switch { key: "motion" } }
     }
+    Label { text: "Terminal, editor, apps, lock and login screen follow along."; Layout.leftMargin: 4; Layout.topMargin: -16; color: Cfg.dim; font.pixelSize: 13 }
     Group {
         title: "Windows"
         Line { text: "Round corners"; Num { key: "radius"; from: 0; to: 24; unit: " px" } }
@@ -36,8 +43,9 @@ ColumnLayout {
         Line { text: "Style"; Pick { key: "wall"; options: [["hills", "Dot hills"], ["grid", "Dot grid"], ["plain", "Plain"], ["image", "Picture"]] } }
         Line {
             visible: Cfg.s.wall === "image"; text: "Picture"
+            Btn { text: "Choose"; onClicked: choose.running = true }
             Rectangle {
-                implicitWidth: 360; implicitHeight: 34; radius: Math.min(17, Cfg.s.radius); color: Cfg.bg; border.width: path.activeFocus ? 1 : 0; border.color: Cfg.accent
+                implicitWidth: 280; implicitHeight: 34; radius: Math.min(17, Cfg.s.radius); color: Cfg.bg; border.width: path.activeFocus ? 1 : 0; border.color: Cfg.accent
                 TextInput { id: path; anchors.fill: parent; anchors.margins: 10; verticalAlignment: Text.AlignVCenter; clip: true; text: Cfg.s.wallImage; color: Cfg.text; font.family: "Maerz Mono"; font.pixelSize: 13; onEditingFinished: Cfg.set("wallImage", text) }
                 Label { visible: !path.text; x: 12; anchors.verticalCenter: parent.verticalCenter; text: "Path to a picture, then Enter"; color: Cfg.dim; font.pixelSize: 13 }
             }

@@ -72,7 +72,8 @@ vim.api.nvim_create_autocmd("BufWinEnter", { callback = function(e)
   vim.schedule(function() if #Snacks.picker.get({ source = "explorer" }) == 0 then Snacks.explorer({ cwd = cwd, enter = false }) end end)
   return true
 end })
-require("bufferline").setup({ highlights = { fill = { bg = "#1f1f22" }, background = { bg = "#1f1f22" }, close_button = { bg = "#1f1f22" }, buffer_selected = { italic = false } }, options = { diagnostics = "nvim_lsp", show_buffer_icons = false, separator_style = { "", "" }, indicator = { style = "none" }, modified_icon = "●", buffer_close_icon = "×", close_icon = "×",
+local raised = { attribute = "bg", highlight = "StatusLine" }   -- follows the colour scheme
+require("bufferline").setup({ highlights = { fill = { bg = raised }, background = { bg = raised }, close_button = { bg = raised }, buffer_selected = { italic = false } }, options = { diagnostics = "nvim_lsp", show_buffer_icons = false, separator_style = { "", "" }, indicator = { style = "none" }, modified_icon = "●", buffer_close_icon = "×", close_icon = "×",
   close_command = function(b) Snacks.bufdelete(b) end, offsets = { { filetype = "snacks_layout_box", text = "Files", text_align = "left" } } } })
 require("gitsigns").setup({ current_line_blame = true, current_line_blame_opts = { delay = 600 } })
 require("mini.pairs").setup()

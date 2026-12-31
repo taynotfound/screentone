@@ -1,15 +1,22 @@
+palette = "screentone"
 format = "$directory$git_branch$git_status$cmd_duration$line_break$character"
 [directory]
-style = "bold #f2f2f2"
+style = "bold text"
 truncation_length = 4
 [git_branch]
 format = "[$branch]($style) "
-style = "#a978ff"
+style = "accent"
 [git_status]
 format = "[$all_status$ahead_behind]($style) "
-style = "#8d8d95"
+style = "dim"
 [cmd_duration]
-format = "[$duration](#6a6a73)"
+format = "[$duration](low)"
 [character]
-success_symbol = "[❯](#a978ff)"
-error_symbol = "[❯](#f0718a)"
+success_symbol = "[❯](accent)"
+error_symbol = "[❯](red)"
+[palettes.screentone]   # theme.py keeps these in step with the desktop
+text = "#f2f2f2"
+accent = "#a978ff"
+dim = "#9a9aa2"
+low = "#6a6a73"
+red = "#f0718a"
