@@ -158,7 +158,7 @@ PanelWindow {
                 visible: !!Timers.first; implicitWidth: rail.v ? 40 : 66
                 tip: Timers.first ? Timers.first.label + ", " + Timers.left(Timers.first) + " left" : ""; onClicked: Ui.toggle("panel", rail.screen)
                 Column { anchors.centerIn: parent; spacing: 1
-                    Icon { anchors.horizontalCenter: parent.horizontalCenter; name: "clock"; size: 18 }
+                    Icon { anchors.horizontalCenter: parent.horizontalCenter; name: Timers.first === Focus.timer && Focus.on ? "focus" : "clock"; size: 18 }
                     Label { text: Timers.first ? Timers.left(Timers.first) : ""; font.family: "Maerz Mono"; font.pixelSize: 11 } }
             }
         }

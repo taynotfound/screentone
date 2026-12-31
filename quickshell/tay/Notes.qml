@@ -6,6 +6,7 @@ import Quickshell.Services.Notifications
 Singleton {
     id: root
     property int unread: 0
+    signal arrived()             // something that is not held back
     property list<var> popups: []
     readonly property var all: server.trackedNotifications.values
     property var opened: []      // apps whose older notifications are unfolded
@@ -36,8 +37,10 @@ Singleton {
             n.tracked = true;
             n.closed.connect(() => root.hide(n));
             if (root.muted(root.key(n))) return;   // only waits in the list
-            if (Ui.open !== "panel") root.unread++;
             const loud = n.urgency === NotificationUrgency.Critical;
+            if (Focus.on && !loud) return Focus.miss(n);   // told at the end
+            if (Ui.open !== "panel") root.unread++;
+            root.arrived();
             if (n.appName !== "Timer" && !n.hints["suppress-sound"]) Sfx.play(loud ? "urgent" : "notify", "soundNotes", loud);   // timers ring themselves
             if (!(Cfg.s.quiet || Game.on) || loud) root.popups = [n, ...root.popups];
         }

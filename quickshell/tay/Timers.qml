@@ -16,7 +16,8 @@ Singleton {
         const s = Number(m[1] ?? 0) * 3600 + Number(m[2] ?? 0) * (/^s/i.test(m[3] ?? "") ? 1 : 60);
         return s > 0 && s <= 86400 ? { seconds: s, label: (m[4] ?? "").trim() } : null;
     }
-    function add(seconds, label) { now = Date.now(); list = [...list, { end: now + seconds * 1000, label: label || "Timer" }].sort((a, b) => a.end - b.end); }
+    // done: runs at the end instead of the ringing. Returns the timer.
+    function add(seconds, label, done) { now = Date.now(); const t = { end: now + seconds * 1000, label: label || "Timer", done: done ?? null }; list = [...list, t].sort((a, b) => a.end - b.end); return t; }
     function drop(t) { list = list.filter(x => x !== t); }
     function left(t) { const s = Math.max(0, Math.ceil((t.end - now) / 1000)), p = n => String(n).padStart(2, "0"); return s >= 3600 ? Math.floor(s / 3600) + ":" + p(Math.floor(s % 3600 / 60)) + ":" + p(s % 60) : Math.floor(s / 60) + ":" + p(s % 60); }
     Timer {
@@ -25,6 +26,7 @@ Singleton {
             root.now = Date.now();
             for (const t of root.list.filter(x => x.end <= root.now)) {
                 root.drop(t);
+                if (t.done) { t.done(); continue; }
                 Quickshell.execDetached(["notify-send", "-u", "critical", "-a", "Timer", t.label, "Time is up"]);
                 Sfx.play("timer", "", true);
             }
